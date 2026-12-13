@@ -1,0 +1,49 @@
+:root {
+  /* Palette inspirée des codes sobres institutionnels (contrastes RGAA AA+) */
+  --color-blue-france: #000091;
+  --color-blue-france-hover: #1212ff;
+  --color-blue-france-active: #00006d;
+  --color-blue-france-subtle: #ececfe;
+  --color-blue-france-soft: #f5f5fe;
+
+  --color-red-marianne: #e1000f;
+  --color-red-marianne-dark: #c9191e;
+  --color-red-subtle: #fef4f4;
+
+  /* Neutres & surfaces */
+  --color-bg-page: #ffffff;
+  --color-bg-alt: #f6f6f6;
+  --color-bg-contrast: #eeeeee;
+  --color-border: #dddddd;
+  --color-border-strong: #929292;
+
+  /* Textes (contrastes vérifiés >= 4.5:1 sur blanc et #F6F6F6) */
+  --color-text-title: #161616;
+  --color-text-default: #3a3a3a;
+  --color-text-muted: #595959;
+  --color-text-inverted: #ffffff;
+
+  /* Sémantique accord / désaccord (contrastes AA+) */
+  --color-agree-strong: #18753c;
+  --color-agree-bg: #e8f5ec;
+  --color-agree: #1f6f4a;
+  --color-neutral-badge: #4a4a4a;
+  --color-neutral-bg: #eeeeee;
+  --color-disagree: #b34000;
+  --color-disagree-bg: #fff2eb;
+  --color-disagree-strong: #ce0500;
+  --color-disagree-strong-bg: #fee9e9;
+  --color-info: #0063cb;
+  --color-info-bg: #e8edff;
+
+  /* Typographie géométrique ouverte (Public Sans, sans utiliser la police Marianne de l'État) */
+  --font-sans: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Espacements & rayons */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --container-max: 1120px;
+  --shadow-subtle: 0 2px 6px rgba(0, 0, 18, 0.08);
+  --shadow-header: 0 4px 12px rgba(0, 0, 18, 0.06);
+}

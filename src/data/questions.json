@@ -1,0 +1,146 @@
+[
+  {
+    "id": "smic-salaires",
+    "themeId": "economie-fiscalite",
+    "statement": "Faut-il augmenter fortement le SMIC (à au moins 1 600 € nets par mois) et réindexer les salaires sur l'inflation ?",
+    "context": "Certains candidats privilégient une hausse directe du salaire minimum et l'échelle mobile des salaires ; d'autres préfèrent baisser les cotisations salariales, la CSG ou défiscaliser les heures supplémentaires."
+  },
+  {
+    "id": "taxation-patrimoine",
+    "themeId": "economie-fiscalite",
+    "statement": "Faut-il créer ou renforcer un impôt sur les très hauts patrimoines (ISF / taxe sur les ultrariches) et taxer davantage les plus gros héritages ?",
+    "context": "Le débat oppose la création d'un ISF climatique ou d'une taxe sur les patrimoines supérieurs à 100 millions d'euros à la suppression de l'IFI et des droits de succession en ligne directe."
+  },
+  {
+    "id": "reduction-depenses-publiques",
+    "themeId": "economie-fiscalite",
+    "statement": "Faut-il réduire massivement la dépense publique (plus de 100 Md€ d'économies, réduction d'effectifs publics et règle d'or constitutionnelle) ?",
+    "context": "Avec une dette publique dépassant 120 % du PIB fin 2026, les programmes divergent entre plans d'économies structurels avec règle d'or et relance par l'investissement public financée par la fiscalité."
+  },
+  {
+    "id": "impots-production-entreprises",
+    "themeId": "economie-fiscalite",
+    "statement": "Faut-il baisser massivement les impôts de production et la fiscalité des entreprises (CVAE, C3S, CFE, impôt sur les sociétés) ?",
+    "context": "Plusieurs programmes prévoient de supprimer des dizaines de milliards d'euros d'impôts de production pour restaurer la compétitivité, tandis que d'autres proposent de taxer les superprofits et rachats d'actions."
+  },
+  {
+    "id": "retraite-capitalisation",
+    "themeId": "retraites-social-ecole",
+    "statement": "Faut-il introduire un pilier de retraite par capitalisation (individuelle ou collective) en complément ou en remplacement de la répartition ?",
+    "context": "Marqueur inédit de la campagne 2027, la capitalisation figure dans la majorité des programmes du centre à la droite nationale, tandis que la gauche défend exclusivement la répartition."
+  },
+  {
+    "id": "retraite-age-65",
+    "themeId": "retraites-social-ecole",
+    "statement": "Faut-il porter le départ à la retraite à taux plein à 65 ans (ou allonger la durée de cotisation) plutôt que d'abroger la réforme des 64 ans ?",
+    "context": "Les propositions vont du retour à la retraite à 60 ou 62 ans à l'abrogation des 64 ans au profit d'un régime par points, jusqu'au relèvement à 65 ans et 43,5 à 45 annuités."
+  },
+  {
+    "id": "conditionnement-aides-sociales",
+    "themeId": "retraites-social-ecole",
+    "statement": "Faut-il plafonner les aides sociales non contributives (allocation sociale unique) et renforcer leurs conditions d'accès (activité obligatoire ou limitation de durée) ?",
+    "context": "Certains projets créent une allocation unique plafonnée (70 à 75 % du SMIC) ou limitent la durée du RSA et du chômage ; d'autres proposent une garantie d'autonomie au seuil de pauvreté."
+  },
+  {
+    "id": "ecole-autonomie-uniforme",
+    "themeId": "retraites-social-ecole",
+    "statement": "Faut-il renforcer l'autonomie des établissements scolaires (fin de la carte scolaire, recrutement local, groupes de niveau ou uniforme) ?",
+    "context": "Les réformes proposées opposent l'école publique autonome, la liberté de choix scolaire et l'uniforme au renforcement de la mixité sociale et de la gratuité intégrale du service public éducatif."
+  },
+  {
+    "id": "nucleaire-relance",
+    "themeId": "energie-ecologie-logement",
+    "statement": "Faut-il relancer massivement le nucléaire civil en construisant de nouveaux réacteurs (EPR2 et petits réacteurs SMR) ?",
+    "context": "En 2027, un large arc politique allant du PCF à Reconquête soutient la construction de nouveaux réacteurs, tandis que la coalition LFI–Les Écologistes défend une sortie progressive vers 100 % de renouvelables en 2060."
+  },
+  {
+    "id": "eolien-arret-subventions",
+    "themeId": "energie-ecologie-logement",
+    "statement": "Faut-il cesser de subventionner, geler ou démanteler progressivement les parcs éoliens ?",
+    "context": "Certains candidats souhaitent stopper les subventions hors marché, imposer un moratoire ou interdire l'éolien, tandis que d'autres associent le nucléaire au développement de l'éolien et des renouvelables."
+  },
+  {
+    "id": "normes-ecologiques-zfe",
+    "themeId": "energie-ecologie-logement",
+    "statement": "Faut-il supprimer les Zones à faibles émissions (ZFE) et lever les contraintes environnementales jugées pénalisantes (principe de précaution, restrictions agricoles) ?",
+    "context": "La question porte sur la déréglementation écologique (fin des ZFE, retrait du principe de précaution de la Constitution, assouplissement des règles agricoles) face au renforcement de la planification climatique."
+  },
+  {
+    "id": "logement-sru-dpe",
+    "themeId": "energie-ecologie-logement",
+    "statement": "Faut-il assouplir les règles du logement en abrogeant les quotas HLM (loi SRU), en levant les interdictions de location liées au DPE ou en gelant les normes de construction ?",
+    "context": "Pour relancer la construction, plusieurs candidats veulent lever les contraintes SRU, ZAN et DPE ; d'autres privilégient la construction massive de logements sociaux et la rénovation thermique obligatoire."
+  },
+  {
+    "id": "droit-du-sol-suppression",
+    "themeId": "immigration-asile",
+    "statement": "Faut-il supprimer ou mettre fin à l'automaticité du droit du sol pour l'acquisition de la nationalité française ?",
+    "context": "La droite républicaine, libérale et nationale propose la suppression du droit du sol, tandis que la gauche défend son maintien ou son rétablissement intégral."
+  },
+  {
+    "id": "regroupement-familial-quotas",
+    "themeId": "immigration-asile",
+    "statement": "Faut-il réduire drastiquement l'immigration légale par des quotas stricts et suspendre ou durcir fortement le regroupement familial ?",
+    "context": "Le durcissement de l'immigration légale s'étend en 2027 du centre (quotas, suspension du regroupement familial) jusqu'à l'objectif « immigration zéro », contre une politique d'accueil et de régularisation."
+  },
+  {
+    "id": "priorite-nationale-aides",
+    "themeId": "immigration-asile",
+    "statement": "Faut-il réserver les aides sociales non contributives aux Français ou imposer un délai de carence de 5 ans, et remplacer l'AME par une aide d'urgence ?",
+    "context": "Le clivage oppose la priorité nationale ou un délai de 5 ans de séjour/travail (avec suppression ou transformation de l'AME) au maintien ou à l'intégration de l'AME dans le régime général."
+  },
+  {
+    "id": "asile-expulsions-cra",
+    "themeId": "immigration-asile",
+    "statement": "Faut-il externaliser le traitement des demandes d'asile hors de France, augmenter les capacités de rétention et refuser les régularisations de sans-papiers ?",
+    "context": "Les candidats s'opposent entre dépôt d'asile aux consulats/pays tiers, centres de retour et allongement de la rétention d'un côté, et fermeture des CRA avec régularisation des travailleurs sans papiers de l'autre."
+  },
+  {
+    "id": "peines-planchers-prisons",
+    "themeId": "securite-justice-institutions",
+    "statement": "Faut-il rétablir les peines planchers, exécuter systématiquement les courtes peines et construire massivement de nouvelles places de prison ?",
+    "context": "Une grande partie du centre et de la droite défend les peines planchers et 15 000 à 100 000 places de prison, face à une approche privilégiant la police de proximité et la prévention."
+  },
+  {
+    "id": "police-pouvoirs-surveillance",
+    "themeId": "securite-justice-institutions",
+    "statement": "Faut-il élargir les moyens et protections des forces de l'ordre (reconnaissance faciale ciblée, présomption de légitime défense ou armement libre des polices municipales) ?",
+    "context": "Les propositions vont de la présomption de légitime défense et de la reconnaissance faciale ciblée jusqu'à l'interdiction des LBD et la création d'une autorité indépendante remplaçant l'IGPN."
+  },
+  {
+    "id": "justice-mineurs-familles",
+    "themeId": "securite-justice-institutions",
+    "statement": "Faut-il abaisser la majorité pénale à 16 ans ou instaurer des sanctions financières et de logement contre les parents de mineurs délinquants ?",
+    "context": "Plusieurs programmes prévoient la majorité pénale à 16 ans, la responsabilité financière des parents ou l'expulsion des HLM des familles délinquantes, contre des réponses éducatives et sociales."
+  },
+  {
+    "id": "ric-democratie-directe",
+    "themeId": "securite-justice-institutions",
+    "statement": "Faut-il instaurer un Référendum d'initiative citoyenne (RIC) ou élargir fortement le champ du référendum populaire ?",
+    "context": "Du RIC constituant ou révocatoire à l'ouverture constitutionnelle du référendum à toute matière législative, la démocratie directe traverse une large partie du spectre politique."
+  },
+  {
+    "id": "europe-integration",
+    "themeId": "europe-defense-international",
+    "statement": "Faut-il approfondir l'intégration européenne (saut fédéral, emprunt communautaire ou défense européenne) plutôt que de réduire les pouvoirs de l'UE ou d'en sortir ?",
+    "context": "Le spectre va des « États-Unis d'Europe » et d'un emprunt commun de 500 Md€ jusqu'à l'Europe intergouvernementale, la suppression de la Commission ou le Frexit."
+  },
+  {
+    "id": "primaute-droit-national",
+    "themeId": "europe-defense-international",
+    "statement": "Faut-il affirmer la primauté constitutionnelle du droit français sur le droit européen et les traités (quitte à écarter des règles de l'UE ou de la CEDH) ?",
+    "context": "De nombreux candidats de droite et souverainistes veulent réviser la Constitution pour faire primer le droit national (parfois jusqu'à la CEDH), tandis que d'autres excluent toute dérogation aux traités."
+  },
+  {
+    "id": "otan-maintien",
+    "themeId": "europe-defense-international",
+    "statement": "La France doit-elle rester membre du commandement intégré de l'OTAN ?",
+    "context": "Le maintien plein dans l'Alliance atlantique ou le développement d'un pilier européen en son sein s'oppose aux propositions de sortie du commandement intégré ou de retrait complet de l'OTAN."
+  },
+  {
+    "id": "soutien-ukraine",
+    "themeId": "europe-defense-international",
+    "statement": "La France doit-elle poursuivre un soutien militaire et financier soutenu à l'Ukraine ?",
+    "context": "La plupart des programmes soutiennent durablement Kiev (y compris militairement), tandis que d'autres souhaitent limiter l'aide aux armes défensives ou stopper toute nouvelle aide financière."
+  }
+]

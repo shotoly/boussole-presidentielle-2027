@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Local raw source copy (canonical versioned copy is docs/programmes-2027.md)
+Programmes Élection Présidentielle 2027.txt
+
+# Environment & secrets (never commit tokens or keys)
+.env
+.env.*
+*.pem
+*.key
+
+# Logs & OS / editor artifacts
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "economie-fiscalite",
+    "label": "Économie, Travail & Fiscalité",
+    "shortLabel": "Économie & Fiscalité",
+    "description": "Salaires, SMIC, fiscalité du patrimoine et des entreprises, trajectoire de la dépense publique."
+  },
+  {
+    "id": "retraites-social-ecole",
+    "label": "Retraites, Social & École",
+    "shortLabel": "Retraites & École",
+    "description": "Capitalisation, âge de départ à la retraite, aides sociales et organisation de l'école."
+  },
+  {
+    "id": "energie-ecologie-logement",
+    "label": "Énergie, Écologie & Logement",
+    "shortLabel": "Énergie & Logement",
+    "description": "Nucléaire, éolien, normes environnementales (ZFE, pesticides) et règles de construction et de logement."
+  },
+  {
+    "id": "immigration-asile",
+    "label": "Immigration, Asile & Nationalité",
+    "shortLabel": "Immigration & Asile",
+    "description": "Droit du sol, regroupement familial, accès aux aides sociales (dont AME) et politique d'asile."
+  },
+  {
+    "id": "securite-justice-institutions",
+    "label": "Sécurité, Justice & Institutions",
+    "shortLabel": "Sécurité & Institutions",
+    "description": "Peines planchers et prisons, moyens des forces de l'ordre, justice des mineurs et référendum d'initiative citoyenne."
+  },
+  {
+    "id": "europe-defense-international",
+    "label": "Europe, Défense & International",
+    "shortLabel": "Europe & Défense",
+    "description": "Intégration européenne, primauté du droit national, OTAN et soutien militaire et financier à l'Ukraine."
+  }
+]

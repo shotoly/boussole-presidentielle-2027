@@ -1,0 +1,2317 @@
+[
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "smic-salaires",
+    "score": 2,
+    "summary": "Revendique un SMIC porté à au moins 2 200 € nets par mois et l'indexation des salaires, allocations et pensions sur l'inflation.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "taxation-patrimoine",
+    "score": 2,
+    "summary": "Écarte la simple taxation des riches au profit de l'abolition de l'héritage sur les grands capitaux et de l'expropriation sans indemnité des grands groupes.",
+    "sourceLabel": "Poligraph — Nathalie Arthaud : programme 2027",
+    "sourceUrl": "https://poligraph.fr/elections/presidentielle-2027/candidats/nathalie-arthaud"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "reduction-depenses-publiques",
+    "score": -2,
+    "summary": "Prône la réquisition des profits des marchands d'armes pour financer écoles et hôpitaux et rouvrir les maternités et centres de santé de proximité.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "impots-production-entreprises",
+    "score": -2,
+    "summary": "Propose l'expropriation sans indemnité ni rachat des grands groupes capitalistes (pétrole, armement) et leur gestion par les travailleurs.",
+    "sourceLabel": "Poligraph — Nathalie Arthaud : programme 2027",
+    "sourceUrl": "https://poligraph.fr/elections/presidentielle-2027/candidats/nathalie-arthaud"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "retraite-capitalisation",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "retraite-age-65",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "conditionnement-aides-sociales",
+    "score": -2,
+    "summary": "Revendique une hausse massive des salaires, allocations et pensions indexés sur l'inflation et le partage du travail sans baisse de salaire.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "nucleaire-relance",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "eolien-arret-subventions",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "normes-ecologiques-zfe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "logement-sru-dpe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "droit-du-sol-suppression",
+    "score": -2,
+    "summary": "Défend la liberté de circulation, la régularisation de tous les sans-papiers et le droit de vote des travailleurs immigrés.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "regroupement-familial-quotas",
+    "score": -2,
+    "summary": "Prône la liberté de circulation et la régularisation de tous les sans-papiers, à l'opposé des quotas restrictifs.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "priorite-nationale-aides",
+    "score": -2,
+    "summary": "Revendique l'égalité des droits, la régularisation de tous les sans-papiers et le droit de vote des travailleurs immigrés.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "asile-expulsions-cra",
+    "score": -2,
+    "summary": "Demande la régularisation de tous les sans-papiers et la liberté de circulation.",
+    "sourceLabel": "Votons 2027 — Programme de Nathalie Arthaud",
+    "sourceUrl": "https://votons-2027.fr/candidats/arthaud/programme"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "peines-planchers-prisons",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "justice-mineurs-familles",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "ric-democratie-directe",
+    "score": 1,
+    "summary": "Prône la révocabilité permanente des élus et leur rémunération au salaire moyen.",
+    "sourceLabel": "Swipe ton vote — Lutte ouvrière : Institutions & démocratie",
+    "sourceUrl": "https://swipetonvote.fr/partis/lutte-ouvriere/programme/institutions"
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "europe-integration",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "primaute-droit-national",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nathalie-arthaud",
+    "questionId": "soutien-ukraine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "smic-salaires",
+    "score": 2,
+    "summary": "Passage immédiat du SMIC à 1 700 € nets par mois, indexation des salaires sur l'inflation et +10 % sur le point d'indice des fonctionnaires.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "taxation-patrimoine",
+    "score": 2,
+    "summary": "ISF climatique, taxe Zucman de 2 % sur les patrimoines de plus de 100 millions d'euros, exit tax renforcée et fin de la flat tax.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "reduction-depenses-publiques",
+    "score": -2,
+    "summary": "Budget 2027 prévoyant 81,7 Md€ de dépenses nouvelles face à 106,4 Md€ de recettes nouvelles et suspension de la règle européenne des 3 %.",
+    "sourceLabel": "LCP — Ce qui change dans le programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "impots-production-entreprises",
+    "score": -2,
+    "summary": "Impôt sur les sociétés progressif jusqu'à 33 %, taxe permanente sur les superprofits et rachats d'actions et renforcement de la taxe GAFAM.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "retraite-capitalisation",
+    "score": -2,
+    "summary": "Défend exclusivement la retraite par répartition sans pilier de capitalisation.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "retraite-age-65",
+    "score": -2,
+    "summary": "Abrogation de la réforme de 2023 puis retour à la retraite à 60 ans à taux plein pour 40 annuités, avec pension minimale à 1 400 € nets.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "conditionnement-aides-sociales",
+    "score": -2,
+    "summary": "Création d'une garantie d'autonomie au seuil de pauvreté (1 337 € mensuels pour une personne seule), déployée d'abord pour les jeunes dès 18 ans.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": -2,
+    "summary": "Gratuité intégrale de l'école (cantine, transports, fournitures) et de l'université, et suppression de Parcoursup et Mon Master.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "nucleaire-relance",
+    "score": -2,
+    "summary": "Arrêt des nouveaux réacteurs EPR2 et fermeture progressive des centrales nucléaires sans prolongation au-delà de 60 ans (100 % renouvelables en 2060).",
+    "sourceLabel": "LCP — Ce qui change dans le programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "eolien-arret-subventions",
+    "score": -2,
+    "summary": "Planification écologique visant 100 % d'énergies renouvelables au plus tard en 2060 et la sortie des énergies fossiles avant 2050.",
+    "sourceLabel": "L'Avenir en commun — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://www.lavenirencommun.org/"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "normes-ecologiques-zfe",
+    "score": -2,
+    "summary": "Inscription de la règle verte dans la Constitution, interdiction immédiate du glyphosate et des néonicotinoïdes et fin des vols de nuit.",
+    "sourceLabel": "Public Sénat — Accord LFI–Les Écologistes",
+    "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-laccord-historique-conclu-entre-les-ecologistes-et-lfi"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "logement-sru-dpe",
+    "score": -2,
+    "summary": "Production de 200 000 logements publics par an (+30 000 logements jeunes) et objectif de 700 000 rénovations thermiques par an dans l'accord LFI–Les Écologistes.",
+    "sourceLabel": "Public Sénat — Accord LFI–Les Écologistes",
+    "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-laccord-historique-conclu-entre-les-ecologistes-et-lfi"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "droit-du-sol-suppression",
+    "score": -2,
+    "summary": "Défend le droit du sol intégral.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "regroupement-familial-quotas",
+    "score": -2,
+    "summary": "Carte de séjour de 10 ans et régularisation des travailleurs, étudiants et parents d'élèves sans papiers.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "priorite-nationale-aides",
+    "score": -2,
+    "summary": "Intégration de l'Aide médicale d'État (AME) au régime général de la Sécurité sociale.",
+    "sourceLabel": "Votons 2027 — Jean-Luc Mélenchon : Santé",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme/sante"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "asile-expulsions-cra",
+    "score": -2,
+    "summary": "Fermeture des centres de rétention administrative (CRA) et régularisation des travailleurs, étudiants et parents d'élèves sans papiers.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "peines-planchers-prisons",
+    "score": -2,
+    "summary": "Privilégie la police de proximité plutôt que les peines planchers et le tout-carcéral.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": -2,
+    "summary": "Interdiction des LBD, tasers et grenades de désencerclement, et remplacement de l'IGPN/IGGN par une autorité indépendante rattachée au Défenseur des droits.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "justice-mineurs-familles",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "ric-democratie-directe",
+    "score": 2,
+    "summary": "Assemblée constituante fondant la VIe République avec Référendum d'initiative citoyenne (y compris révocatoire), proportionnelle et abrogation du 49.3.",
+    "sourceLabel": "Votons 2027 — Programme de Jean-Luc Mélenchon",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "europe-integration",
+    "score": -1,
+    "summary": "Rejette toute sortie de l'UE ou de l'euro mais assume la désobéissance aux règles bloquantes ; l'accord LFI–Les Écologistes écarte le saut fédéral et le commandement militaire européen.",
+    "sourceLabel": "LCP — Accord entre les insoumis et les écologistes",
+    "sourceUrl": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "primaute-droit-national",
+    "score": 1,
+    "summary": "Assume la désobéissance aux règles européennes bloquantes et la suspension de la règle des 3 % sans quitter l'Union européenne.",
+    "sourceLabel": "Votons 2027 — Jean-Luc Mélenchon : Europe",
+    "sourceUrl": "https://votons-2027.fr/candidats/melenchon/programme/europe"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "otan-maintien",
+    "score": -2,
+    "summary": "Défend une sortie graduelle de l'OTAN (compromis acté dans l'accord LFI–Les Écologistes).",
+    "sourceLabel": "LCP — Accord entre les insoumis et les écologistes",
+    "sourceUrl": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+  },
+  {
+    "candidateId": "jean-luc-melenchon",
+    "questionId": "soutien-ukraine",
+    "score": 0,
+    "summary": "Soutien à l'intangibilité des frontières de l'Ukraine avec livraison d'armes défensives uniquement (hors armes de longue portée).",
+    "sourceLabel": "LCP — Accord entre les insoumis et les écologistes",
+    "sourceUrl": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+  },
+
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "smic-salaires",
+    "score": 2,
+    "summary": "SMIC à 2 200 € brut par mois, rétablissement de l'échelle mobile indexant salaires et retraites sur l'inflation et semaine de 32 heures sans perte de salaire.",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "taxation-patrimoine",
+    "score": 2,
+    "summary": "ISF renforcé et taxation des grands héritages (avec exonération pour les classes populaires).",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "reduction-depenses-publiques",
+    "score": -2,
+    "summary": "Fonds public d'investissement de 500 Md€ sur cinq ans, création de 500 000 emplois publics et fin définitive de la règle des 3 %.",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "impots-production-entreprises",
+    "score": -2,
+    "summary": "Nationalisation de TotalEnergies, Engie et des grandes banques et assurances privées (BNP Paribas, Société générale, Axa).",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "retraite-capitalisation",
+    "score": -2,
+    "summary": "Défend exclusivement la retraite par répartition avec retour à 60 ans à taux plein.",
+    "sourceLabel": "Civiqo — Retraites : Fabien Roussel",
+    "sourceUrl": "https://www.civiqo.fr/presidentielle-2027/programmes/retraites/fabien-roussel"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "retraite-age-65",
+    "score": -2,
+    "summary": "Retour à la retraite à 60 ans à taux plein et pension minimale portée à 1 200 € nets.",
+    "sourceLabel": "Civiqo — Retraites : Fabien Roussel",
+    "sourceUrl": "https://www.civiqo.fr/presidentielle-2027/programmes/retraites/fabien-roussel"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "conditionnement-aides-sociales",
+    "score": -2,
+    "summary": "Revenu étudiant de 850 €/mois, repas à 1 € dans le scolaire et 100 % Sécurité sociale.",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Relance massive du nucléaire public : jusqu'à 20 réacteurs EPR2 et 12 SMR d'ici 2050.",
+    "sourceLabel": "Swipe ton vote — Programme PCF 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/parti-communiste"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "eolien-arret-subventions",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "normes-ecologiques-zfe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "logement-sru-dpe",
+    "score": -2,
+    "summary": "Programme de construction publique de deux millions de logements.",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "droit-du-sol-suppression",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "regroupement-familial-quotas",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "priorite-nationale-aides",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "asile-expulsions-cra",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "peines-planchers-prisons",
+    "score": -1,
+    "summary": "Privilégie le recrutement de 30 000 policiers de proximité dans le cadre de son plan d'emplois publics.",
+    "sourceLabel": "Votons 2027 — Programme PCF 2027 : Fabien Roussel",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "justice-mineurs-familles",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "ric-democratie-directe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "europe-integration",
+    "score": -1,
+    "summary": "Défend la fin définitive des 3 % et le contrôle démocratique de la BCE, tout en restant dans l'euro.",
+    "sourceLabel": "Votons 2027 — Fabien Roussel : Europe",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme/europe"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "primaute-droit-national",
+    "score": 1,
+    "summary": "Prône l'affranchissement définitif de la règle budgétaire européenne des 3 % et le contrôle démocratique de la BCE.",
+    "sourceLabel": "Votons 2027 — Fabien Roussel : Europe",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme/europe"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "otan-maintien",
+    "score": -2,
+    "summary": "Défend la sortie de l'OTAN et la signature du Traité d'interdiction des armes nucléaires (TIAN).",
+    "sourceLabel": "Votons 2027 — Fabien Roussel : Europe",
+    "sourceUrl": "https://votons-2027.fr/candidats/roussel/programme/europe"
+  },
+  {
+    "candidateId": "fabien-roussel",
+    "questionId": "soutien-ukraine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "smic-salaires",
+    "score": 2,
+    "summary": "SMIC porté à 1 600 € nets en deux ans (objectif 1 700 € mentionné) et hausse de 85 à 150 € nets/mois sous 4 000 € via une CSG progressive.",
+    "sourceLabel": "Votons 2027 — Raphaël Glucksmann : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/glucksmann/programme/economie"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "taxation-patrimoine",
+    "score": 2,
+    "summary": "Taxation des 1 % des plus gros héritages et contribution exceptionnelle de 5 % levée une année sur les patrimoines de plus de 100 M€ (50 Md€).",
+    "sourceLabel": "Programme de Raphaël Glucksmann 2027 (PDF)",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme-raphael-glucksmann-2027.pdf"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "reduction-depenses-publiques",
+    "score": -1,
+    "summary": "Engage 200 Md€ d'investissements publics sur cinq ans pour la transition écologique, en visant la stabilisation de la dette en 2032.",
+    "sourceLabel": "WikiGlucksmann — Programme 2027 par thème",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme.html"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "impots-production-entreprises",
+    "score": -1,
+    "summary": "Taxation des superprofits et élargissement du financement social à l'IA et aux robots.",
+    "sourceLabel": "WikiGlucksmann — Programme 2027 par thème",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme.html"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "retraite-capitalisation",
+    "score": -2,
+    "summary": "Maintient exclusivement la retraite par répartition dans un « nouveau contrat entre les générations ».",
+    "sourceLabel": "Votons 2027 — Raphaël Glucksmann : Retraites",
+    "sourceUrl": "https://votons-2027.fr/candidats/glucksmann/programme/retraite"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "retraite-age-65",
+    "score": -1,
+    "summary": "Abrogation de la réforme de 2023 au profit d'une modularité fondée sur la pénibilité et l'espérance de vie en bonne santé (départs plus précoces pour métiers pénibles, plus tardifs pour cadres).",
+    "sourceLabel": "Votons 2027 — Raphaël Glucksmann : Retraites",
+    "sourceUrl": "https://votons-2027.fr/candidats/glucksmann/programme/retraite"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "conditionnement-aides-sociales",
+    "score": -1,
+    "summary": "Généralisation de Territoires zéro chômeur de longue durée et élargissement du financement social plutôt qu'un plafonnement des aides.",
+    "sourceLabel": "WikiGlucksmann — Programme 2027 par thème",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme.html"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": -2,
+    "summary": "Plan de sauvetage de l'école publique axé sur la mixité sociale, la revalorisation enseignante et la rénovation annuelle de 4 000 écoles et 2 800 collèges/lycées.",
+    "sourceLabel": "Public Sénat — Propositions de Raphaël Glucksmann",
+    "sourceUrl": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "nucleaire-relance",
+    "score": 1,
+    "summary": "Assume un mix énergétique associant nucléaire conforté et énergies renouvelables, avec un prix de l'électricité indexé sur le coût français.",
+    "sourceLabel": "WikiGlucksmann — Programme 2027 par thème",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme.html"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "eolien-arret-subventions",
+    "score": -2,
+    "summary": "Mix nucléaire conforté et énergies renouvelables appuyé par 200 Md€ d'investissements publics pour sortir des énergies fossiles.",
+    "sourceLabel": "WikiGlucksmann — Programme 2027 par thème",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme.html"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "normes-ecologiques-zfe",
+    "score": -2,
+    "summary": "200 Md€ pour la neutralité carbone en 2050, leasing social massif de véhicules électriques européens et Pass Mobilité Jeunes à 1 €/jour.",
+    "sourceLabel": "WikiGlucksmann — Programme 2027 par thème",
+    "sourceUrl": "https://www.wikiglucksmann.fr/programme.html"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "logement-sru-dpe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "droit-du-sol-suppression",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "regroupement-familial-quotas",
+    "score": -1,
+    "summary": "Convention citoyenne sur l'immigration, régularisation des travailleurs sans papiers et ouverture de voies légales d'immigration économique européenne.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "priorite-nationale-aides",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "asile-expulsions-cra",
+    "score": -2,
+    "summary": "Défend la régularisation des travailleurs sans papiers et des voies légales d'immigration économique européenne.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "peines-planchers-prisons",
+    "score": -1,
+    "summary": "Associe police de proximité et frappe financière contre le narcotrafic (TRACFIN, office anti-blanchiment, parquet financier européen).",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": -1,
+    "summary": "Mise sur la police de proximité et les moyens financiers d'enquête contre le narcotrafic.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "justice-mineurs-familles",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "ric-democratie-directe",
+    "score": 1,
+    "summary": "Propose un droit d'initiative citoyenne, une Assemblée citoyenne du futur et le scrutin proportionnel régional immédiat.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "europe-integration",
+    "score": 2,
+    "summary": "Saut fédéral européen : suppression du droit de veto, emprunt communautaire de 500 Md€ (défense et transition), Buy European Act et parapluie nucléaire européen.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "primaute-droit-national",
+    "score": -2,
+    "summary": "Promeut un saut fédéral européen avec suppression du droit de veto au niveau communautaire.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "raphael-glucksmann",
+    "questionId": "soutien-ukraine",
+    "score": 2,
+    "summary": "Soutien ferme à l'Ukraine, emprunt européen de 500 Md€ incluant la défense et extension du parapluie nucléaire français sous décision nationale.",
+    "sourceLabel": "MonVote2027 — Raphaël Glucksmann",
+    "sourceUrl": "https://monvote2027.fr/candidat/glucksmann"
+  },
+
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "smic-salaires",
+    "score": 1,
+    "summary": "Bascule de plus de 200 Md€ de cotisations vers une CSG universelle élargie aux tokens d'IA (+200 € nets/mois en moyenne, +100 € au SMIC).",
+    "sourceLabel": "La France humaniste — Programme économique",
+    "sourceUrl": "https://lafrancehumaniste.fr/programme/economie.html"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "taxation-patrimoine",
+    "score": 2,
+    "summary": "Impôt unique progressif sur le patrimoine des 1 % dès 2,2 M€ et taxation à 50–60 % des successions au-delà d'1 M€ (exonération jusqu'à 1 M€).",
+    "sourceLabel": "La France humaniste — Programme économique",
+    "sourceUrl": "https://lafrancehumaniste.fr/programme/economie.html"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "reduction-depenses-publiques",
+    "score": 1,
+    "summary": "Extinction de toutes les niches fiscales sur cinq ans (~35 Md€/an), 9 impôts verrouillés dans un code constitutionnel et déficit visé à 2,9 % en 2031.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "impots-production-entreprises",
+    "score": 2,
+    "summary": "Abolition des impôts de production et simplification ramenant plus de 400 taxes à neuf impôts.",
+    "sourceLabel": "La France humaniste — Programme économique",
+    "sourceUrl": "https://lafrancehumaniste.fr/programme/economie.html"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "retraite-capitalisation",
+    "score": 1,
+    "summary": "Troisième étage de capitalisation publique (15 Md€/an) adossé à un « Fonds France » de 1 200 Md€ d'actifs publics.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "retraite-age-65",
+    "score": -1,
+    "summary": "Abrogation des 64 ans puis référendum en 2028 instaurant un régime universel par points sans âge légal fixe, intégrant l'espérance de vie par métier.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "conditionnement-aides-sociales",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": -1,
+    "summary": "Maintien réel du budget de l'Éducation (+20 % par élève en dix ans) et modulation du financement public des écoles privées selon la mixité sociale.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "nucleaire-relance",
+    "score": 1,
+    "summary": "Poursuite des 6 réacteurs EPR2 et électricité au coût du nucléaire français (-15 % sur la facture).",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "eolien-arret-subventions",
+    "score": -2,
+    "summary": "Associe la poursuite des 6 EPR2, le développement de l'éolien en mer et +4,5 Md€/an pour décarboner.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "normes-ecologiques-zfe",
+    "score": -1,
+    "summary": "Investissement de +4,5 Md€/an pour la décarbonation et 1 million de voitures électriques en leasing social.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "logement-sru-dpe",
+    "score": -1,
+    "summary": "Plan de 500 000 logements par an (dont 100 000 sociaux) et garantie locative universelle.",
+    "sourceLabel": "Le Rempart — Programme de Dominique de Villepin",
+    "sourceUrl": "https://www.le-rempart.org/presidentielle-2027/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "droit-du-sol-suppression",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "regroupement-familial-quotas",
+    "score": 0,
+    "summary": "Loi pluriannuelle sur l'immigration et enregistrement biométrique des sans-papiers, tout en rejetant toute dérogation à la CEDH.",
+    "sourceLabel": "MonVote2027 — Dominique de Villepin",
+    "sourceUrl": "https://monvote2027.fr/candidat/devillepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "priorite-nationale-aides",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "asile-expulsions-cra",
+    "score": 0,
+    "summary": "Enregistrement biométrique des sans-papiers dans une loi pluriannuelle, sans aucune dérogation à la CEDH.",
+    "sourceLabel": "MonVote2027 — Dominique de Villepin",
+    "sourceUrl": "https://monvote2027.fr/candidat/devillepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "peines-planchers-prisons",
+    "score": 1,
+    "summary": "Agence anti-narcotrafic sur le modèle de la DEA, Procureur général de la Nation élu et 15 000 places en structures éducatives fermées.",
+    "sourceLabel": "MonVote2027 — Dominique de Villepin",
+    "sourceUrl": "https://monvote2027.fr/candidat/devillepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "justice-mineurs-familles",
+    "score": 1,
+    "summary": "Création de 15 000 places en structures éducatives fermées.",
+    "sourceLabel": "MonVote2027 — Dominique de Villepin",
+    "sourceUrl": "https://monvote2027.fr/candidat/devillepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "ric-democratie-directe",
+    "score": 1,
+    "summary": "Référendum contraignant déclenché à partir de 5 millions de signatures et vote de confiance obligatoire pour tout gouvernement.",
+    "sourceLabel": "La France humaniste — Projet institutions",
+    "sourceUrl": "https://lafrancehumaniste.fr/programme/institutions.html"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "europe-integration",
+    "score": 1,
+    "summary": "Conseil de sécurité européen à cinq, DARPA européenne et consortium européen pour une IA souveraine de bien commun.",
+    "sourceLabel": "Votons 2027 — Dominique de Villepin : Europe",
+    "sourceUrl": "https://votons-2027.fr/candidats/villepin/programme/europe"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "primaute-droit-national",
+    "score": -2,
+    "summary": "Rejette explicitement toute dérogation à la Convention européenne des droits de l'homme (CEDH).",
+    "sourceLabel": "MonVote2027 — Dominique de Villepin",
+    "sourceUrl": "https://monvote2027.fr/candidat/devillepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "otan-maintien",
+    "score": 1,
+    "summary": "Défend un pilier européen au sein de l'OTAN.",
+    "sourceLabel": "Baromètre 2027 — Dominique de Villepin",
+    "sourceUrl": "https://barometre-2027.fr/programmes/dominique-de-villepin"
+  },
+  {
+    "candidateId": "dominique-de-villepin",
+    "questionId": "soutien-ukraine",
+    "score": 2,
+    "summary": "Soutien pérenne à l'Ukraine avec adhésion graduelle à l'UE et LPM 2031–2036 visant 3,5 % du PIB pour la défense.",
+    "sourceLabel": "Baromètre 2027 — Dominique de Villepin",
+    "sourceUrl": "https://barometre-2027.fr/programmes/dominique-de-villepin"
+  },
+
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "smic-salaires",
+    "score": -1,
+    "summary": "Privilégie la suppression de la CSG sous 3 000 € bruts (+250 à +270 € nets/mois) et la fin du plafond légal d'heures supplémentaires plutôt qu'une hausse du SMIC brut.",
+    "sourceLabel": "Gabriel Attal 2027 — Augmenter les salaires",
+    "sourceUrl": "https://attalpresident.fr/programme/urgences/augmenter-les-salaires"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "taxation-patrimoine",
+    "score": -2,
+    "summary": "Engagement de zéro hausse d'impôt et abattement de 100 000 € étendu aux donations aux petits-enfants.",
+    "sourceLabel": "Votons 2027 — Gabriel Attal : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/attal/programme/economie"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "reduction-depenses-publiques",
+    "score": 2,
+    "summary": "150 Md€ d'économies sur cinq ans (frein d'urgence 20 Md€, année blanche 2028, -100 000 postes publics hors régalien/Éducation) et règle d'or constitutionnelle.",
+    "sourceLabel": "Trajectoires France — Programme de Gabriel Attal",
+    "sourceUrl": "https://trajectoiresfrance.com/programmes/renaissance/"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "impots-production-entreprises",
+    "score": 1,
+    "summary": "Zéro hausse d'impôt, remplacement du Code du travail par une « Constitution du travail » d'une cinquantaine de pages et 200 Md€ (public-privé) pour l'IA.",
+    "sourceLabel": "Gabriel Attal 2027 — Travail",
+    "sourceUrl": "https://attalpresident.fr/programme/thematiques/travail"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "retraite-capitalisation",
+    "score": 2,
+    "summary": "PER de 1 000 € ouvert par l'État à chaque naissance et fléchage obligatoire de 50 % de l'intéressement et de la participation.",
+    "sourceLabel": "Gabriel Attal 2027 — 1 000 € à chaque nouveau-né",
+    "sourceUrl": "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "retraite-age-65",
+    "score": 1,
+    "summary": "Suppression de l'âge légal fixe au profit de la seule durée de cotisation dans une gestion paritaire à l'équilibre (carrières longues/pénibles protégées).",
+    "sourceLabel": "Gabriel Attal 2027 — 1 000 € à chaque nouveau-né",
+    "sourceUrl": "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 2,
+    "summary": "Allocation sociale unique plafonnée à 75 % du SMIC assortie de 15 heures d'activité obligatoires pour le RSA.",
+    "sourceLabel": "Votons 2027 — Gabriel Attal : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/attal/programme/economie"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 1,
+    "summary": "Généralisation des groupes de niveau, IA comme savoir fondamental et revalorisation enseignante (+200 € à +500 € nets/mois).",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Construction de 14 nouveaux réacteurs EPR.",
+    "sourceLabel": "Dialogue 2027 — Gabriel Attal : positions et sources",
+    "sourceUrl": "https://dialogue2027.fr/candidats/gabriel-attal"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "eolien-arret-subventions",
+    "score": -1,
+    "summary": "Doublement des fonds pour la géoénergie aux côtés de la relance nucléaire (14 EPR).",
+    "sourceLabel": "Dialogue 2027 — Gabriel Attal : positions et sources",
+    "sourceUrl": "https://dialogue2027.fr/candidats/gabriel-attal"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "normes-ecologiques-zfe",
+    "score": -1,
+    "summary": "Ministère de l'Eau avec dépistage automatique des PFAS et voiture électrique française à 10 000 €.",
+    "sourceLabel": "Dialogue 2027 — Gabriel Attal : positions et sources",
+    "sourceUrl": "https://dialogue2027.fr/candidats/gabriel-attal"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "logement-sru-dpe",
+    "score": 1,
+    "summary": "Deux ans sans impôt sur la plus-value immobilière, statut du bailleur privé et garantie universelle des loyers.",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "droit-du-sol-suppression",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "regroupement-familial-quotas",
+    "score": 1,
+    "summary": "Immigration à points avec quotas bisannuels et durcissement du regroupement familial.",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "priorite-nationale-aides",
+    "score": -1,
+    "summary": "Inscription d'une « préférence travail » dans la Constitution, mais sans suppression de l'Aide médicale d'État (AME).",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "asile-expulsions-cra",
+    "score": 1,
+    "summary": "Création de 3 000 places supplémentaires de rétention administrative.",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "peines-planchers-prisons",
+    "score": 1,
+    "summary": "Principe « tu casses, tu répares », perpétuité réelle pour les prédateurs sexuels et +3 000 magistrats et greffiers.",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": 2,
+    "summary": "Reconnaissance faciale contre les casseurs, coupure ciblée des réseaux sociaux lors d'émeutes et surveillance de type « fichés S ».",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "justice-mineurs-familles",
+    "score": 2,
+    "summary": "Responsabilité financière des deux parents de mineurs délinquants et principe « tu casses, tu répares ».",
+    "sourceLabel": "Gabriel Attal 2027 — Mon programme",
+    "sourceUrl": "https://attalpresident.fr/programme"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "ric-democratie-directe",
+    "score": 1,
+    "summary": "Réforme institutionnelle instaurant une journée référendaire annuelle.",
+    "sourceLabel": "Dialogue 2027 — Gabriel Attal : positions et sources",
+    "sourceUrl": "https://dialogue2027.fr/candidats/gabriel-attal"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "europe-integration",
+    "score": 2,
+    "summary": "Défend les « États-Unis d'Europe », un dôme de fer européen anti-missiles/drones, l'extension du parapluie nucléaire français et le retour du Royaume-Uni dans l'UE.",
+    "sourceLabel": "Dialogue 2027 — Gabriel Attal : positions et sources",
+    "sourceUrl": "https://dialogue2027.fr/candidats/gabriel-attal"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "primaute-droit-national",
+    "score": -2,
+    "summary": "Prône une intégration européenne accrue vers les « États-Unis d'Europe ».",
+    "sourceLabel": "Dialogue 2027 — Gabriel Attal : positions et sources",
+    "sourceUrl": "https://dialogue2027.fr/candidats/gabriel-attal"
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "gabriel-attal",
+    "questionId": "soutien-ukraine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "smic-salaires",
+    "score": -2,
+    "summary": "Sortie des 35 heures par accord d'entreprise et exonération des heures supplémentaires (0 cotisation patronale > 37e heure) plutôt qu'une hausse du SMIC.",
+    "sourceLabel": "Votons 2027 — Édouard Philippe : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/philippe/programme/economie"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "taxation-patrimoine",
+    "score": -2,
+    "summary": "Moratoire de cinq ans sur tout nouvel impôt et toute nouvelle norme.",
+    "sourceLabel": "Quizz du Berger — Programme d'Édouard Philippe",
+    "sourceUrl": "https://www.quizz-du-berger.com/blog/programme-edouard-philippe-presidentielle-2027"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "reduction-depenses-publiques",
+    "score": 2,
+    "summary": "Règle d'or constitutionnelle par référendum (< 3 % de déficit), près de 150 Md€ d'économies et non-remplacement d'un fonctionnaire sur trois.",
+    "sourceLabel": "Quizz du Berger — Programme d'Édouard Philippe",
+    "sourceUrl": "https://www.quizz-du-berger.com/blog/programme-edouard-philippe-presidentielle-2027"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "impots-production-entreprises",
+    "score": 2,
+    "summary": "« Deal fiscal » échangeant 50 Md€ de baisse d'impôts de production contre 50 Md€ d'aides publiques supprimées.",
+    "sourceLabel": "Quizz du Berger — Programme d'Édouard Philippe",
+    "sourceUrl": "https://www.quizz-du-berger.com/blog/programme-edouard-philippe-presidentielle-2027"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "retraite-capitalisation",
+    "score": 2,
+    "summary": "Capitalisation collective généralisée et PER doté de 500 € par l'État au premier emploi.",
+    "sourceLabel": "Avec Édouard 2027 — Retraites",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme/retraites"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "retraite-age-65",
+    "score": 2,
+    "summary": "Cap à 65 ans et 45 annuités en moins de dix ans, en préservant les départs anticipés pour un tiers des actifs (handicap, incapacité, invalidité, carrières longues).",
+    "sourceLabel": "Avec Édouard 2027 — Retraites",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme/retraites"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 1,
+    "summary": "Indemnisation chômage ramenée à 12 mois maximum pour les moins de 50 ans, généralisation de 3 jours de carence (privé/public) et prélèvement des amendes sur prestations sociales.",
+    "sourceLabel": "Quizz du Berger — Programme d'Édouard Philippe",
+    "sourceUrl": "https://www.quizz-du-berger.com/blog/programme-edouard-philippe-presidentielle-2027"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 2,
+    "summary": "Statut d'école publique autonome (chefs d'établissement recrutant et décidant de l'uniforme), interdiction des téléphones et +20 % de rémunération moyenne pour les enseignants.",
+    "sourceLabel": "Avec Édouard 2027 — Le programme",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Construction de 14 nouveaux réacteurs EPR.",
+    "sourceLabel": "Swipe ton vote — Programme Horizons 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/horizons"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "eolien-arret-subventions",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "normes-ecologiques-zfe",
+    "score": 1,
+    "summary": "Zéro surtransposition agricole, réserves d'eau agricoles et fonds d'adaptation climatique de 2 Md€/an.",
+    "sourceLabel": "Avec Édouard 2027 — Adaptation climatique",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme/adaptation-climatique"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "logement-sru-dpe",
+    "score": 1,
+    "summary": "Gel des normes de construction pendant cinq ans et suppression des « frais de notaire » pour le premier achat des moins de 35 ans.",
+    "sourceLabel": "Avec Édouard 2027 — Le programme",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "droit-du-sol-suppression",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "regroupement-familial-quotas",
+    "score": 2,
+    "summary": "Division par deux de l'immigration légale, suspension du regroupement familial sur tout le quinquennat, quotas votés par le Parlement et dénonciation de l'accord de 1968.",
+    "sourceLabel": "Avec Édouard 2027 — Le programme",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "priorite-nationale-aides",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "asile-expulsions-cra",
+    "score": 2,
+    "summary": "Fin de l'asile à vie et moratoire migratoire total à Mayotte avec centres de retour.",
+    "sourceLabel": "Avec Édouard 2027 — Le programme",
+    "sourceUrl": "https://www.edouardphilippe.fr/programme"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "peines-planchers-prisons",
+    "score": 2,
+    "summary": "Peines planchers, courtes peines dès la première infraction avec 30 000 places de prison dédiées et suppression du juge d'application des peines.",
+    "sourceLabel": "Swipe ton vote — Programme Horizons 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/horizons"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": 2,
+    "summary": "État d'urgence contre le narcotrafic incluant le recours à la reconnaissance faciale ciblée.",
+    "sourceLabel": "Swipe ton vote — Programme Horizons 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/horizons"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "justice-mineurs-familles",
+    "score": 1,
+    "summary": "Prélèvement des amendes sur les prestations sociales.",
+    "sourceLabel": "Swipe ton vote — Programme Horizons 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/horizons"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "ric-democratie-directe",
+    "score": 1,
+    "summary": "Recours au référendum pour inscrire la règle d'or budgétaire dans la Constitution (sans RIC généralisé mentionné).",
+    "sourceLabel": "Quizz du Berger — Programme d'Édouard Philippe",
+    "sourceUrl": "https://www.quizz-du-berger.com/blog/programme-edouard-philippe-presidentielle-2027"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "europe-integration",
+    "score": 2,
+    "summary": "Achèvement du marché unique européen et instauration d'un Buy European Tech Act.",
+    "sourceLabel": "Swipe ton vote — Programme Horizons 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/horizons"
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "primaute-droit-national",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "edouard-philippe",
+    "questionId": "soutien-ukraine",
+    "score": 2,
+    "summary": "Soutien à l'Ukraine, budget militaire porté à 3 % du PIB, 250 000 réservistes et rétablissement du service national obligatoire.",
+    "sourceLabel": "Swipe ton vote — Programme Horizons 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/horizons"
+  },
+
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "smic-salaires",
+    "score": -2,
+    "summary": "Rétrocède 120 Md€ aux actifs en salaire net (~+400 €/mois) via baisse de la CSG d'activité (9,2 % à 6,6 %) et cotisations, avec contrat de travail unique.",
+    "sourceLabel": "Carriva — Programme économique et retraites de David Lisnard",
+    "sourceUrl": "https://carriva.fr/blog/programme-retraite-david-lisnard-2027"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "taxation-patrimoine",
+    "score": -2,
+    "summary": "Suppression de l'IFI et des droits de succession en ligne directe, et déplafonnement intégral du quotient familial.",
+    "sourceLabel": "Carriva — Programme économique et retraites de David Lisnard",
+    "sourceUrl": "https://carriva.fr/blog/programme-retraite-david-lisnard-2027"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "reduction-depenses-publiques",
+    "score": 2,
+    "summary": "200 Md€ d'économies publiques d'ici 2032 (dont 80 Md€ dès la 1re année), dépense publique sous 50 % du PIB et non-remplacement massif dans la fonction publique.",
+    "sourceLabel": "Carriva — Programme économique et retraites de David Lisnard",
+    "sourceUrl": "https://carriva.fr/blog/programme-retraite-david-lisnard-2027"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "impots-production-entreprises",
+    "score": 2,
+    "summary": "Baisse de 40 Md€ des impôts de production (suppression C3S et CVAE) et impôt sur les sociétés national à 20 %.",
+    "sourceLabel": "Carriva — Programme économique et retraites de David Lisnard",
+    "sourceUrl": "https://carriva.fr/blog/programme-retraite-david-lisnard-2027"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "retraite-capitalisation",
+    "score": 2,
+    "summary": "Système mixte avec 40 % des cotisations en capitalisation individuelle obligatoire (dont 30 % déblocables pour acheter sa résidence principale).",
+    "sourceLabel": "Simulateur Lisnard 2027 — Retraites et santé",
+    "sourceUrl": "https://simulateur-lisnard2027.fr/retraites-sante/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "retraite-age-65",
+    "score": 2,
+    "summary": "Âge légal fixé à 65 ans (43,5 annuités), socle universel à 1 000 €/mois et fin des régimes spéciaux.",
+    "sourceLabel": "Carriva — Programme économique et retraites de David Lisnard",
+    "sourceUrl": "https://carriva.fr/blog/programme-retraite-david-lisnard-2027"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 1,
+    "summary": "Délai de 5 ans pour les aides non contributives et charges patronales négatives pour l'embauche de bénéficiaires du RSA longue durée.",
+    "sourceLabel": "Carriva — Programme économique et retraites de David Lisnard",
+    "sourceUrl": "https://carriva.fr/blog/programme-retraite-david-lisnard-2027"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 2,
+    "summary": "Suppression de la carte scolaire avec « chèque-éducation » public/privé et recrutement des enseignants par les chefs d'établissement (+20 % de salaires).",
+    "sourceLabel": "Simulateur Lisnard 2027 — Retraites et santé",
+    "sourceUrl": "https://simulateur-lisnard2027.fr/retraites-sante/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Relance du nucléaire (EPR, SMR, prolongation à 60 ans et traitement laser des déchets).",
+    "sourceLabel": "Swipe Your President — Programme de David Lisnard",
+    "sourceUrl": "https://swipeyourpresident.com/programmes/david-lisnard"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "eolien-arret-subventions",
+    "score": 1,
+    "summary": "Fait rentrer les énergies renouvelables dans le droit commun sans subventions hors marché.",
+    "sourceLabel": "Swipe Your President — Programme de David Lisnard",
+    "sourceUrl": "https://swipeyourpresident.com/programmes/david-lisnard"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "normes-ecologiques-zfe",
+    "score": 2,
+    "summary": "Retrait du principe de précaution de la Constitution et règle « une norme créée, deux supprimées ».",
+    "sourceLabel": "Swipe Your President — Programme de David Lisnard",
+    "sourceUrl": "https://swipeyourpresident.com/programmes/david-lisnard"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "logement-sru-dpe",
+    "score": 2,
+    "summary": "Abrogation de l'article 55 de la loi SRU, remplacement des interdictions DPE par un bonus-malus et décentralisation du ZAN aux intercommunalités.",
+    "sourceLabel": "Simulateur Lisnard 2027 — Retraites et santé",
+    "sourceUrl": "https://simulateur-lisnard2027.fr/retraites-sante/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "droit-du-sol-suppression",
+    "score": 2,
+    "summary": "Fin de l'automaticité du droit du sol.",
+    "sourceLabel": "Nouvelle Énergie — Programme Immigration",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "regroupement-familial-quotas",
+    "score": 2,
+    "summary": "Division par huit des titres de séjour et dénonciation de l'accord franco-algérien de 1968.",
+    "sourceLabel": "Nouvelle Énergie — Programme Immigration",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "priorite-nationale-aides",
+    "score": 2,
+    "summary": "Délai de 5 ans pour les aides non contributives et remplacement de l'AME par une aide d'urgence.",
+    "sourceLabel": "Nouvelle Énergie — Programme Immigration",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "asile-expulsions-cra",
+    "score": 2,
+    "summary": "Demandes d'asile déposées aux consulats et durée de rétention portée à 24 mois.",
+    "sourceLabel": "Nouvelle Énergie — Programme Immigration",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "peines-planchers-prisons",
+    "score": 2,
+    "summary": "Peines planchers, +15 000 places de prison et 50 % minimum de présence policière sur le terrain.",
+    "sourceLabel": "Nouvelle Énergie — Programme Sécurité",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": 2,
+    "summary": "Libre armement des polices municipales et 50 % minimum de présence policière sur le terrain.",
+    "sourceLabel": "Nouvelle Énergie — Programme Sécurité",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "justice-mineurs-familles",
+    "score": 2,
+    "summary": "Majorité pénale abaissée à 16 ans et comparution immédiate dès 13 ans pour les cas graves.",
+    "sourceLabel": "Nouvelle Énergie — Programme Sécurité",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "ric-democratie-directe",
+    "score": 2,
+    "summary": "Référendum d'initiative populaire praticable, septennat et remplacement des départements/régions par 40 à 50 Provinces par référendum.",
+    "sourceLabel": "Civiqo — Institutions & démocratie : David Lisnard",
+    "sourceUrl": "https://www.civiqo.fr/presidentielle-2027/programmes/institutions-democratie/david-lisnard"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "europe-integration",
+    "score": -1,
+    "summary": "Traité de démocratisation de l'Europe à gouvernance intergouvernementale.",
+    "sourceLabel": "Votons 2027 — David Lisnard : Europe",
+    "sourceUrl": "https://votons-2027.fr/candidats/lisnard/programme/europe"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "primaute-droit-national",
+    "score": 2,
+    "summary": "Primauté constitutionnelle du droit national, jusqu'à la sortie de la CEDH en dernier recours.",
+    "sourceLabel": "Nouvelle Énergie — Programme Immigration",
+    "sourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "otan-maintien",
+    "score": 2,
+    "summary": "Maintien plein de la France dans l'OTAN.",
+    "sourceLabel": "Swipe Your President — Programme de David Lisnard",
+    "sourceUrl": "https://swipeyourpresident.com/programmes/david-lisnard"
+  },
+  {
+    "candidateId": "david-lisnard",
+    "questionId": "soutien-ukraine",
+    "score": 2,
+    "summary": "Soutien militaire fort à l'Ukraine.",
+    "sourceLabel": "Swipe Your President — Programme de David Lisnard",
+    "sourceUrl": "https://swipeyourpresident.com/programmes/david-lisnard"
+  },
+
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "smic-salaires",
+    "score": -1,
+    "summary": "Baisse de 30 Md€/an de cotisations (~+500 €/an au salaire médian) et seuil « zéro cotisation » au-delà de 1 623 h/an (sortie des 35 h) plutôt qu'une hausse du SMIC.",
+    "sourceLabel": "Fondation IFRAP — Comparateur 2027",
+    "sourceUrl": "https://www.ifrap.org/comparateurs/presidentielle-2027"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "taxation-patrimoine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "reduction-depenses-publiques",
+    "score": 2,
+    "summary": "197 Md€ d'économies d'ici 2032, non-remplacement de 400 000 agents publics et règle d'or constitutionnelle soumise à référendum.",
+    "sourceLabel": "Public Sénat — Plan d'économies de Bruno Retailleau",
+    "sourceUrl": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "impots-production-entreprises",
+    "score": 2,
+    "summary": "Baisse de 15 Md€ d'impôts de production (suppression C3S, CVAE, CFE industrielle) et baisse des cotisations partagée salariés/entreprises.",
+    "sourceLabel": "Fondation IFRAP — Comparateur 2027",
+    "sourceUrl": "https://www.ifrap.org/comparateurs/presidentielle-2027"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "retraite-capitalisation",
+    "score": 1,
+    "summary": "Introduction d'une part de capitalisation dans le régime de retraites.",
+    "sourceLabel": "Boussole politique — Programme de Bruno Retailleau",
+    "sourceUrl": "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "retraite-age-65",
+    "score": 2,
+    "summary": "Départ possible dès 63 ans avec décote, taux plein à 65 ans et indexation de l'âge sur l'espérance de vie.",
+    "sourceLabel": "Boussole politique — Programme de Bruno Retailleau",
+    "sourceUrl": "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 2,
+    "summary": "Compte social unique plafonnant les aides non contributives à 70 % du SMIC net par adulte (hors handicap, dépendance et vieillesse) et jour de carence d'ordre public.",
+    "sourceLabel": "Boussole politique — Programme de Bruno Retailleau",
+    "sourceUrl": "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 2,
+    "summary": "Suppression de la carte scolaire, 1 000 établissements publics autonomes, retour des notes et de l'uniforme, et revalorisation indiciaire des enseignants.",
+    "sourceLabel": "Boussole politique — Programme de Bruno Retailleau",
+    "sourceUrl": "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Relance du nucléaire civil.",
+    "sourceLabel": "Boussole politique — Programme de Bruno Retailleau",
+    "sourceUrl": "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "eolien-arret-subventions",
+    "score": 1,
+    "summary": "Réduction des subventions aux nouvelles énergies renouvelables.",
+    "sourceLabel": "Boussole politique — Programme de Bruno Retailleau",
+    "sourceUrl": "https://boussolepolitique.fr/candidats-presidentielle-2027/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "normes-ecologiques-zfe",
+    "score": 2,
+    "summary": "Suppression des ZFE, du principe de précaution par référendum et de l'OFB, et autorisation de certains néonicotinoïdes.",
+    "sourceLabel": "Civiqo — Agriculture : Bruno Retailleau",
+    "sourceUrl": "https://www.civiqo.fr/presidentielle-2027/programmes/agriculture/bruno-retailleau"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "logement-sru-dpe",
+    "score": 2,
+    "summary": "Fin des quotas SRU, abrogation du ZAN, levée des interdictions DPE, fin de l'encadrement des loyers et gel des normes pendant dix ans.",
+    "sourceLabel": "Bruno Retailleau 2027 — Logement",
+    "sourceUrl": "https://www.avecretailleau.fr/projet/theme/logement"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "droit-du-sol-suppression",
+    "score": 2,
+    "summary": "Suppression du droit du sol.",
+    "sourceLabel": "Swipe ton vote — Programme LR 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/les-republicains"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "regroupement-familial-quotas",
+    "score": 2,
+    "summary": "Quotas migratoires législatifs et durcissement du regroupement familial (21 ans, 24 mois).",
+    "sourceLabel": "Swipe ton vote — Programme LR 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/les-republicains"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "priorite-nationale-aides",
+    "score": 2,
+    "summary": "Condition de 5 ans de séjour et de travail pour les aides non contributives et transformation de l'AME en aide médicale d'urgence.",
+    "sourceLabel": "Swipe ton vote — Programme LR 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/les-republicains"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "asile-expulsions-cra",
+    "score": 2,
+    "summary": "Centres de retour vers des pays tiers.",
+    "sourceLabel": "Swipe ton vote — Programme LR 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/les-republicains"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "peines-planchers-prisons",
+    "score": 2,
+    "summary": "Rétablissement des courtes peines effectives, peines planchers et guerre contre le narcotrafic.",
+    "sourceLabel": "Swipe ton vote — Programme LR 2027",
+    "sourceUrl": "https://swipetonvote.fr/partis/les-republicains"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026 (volet Sécurité complet annoncé à venir).",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "justice-mineurs-familles",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026 (volet Justice complet annoncé à venir).",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "ric-democratie-directe",
+    "score": 2,
+    "summary": "Révision constitutionnelle immédiate ouvrant le référendum à toute la matière législative et donnant le dernier mot au peuple en cas de censure.",
+    "sourceLabel": "Bruno Retailleau 2027 — Institutions",
+    "sourceUrl": "https://www.avecretailleau.fr/projet/theme/institutions"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "europe-integration",
+    "score": -1,
+    "summary": "Révision constitutionnelle permettant d'écarter le droit européen hors compétences transférées.",
+    "sourceLabel": "Bruno Retailleau 2027 — Institutions",
+    "sourceUrl": "https://www.avecretailleau.fr/projet/theme/institutions"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "primaute-droit-national",
+    "score": 2,
+    "summary": "Révision constitutionnelle permettant d'écarter le droit européen hors compétences et de redonner le dernier mot au peuple.",
+    "sourceLabel": "Bruno Retailleau 2027 — Institutions",
+    "sourceUrl": "https://www.avecretailleau.fr/projet/theme/institutions"
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "bruno-retailleau",
+    "questionId": "soutien-ukraine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "smic-salaires",
+    "score": 1,
+    "summary": "SMIC porté à 1 600 € nets par baisse de cotisations salariales et heures supplémentaires défiscalisées (net = brut jusqu'à 300 h/an).",
+    "sourceLabel": "Votons 2027 — Nicolas Dupont-Aignan : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme/economie"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "taxation-patrimoine",
+    "score": -1,
+    "summary": "Suppression des droits de succession sur la résidence principale et les 100 premiers hectares agricoles.",
+    "sourceLabel": "Votons 2027 — Nicolas Dupont-Aignan : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme/economie"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "reduction-depenses-publiques",
+    "score": 1,
+    "summary": "Plan financier revendiquant 100 Md€ d'économies et 40 Md€ de recettes nouvelles pour un déficit visé à 2 % en 2032.",
+    "sourceLabel": "Chiffrage 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://chiffrage2027.fr/nicolas-dupont-aignan/"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "impots-production-entreprises",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "retraite-capitalisation",
+    "score": 2,
+    "summary": "Capital de 10 000 € ouvert par l'État à chaque nouveau-né français sur un fonds souverain public de capitalisation.",
+    "sourceLabel": "Votons 2027 — Nicolas Dupont-Aignan : Retraites",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme/retraite"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "retraite-age-65",
+    "score": -2,
+    "summary": "Abrogation des 64 ans et retour de la retraite à 62 ans.",
+    "sourceLabel": "Votons 2027 — Nicolas Dupont-Aignan : Retraites",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme/retraite"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 1,
+    "summary": "Instauration d'un délai de 5 ans sur les aides sociales (en parallèle d'une revalorisation de l'AAH).",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 2,
+    "summary": "Uniforme, vouvoiement, +30 % de français et maths, brevet obligatoire pour entrer au lycée et +15 % à +20 % de salaire pour les professeurs.",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Maintien du nucléaire à 70 % minimum et restauration du monopole EDF hors marché européen (tarif visé à 10 centimes le kWh).",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "eolien-arret-subventions",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "normes-ecologiques-zfe",
+    "score": 2,
+    "summary": "Division par deux des normes, fin des ZFE et baisse de 40 centimes du prix des carburants.",
+    "sourceLabel": "Votons 2027 — Nicolas Dupont-Aignan : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme/economie"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "logement-sru-dpe",
+    "score": 2,
+    "summary": "Division par deux des normes et suppression des interdictions liées au DPE.",
+    "sourceLabel": "Votons 2027 — Nicolas Dupont-Aignan : Économie",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme/economie"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "droit-du-sol-suppression",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "regroupement-familial-quotas",
+    "score": 2,
+    "summary": "Suspension du regroupement familial pendant 5 ans et rétablissement des frontières nationales.",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "priorite-nationale-aides",
+    "score": 2,
+    "summary": "Instauration d'un délai de 5 ans sur les aides sociales.",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "asile-expulsions-cra",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "peines-planchers-prisons",
+    "score": 2,
+    "summary": "Peines planchers, +15 000 places de prison et +10 000 policiers et gendarmes.",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "justice-mineurs-familles",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "ric-democratie-directe",
+    "score": 2,
+    "summary": "Instauration d'un Référendum d'initiative citoyenne (RIC) constituant.",
+    "sourceLabel": "Votons 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://votons-2027.fr/candidats/dupont-aignan/programme"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "europe-integration",
+    "score": -2,
+    "summary": "Sortie de l'Union européenne pour rebâtir une Europe légère de coopération et rétablir les frontières.",
+    "sourceLabel": "Chiffrage 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://chiffrage2027.fr/nicolas-dupont-aignan/"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "primaute-droit-national",
+    "score": 2,
+    "summary": "Sortie de l'Union européenne et recouvrement de la pleine souveraineté nationale et énergétique.",
+    "sourceLabel": "Chiffrage 2027 — Programme de Nicolas Dupont-Aignan",
+    "sourceUrl": "https://chiffrage2027.fr/nicolas-dupont-aignan/"
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "nicolas-dupont-aignan",
+    "questionId": "soutien-ukraine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "smic-salaires",
+    "score": -1,
+    "summary": "Privilégie l'exonération de charges patronales sur les hausses de salaires jusqu'à +10 % (jusqu'à 3 SMIC) et la TVA à 5,5 % sur les énergies plutôt qu'une hausse obligatoire du SMIC.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "taxation-patrimoine",
+    "score": 1,
+    "summary": "Taxe sur les rachats d'actions et superdividendes et impôt sur les sociétés progressif en 5 tranches.",
+    "sourceLabel": "Fondation IFRAP — Comparateur 2027",
+    "sourceUrl": "https://www.ifrap.org/comparateurs/presidentielle-2027"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "reduction-depenses-publiques",
+    "score": 2,
+    "summary": "140 Md€ d'économies nettes d'ici 2032 (immigration, plafonnement contribution UE à 5 Md€/an, agences), déficit sous 3 % en 2030 et règle d'or constitutionnelle par référendum.",
+    "sourceLabel": "Baromètre 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://barometre-2027.fr/programmes/marine-le-pen"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "impots-production-entreprises",
+    "score": 2,
+    "summary": "Suppression de 17 Md€ d'impôts de production (CFE, C3S, CVAE) et de 120 petites taxes.",
+    "sourceLabel": "Fondation IFRAP — Comparateur 2027",
+    "sourceUrl": "https://www.ifrap.org/comparateurs/presidentielle-2027"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "retraite-capitalisation",
+    "score": 2,
+    "summary": "Pilier de capitalisation obligatoire et universel (d'abord pour les 52 ans et moins, alimenté par au moins 12 Md€/an, visant 900 Md€ à terme).",
+    "sourceLabel": "Public Sénat — Réforme des retraites de Marine Le Pen",
+    "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "retraite-age-65",
+    "score": -2,
+    "summary": "Abrogation de la réforme Borne au 1er janvier 2028 au profit d'un départ modulé entre 60 ans (40 annuités) et 62 ans (42 annuités).",
+    "sourceLabel": "Public Sénat — Réforme des retraites de Marine Le Pen",
+    "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 2,
+    "summary": "Priorité nationale réservant les aides non contributives aux Français ou les conditionnant à 5 ans de travail.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 2,
+    "summary": "Port de l'uniforme en primaire et au collège, et interdiction par décret du voile à l'université et en sorties scolaires.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Relance du nucléaire civil (« plan Marie Curie ») et sortie du marché européen de l'électricité.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "eolien-arret-subventions",
+    "score": 2,
+    "summary": "Moratoire et démantèlement progressif de l'éolien (5 Md€ de subventions rendus aux ménages).",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "normes-ecologiques-zfe",
+    "score": 2,
+    "summary": "Abrogation des ZFE et de la loi Hulot, et arrêt du Pacte vert européen.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "logement-sru-dpe",
+    "score": 2,
+    "summary": "Abrogation de la loi SRU et passage à un DPE purement indicatif.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "droit-du-sol-suppression",
+    "score": 2,
+    "summary": "Suppression du droit du sol par référendum constitutionnel (article 11).",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "regroupement-familial-quotas",
+    "score": 2,
+    "summary": "Restriction forte du regroupement familial et interdiction quasi totale des régularisations.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "priorite-nationale-aides",
+    "score": 2,
+    "summary": "Priorité nationale inscrite dans la Constitution (logement social, APL, emploi et aides non contributives réservés aux Français ou conditionnés à 5 ans de travail).",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "asile-expulsions-cra",
+    "score": 2,
+    "summary": "Externalisation des demandes d'asile, expulsion systématique des clandestins et délinquants étrangers et quasi-interdiction des régularisations.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "peines-planchers-prisons",
+    "score": 2,
+    "summary": "Peines planchers, suppression des réductions et aménagements de peine et 85 000 places de prison.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": 2,
+    "summary": "Instauration d'une présomption de légitime défense pour les forces de l'ordre.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "justice-mineurs-familles",
+    "score": 2,
+    "summary": "Expulsion des familles délinquantes des HLM pendant trois ans.",
+    "sourceLabel": "Votons 2027 — Programme de Marine Le Pen",
+    "sourceUrl": "https://votons-2027.fr/candidats/le-pen/programme"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "ric-democratie-directe",
+    "score": 2,
+    "summary": "Référendum d'initiative citoyenne (500 000 signatures) et révisions constitutionnelles par référendum article 11.",
+    "sourceLabel": "Liste Candidats 2027 — Propositions Europe & Institutions",
+    "sourceUrl": "https://liste-candidats-2027.fr/programmes/europe"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "europe-integration",
+    "score": -1,
+    "summary": "Exclut le Frexit et la sortie de l'euro mais plafonne la contribution UE à 5 Md€/an et propose de réformer l'UE par une alliance des nations.",
+    "sourceLabel": "Liste Candidats 2027 — Propositions Europe",
+    "sourceUrl": "https://liste-candidats-2027.fr/programmes/europe"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "primaute-droit-national",
+    "score": 2,
+    "summary": "Affirmation de la primauté constitutionnelle du droit national.",
+    "sourceLabel": "Liste Candidats 2027 — Propositions Europe",
+    "sourceUrl": "https://liste-candidats-2027.fr/programmes/europe"
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "otan-maintien",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "marine-le-pen",
+    "questionId": "soutien-ukraine",
+    "score": -1,
+    "summary": "Arrêt de toute nouvelle aide financière à Kiev au-delà des engagements pris (maintien des armes défensives, formation et aide humanitaire).",
+    "sourceLabel": "Liste Candidats 2027 — Propositions Europe",
+    "sourceUrl": "https://liste-candidats-2027.fr/programmes/europe"
+  },
+
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "smic-salaires",
+    "score": -2,
+    "summary": "Suppression de la CSG sur les revenus d'activité et prime « zéro charge » jusqu'à trois mois plutôt qu'une hausse du SMIC.",
+    "sourceLabel": "Baromètre 2027 — Programme d'Éric Zemmour",
+    "sourceUrl": "https://barometre-2027.fr/programmes/eric-zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "taxation-patrimoine",
+    "score": -2,
+    "summary": "Suppression de l'IFI et des droits de succession et de donation en ligne directe pour 95 % des familles.",
+    "sourceLabel": "Baromètre 2027 — Programme d'Éric Zemmour",
+    "sourceUrl": "https://barometre-2027.fr/programmes/eric-zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "reduction-depenses-publiques",
+    "score": 2,
+    "summary": "130 à 140 Md€ d'économies (jusqu'à 280 Md€ évoqués à Toulon) et suppression de 800 000 postes de fonctionnaires en cinq ans (hors régalien, école et santé).",
+    "sourceLabel": "Chiffrage 2027 — Rapport budgétaire",
+    "sourceUrl": "https://chiffrage2027.fr/rapport/"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "impots-production-entreprises",
+    "score": 2,
+    "summary": "Suppression des impôts de production, impôt sur les sociétés à 15 % pour les PME et règle « une norme créée, deux supprimées ».",
+    "sourceLabel": "Baromètre 2027 — Programme d'Éric Zemmour",
+    "sourceUrl": "https://barometre-2027.fr/programmes/eric-zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "retraite-capitalisation",
+    "score": 2,
+    "summary": "Assume la sortie complète du système par répartition (jugé « insauvable ») au profit de la capitalisation.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "retraite-age-65",
+    "score": 2,
+    "summary": "Relèvement de l'âge de départ à la retraite à 64–65 ans.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "conditionnement-aides-sociales",
+    "score": 2,
+    "summary": "Limitation du RSA à trois ans et suppression de toutes les aides non contributives aux étrangers extra-européens.",
+    "sourceLabel": "Chiffrage 2027 — Rapport budgétaire",
+    "sourceUrl": "https://chiffrage2027.fr/rapport/"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "ecole-autonomie-uniforme",
+    "score": 2,
+    "summary": "Fin du collège unique, retour du certificat d'études, filières L/ES/S et blouse obligatoire.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "nucleaire-relance",
+    "score": 2,
+    "summary": "Construction d'au moins 14 nouveaux réacteurs EPR2.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "eolien-arret-subventions",
+    "score": 2,
+    "summary": "Interdiction totale de tout projet éolien.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "normes-ecologiques-zfe",
+    "score": 2,
+    "summary": "Fin des ZFE, baisse d'un tiers des accises carburants et règle « une norme créée, deux supprimées ».",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "logement-sru-dpe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "droit-du-sol-suppression",
+    "score": 2,
+    "summary": "Suppression du droit du sol.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "regroupement-familial-quotas",
+    "score": 2,
+    "summary": "Objectif « immigration zéro » et fin du regroupement familial.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "priorite-nationale-aides",
+    "score": 2,
+    "summary": "Suppression de l'AME et de toutes les aides non contributives aux étrangers extra-européens.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "asile-expulsions-cra",
+    "score": 2,
+    "summary": "Asile limité à une centaine de personnes par an (déposé hors de France) et expulsion des clandestins, délinquants et étrangers au chômage longue durée.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "peines-planchers-prisons",
+    "score": 2,
+    "summary": "Peines planchers, suppression du juge d'application des peines et des aménagements de peine, et 100 000 places de prison.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "police-pouvoirs-surveillance",
+    "score": 2,
+    "summary": "Instauration d'une présomption de légitime défense pour les forces de l'ordre.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "justice-mineurs-familles",
+    "score": 2,
+    "summary": "Abaissement de la majorité pénale à 16 ans.",
+    "sourceLabel": "MonVote2027 — Éric Zemmour",
+    "sourceUrl": "https://monvote2027.fr/candidat/zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "ric-democratie-directe",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "europe-integration",
+    "score": -2,
+    "summary": "Suppression de la Commission européenne (remplacée par un secrétariat sous le Conseil) et baisse de 20 % de la contribution à l'UE.",
+    "sourceLabel": "Baromètre 2027 — Programme d'Éric Zemmour",
+    "sourceUrl": "https://barometre-2027.fr/programmes/eric-zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "primaute-droit-national",
+    "score": 2,
+    "summary": "Modification de l'article 55 de la Constitution pour affirmer la primauté du droit national.",
+    "sourceLabel": "Baromètre 2027 — Programme d'Éric Zemmour",
+    "sourceUrl": "https://barometre-2027.fr/programmes/eric-zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "otan-maintien",
+    "score": -2,
+    "summary": "Sortie du commandement intégré de l'OTAN.",
+    "sourceLabel": "Baromètre 2027 — Programme d'Éric Zemmour",
+    "sourceUrl": "https://barometre-2027.fr/programmes/eric-zemmour"
+  },
+  {
+    "candidateId": "eric-zemmour",
+    "questionId": "soutien-ukraine",
+    "score": null,
+    "summary": "Position non documentée dans le corpus de référence au 13 décembre 2026.",
+    "sourceLabel": null,
+    "sourceUrl": null
+  }
+]
