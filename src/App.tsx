@@ -8,8 +8,9 @@ import type {
   Candidate,
   CandidatePosition,
   NullableScore,
-  PriorityThemes,
   Question,
+  QuestionImportance,
+  QuestionWeights,
   Theme,
   UserAnswers,
 } from './types/election';
@@ -23,7 +24,7 @@ import { PrioritiesView } from './components/PrioritiesView';
 import { ResultsView } from './components/ResultsView';
 import { MethodologyView } from './components/MethodologyView';
 
-const STORAGE_KEY = 'boussole-2027-state-v1';
+const STORAGE_KEY = 'boussole-2027-state-v2';
 
 const themes = themesData as Theme[];
 const questions = questionsData as Question[];
@@ -32,13 +33,17 @@ const positions = positionsData as CandidatePosition[];
 
 interface PersistedState {
   answers: UserAnswers;
-  priorityThemes: PriorityThemes;
+  questionWeights: QuestionWeights;
+}
+
+function isImportance(value: unknown): value is QuestionImportance {
+  return value === 'normal' || value === 'priority' || value === 'redline';
 }
 
 function loadPersistedState(): PersistedState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { answers: {}, priorityThemes: {} };
+    if (!raw) return { answers: {}, questionWeights: {} };
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const validAnswers: UserAnswers = {};
     if (parsed.answers && typeof parsed.answers === 'object') {
@@ -48,24 +53,24 @@ function loadPersistedState(): PersistedState {
         }
       }
     }
-    const validPriorities: PriorityThemes = {};
-    if (parsed.priorityThemes && typeof parsed.priorityThemes === 'object') {
-      for (const [k, v] of Object.entries(parsed.priorityThemes)) {
-        if (typeof v === 'boolean') {
-          validPriorities[k] = v;
+    const validWeights: QuestionWeights = {};
+    if (parsed.questionWeights && typeof parsed.questionWeights === 'object') {
+      for (const [k, v] of Object.entries(parsed.questionWeights)) {
+        if (isImportance(v) && v !== 'normal') {
+          validWeights[k] = v;
         }
       }
     }
-    return { answers: validAnswers, priorityThemes: validPriorities };
+    return { answers: validAnswers, questionWeights: validWeights };
   } catch {
-    return { answers: {}, priorityThemes: {} };
+    return { answers: {}, questionWeights: {} };
   }
 }
 
 const VIEW_TITLES: Record<AppView, string> = {
   home: 'Boussole 2027 — Comparateur citoyen des programmes présidentiels',
   quiz: 'Questionnaire | Boussole 2027',
-  priorities: 'Thèmes prioritaires (×2) | Boussole 2027',
+  priorities: 'Priorités (×2) & Lignes rouges | Boussole 2027',
   results: 'Vos résultats et comparatif sourcé | Boussole 2027',
   methodology: 'Méthodologie et sources | Boussole 2027',
 };
@@ -75,7 +80,7 @@ export function App() {
   const [view, setView] = useState<AppView>('home');
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<UserAnswers>(initial.answers);
-  const [priorityThemes, setPriorityThemes] = useState<PriorityThemes>(initial.priorityThemes);
+  const [questionWeights, setQuestionWeights] = useState<QuestionWeights>(initial.questionWeights);
 
   useEffect(() => {
     document.title = VIEW_TITLES[view];
@@ -85,12 +90,12 @@ export function App() {
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ answers, priorityThemes }),
+        JSON.stringify({ answers, questionWeights }),
       );
     } catch {
       // Ignorer si stockage local indisponible (navigation privée stricte)
     }
-  }, [answers, priorityThemes]);
+  }, [answers, questionWeights]);
 
   const answeredCount = useMemo(
     () =>
@@ -109,9 +114,9 @@ export function App() {
         questions,
         positions,
         answers,
-        priorityThemes,
+        questionWeights,
       ),
-    [answers, priorityThemes],
+    [answers, questionWeights],
   );
 
   const navigate = (nextView: AppView) => {
@@ -123,13 +128,24 @@ export function App() {
     setAnswers((prev) => ({ ...prev, [questionId]: score }));
   };
 
-  const handleTogglePriority = (themeId: string) => {
-    setPriorityThemes((prev) => ({ ...prev, [themeId]: !prev[themeId] }));
+  const handleSetQuestionImportance = (
+    questionId: string,
+    importance: QuestionImportance,
+  ) => {
+    setQuestionWeights((prev) => {
+      const next = { ...prev };
+      if (importance === 'normal') {
+        delete next[questionId];
+      } else {
+        next[questionId] = importance;
+      }
+      return next;
+    });
   };
 
   const handleReset = () => {
     setAnswers({});
-    setPriorityThemes({});
+    setQuestionWeights({});
     setCurrentIndex(0);
     navigate('quiz');
   };
@@ -148,6 +164,7 @@ export function App() {
         {view === 'home' && (
           <HomeView
             themes={themes}
+            questions={questions}
             candidates={candidates}
             answeredCount={answeredCount}
             totalQuestions={questions.length}
@@ -163,7 +180,9 @@ export function App() {
             questions={questions}
             currentIndex={currentIndex}
             answers={answers}
+            questionWeights={questionWeights}
             onSelectAnswer={handleSelectAnswer}
+            onSetImportance={handleSetQuestionImportance}
             onChangeIndex={setCurrentIndex}
             onFinishToPriorities={() => navigate('priorities')}
             onReset={handleReset}
@@ -173,10 +192,12 @@ export function App() {
         {view === 'priorities' && (
           <PrioritiesView
             themes={themes}
-            priorityThemes={priorityThemes}
+            questions={questions}
+            answers={answers}
+            questionWeights={questionWeights}
             answeredCount={answeredCount}
             totalQuestions={questions.length}
-            onTogglePriority={handleTogglePriority}
+            onSetImportance={handleSetQuestionImportance}
             onBackToQuiz={() => navigate('quiz')}
             onShowResults={() => navigate('results')}
           />
@@ -190,8 +211,8 @@ export function App() {
             candidates={candidates}
             positions={positions}
             userAnswers={answers}
-            priorityThemes={priorityThemes}
-            onTogglePriority={handleTogglePriority}
+            questionWeights={questionWeights}
+            onEditPriorities={() => navigate('priorities')}
             onEditAnswers={() => navigate('quiz')}
             onReset={handleReset}
           />

@@ -1,4 +1,12 @@
-import type { NullableScore, Question, ScoreValue, Theme, UserAnswers } from '../types/election';
+import type {
+  NullableScore,
+  Question,
+  QuestionImportance,
+  QuestionWeights,
+  ScoreValue,
+  Theme,
+  UserAnswers,
+} from '../types/election';
 import { SCORE_LABELS } from '../types/election';
 
 interface QuestionnaireViewProps {
@@ -6,13 +14,25 @@ interface QuestionnaireViewProps {
   questions: Question[];
   currentIndex: number;
   answers: UserAnswers;
+  questionWeights: QuestionWeights;
   onSelectAnswer: (questionId: string, score: NullableScore) => void;
+  onSetImportance: (questionId: string, importance: QuestionImportance) => void;
   onChangeIndex: (index: number) => void;
   onFinishToPriorities: () => void;
   onReset: () => void;
 }
 
 const SCALE_VALUES: ScoreValue[] = [-2, -1, 0, 1, 2];
+
+const IMPORTANCE_OPTIONS: Array<{
+  value: QuestionImportance;
+  label: string;
+  hint: string;
+}> = [
+  { value: 'normal', label: 'Standard (×1)', hint: 'Poids normal' },
+  { value: 'priority', label: 'Prioritaire (×2)', hint: 'Compte double' },
+  { value: 'redline', label: 'Ligne rouge', hint: 'Poids ×2 + alerte si opposition' },
+];
 
 function formatScoreCode(value: ScoreValue): string {
   return value > 0 ? `+${value}` : `${value}`;
@@ -23,7 +43,9 @@ export function QuestionnaireView({
   questions,
   currentIndex,
   answers,
+  questionWeights,
   onSelectAnswer,
+  onSetImportance,
   onChangeIndex,
   onFinishToPriorities,
   onReset,
@@ -31,6 +53,8 @@ export function QuestionnaireView({
   const currentQuestion = questions[currentIndex];
   const currentTheme = themes.find((t) => t.id === currentQuestion.themeId);
   const currentAnswer = answers[currentQuestion.id] ?? null;
+  const currentImportance: QuestionImportance =
+    questionWeights[currentQuestion.id] ?? 'normal';
 
   const answeredCount = questions.filter((q) => {
     const v = answers[q.id];
@@ -65,7 +89,7 @@ export function QuestionnaireView({
           <div className="quiz-progress-header">
             <span>
               <strong>
-                Question {currentIndex + 1} sur {questions.length}
+                Proposition {currentQuestion.number} sur {questions.length}
               </strong>{' '}
               · {currentTheme?.label}
             </span>
@@ -84,7 +108,7 @@ export function QuestionnaireView({
             max={questions.length}
           />
 
-          <div className="theme-stepper" role="group" aria-label="Accès rapide par thème">
+          <div className="theme-stepper" role="group" aria-label="Accès rapide par axe">
             {themes.map((theme, idx) => {
               const isActive = theme.id === currentQuestion.themeId;
               return (
@@ -103,11 +127,30 @@ export function QuestionnaireView({
         </div>
 
         <article className="question-card" aria-labelledby="question-heading">
-          <span className="question-card__theme">{currentTheme?.label}</span>
+          <span className="question-card__theme">
+            Axe {themes.findIndex((t) => t.id === currentQuestion.themeId) + 1} ·{' '}
+            {currentTheme?.label}
+          </span>
           <h2 id="question-heading" className="question-card__statement">
-            {currentQuestion.statement}
+            {currentQuestion.number}. {currentQuestion.statement}
           </h2>
-          <p className="question-card__context">{currentQuestion.context}</p>
+
+          <details key={currentQuestion.id} className="help-disclosure">
+            <summary className="help-disclosure__summary">Comprendre cette mesure</summary>
+            <div className="help-disclosure__body">
+              <p className="help-disclosure__context">{currentQuestion.help.context}</p>
+              <div className="help-disclosure__args">
+                <div className="help-disclosure__arg">
+                  <h3>Arguments des partisans</h3>
+                  <p>{currentQuestion.help.pro}</p>
+                </div>
+                <div className="help-disclosure__arg">
+                  <h3>Arguments des opposants</h3>
+                  <p>{currentQuestion.help.con}</p>
+                </div>
+              </div>
+            </div>
+          </details>
 
           <fieldset className="scale-fieldset">
             <legend className="scale-legend">
@@ -131,6 +174,43 @@ export function QuestionnaireView({
                     <label htmlFor={inputId} className="scale-option__label">
                       <span className="scale-option__code">{formatScoreCode(val)}</span>
                       <span>{SCORE_LABELS[val]}</span>
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="scale-note">
+              L&apos;option <strong>0 (Neutre / Sans position tranchée)</strong> n&apos;attribue aucun
+              plancher artificiel : les réponses neutres sont exclues du calcul d&apos;accord
+              directionnel.
+            </p>
+          </fieldset>
+
+          <fieldset className="importance-fieldset">
+            <legend className="importance-legend">
+              Importance de cette mesure dans votre choix (facultatif) :
+            </legend>
+            <div className="importance-options">
+              {IMPORTANCE_OPTIONS.map((opt) => {
+                const impId = `imp-${currentQuestion.id}-${opt.value}`;
+                const active = currentImportance === opt.value;
+                return (
+                  <div key={opt.value} className="importance-option">
+                    <input
+                      id={impId}
+                      type="radio"
+                      className="importance-option__input"
+                      name={`importance-${currentQuestion.id}`}
+                      value={opt.value}
+                      checked={active}
+                      onChange={() => onSetImportance(currentQuestion.id, opt.value)}
+                    />
+                    <label
+                      htmlFor={impId}
+                      className={`importance-option__label importance-option__label--${opt.value}`}
+                    >
+                      <strong>{opt.label}</strong>
+                      <span>{opt.hint}</span>
                     </label>
                   </div>
                 );
@@ -168,27 +248,36 @@ export function QuestionnaireView({
                   className="btn btn--primary"
                   onClick={onFinishToPriorities}
                 >
-                  Choisir mes thèmes prioritaires (×2) →
+                  Vérifier mes priorités &amp; lignes rouges →
                 </button>
               )}
             </div>
           </div>
 
-          <div className="question-dots" role="group" aria-label="Navigation directe par numéro de question">
+          <div
+            className="question-dots"
+            role="group"
+            aria-label="Navigation directe par numéro de question"
+          >
             {questions.map((q, idx) => {
               const isAnswered = answers[q.id] !== undefined && answers[q.id] !== null;
               const isCurrent = idx === currentIndex;
+              const imp = questionWeights[q.id];
               const statusLabel = isAnswered ? 'répondue' : 'non répondue';
+              const impLabel =
+                imp === 'redline' ? ', ligne rouge' : imp === 'priority' ? ', prioritaire ×2' : '';
               return (
                 <button
                   key={q.id}
                   type="button"
-                  className={`question-dot ${isAnswered ? 'question-dot--answered' : ''} ${isCurrent ? 'question-dot--current' : ''}`}
-                  aria-label={`Question ${idx + 1} (${statusLabel})`}
+                  className={`question-dot ${isAnswered ? 'question-dot--answered' : ''} ${
+                    isCurrent ? 'question-dot--current' : ''
+                  } ${imp === 'redline' ? 'question-dot--redline' : ''}`}
+                  aria-label={`Proposition ${q.number} (${statusLabel}${impLabel})`}
                   aria-current={isCurrent ? 'true' : undefined}
                   onClick={() => onChangeIndex(idx)}
                 >
-                  {idx + 1}
+                  {q.number}
                 </button>
               );
             })}
@@ -200,7 +289,7 @@ export function QuestionnaireView({
             type="button"
             className="btn btn--tertiary btn--small"
             onClick={onReset}
-            disabled={answeredCount === 0}
+            disabled={answeredCount === 0 && Object.keys(questionWeights).length === 0}
           >
             Effacer mes réponses
           </button>
@@ -210,7 +299,7 @@ export function QuestionnaireView({
               className="btn btn--secondary btn--small"
               onClick={onFinishToPriorities}
             >
-              Passer directement aux priorités et résultats ({answeredCount}/{questions.length})
+              Passer à la pondération et aux résultats ({answeredCount}/{questions.length})
             </button>
           )}
         </div>

@@ -1,65 +1,131 @@
-import type { PriorityThemes, Theme } from '../types/election';
+import { isValidScore } from '../engine/scoring';
+import type {
+  Question,
+  QuestionImportance,
+  QuestionWeights,
+  Theme,
+  UserAnswers,
+} from '../types/election';
+import { SHORT_SCORE_LABELS } from '../types/election';
 
 interface PrioritiesViewProps {
   themes: Theme[];
-  priorityThemes: PriorityThemes;
+  questions: Question[];
+  answers: UserAnswers;
+  questionWeights: QuestionWeights;
   answeredCount: number;
   totalQuestions: number;
-  onTogglePriority: (themeId: string) => void;
+  onSetImportance: (questionId: string, importance: QuestionImportance) => void;
   onBackToQuiz: () => void;
   onShowResults: () => void;
 }
 
+const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string }> = [
+  { value: 'normal', label: 'Standard ×1' },
+  { value: 'priority', label: 'Prioritaire ×2' },
+  { value: 'redline', label: 'Ligne rouge' },
+];
+
 export function PrioritiesView({
   themes,
-  priorityThemes,
+  questions,
+  answers,
+  questionWeights,
   answeredCount,
   totalQuestions,
-  onTogglePriority,
+  onSetImportance,
   onBackToQuiz,
   onShowResults,
 }: PrioritiesViewProps) {
-  const selectedCount = themes.filter((t) => priorityThemes[t.id]).length;
+  const priorityCount = questions.filter((q) => questionWeights[q.id] === 'priority').length;
+  const redlineCount = questions.filter((q) => questionWeights[q.id] === 'redline').length;
 
   return (
     <section className="section">
       <div className="container">
-        <span className="hero__eyebrow">Étape facultative · Pondération ×2</span>
-        <h1>Sélectionnez vos thèmes prioritaires</h1>
+        <span className="hero__eyebrow">Pondération mesure par mesure · Priorités &amp; Lignes rouges</span>
+        <h1>Ajustez l&apos;importance de chaque proposition</h1>
         <p className="hero__lead">
-          Vous avez répondu à <strong>{answeredCount}</strong> question
-          {answeredCount > 1 ? 's' : ''} sur {totalQuestions}. Cochez ci-dessous les thèmes qui
-          comptent le plus dans votre choix : leur poids sera <strong>doublé (×2)</strong> dans le
-          calcul de proximité. Vous pourrez modifier ces priorités en direct sur l&apos;écran des
-          résultats.
+          Vous avez répondu à <strong>{answeredCount}</strong> proposition
+          {answeredCount > 1 ? 's' : ''} sur {totalQuestions}. Pour chaque mesure, vous pouvez
+          laisser le poids <strong>Standard (×1)</strong>, la marquer comme{' '}
+          <strong>Prioritaire (×2)</strong> pour doubler son poids dans le calcul, ou la définir
+          comme <strong>Ligne rouge</strong> (poids ×2 et alerte explicite sur tout candidat en
+          opposition de signe).
         </p>
 
-        <div className="priorities-grid" role="group" aria-label="Thèmes prioritaires pondérés fois deux">
-          {themes.map((theme) => {
-            const isSelected = Boolean(priorityThemes[theme.id]);
-            const inputId = `priority-${theme.id}`;
+        <div className="callout" role="status">
+          <p style={{ margin: 0 }}>
+            Sélection actuelle : <strong>{priorityCount}</strong> mesure
+            {priorityCount > 1 ? 's' : ''} prioritaire{priorityCount > 1 ? 's' : ''} (×2) ·{' '}
+            <strong>{redlineCount}</strong> ligne{redlineCount > 1 ? 's' : ''} rouge
+            {redlineCount > 1 ? 's' : ''}.
+          </p>
+        </div>
+
+        <div className="priorities-axes">
+          {themes.map((theme, idx) => {
+            const themeQuestions = questions.filter((q) => q.themeId === theme.id);
             return (
-              <label
+              <section
                 key={theme.id}
-                htmlFor={inputId}
-                className={`priority-card ${isSelected ? 'priority-card--selected' : ''}`}
+                className="priority-axis-block"
+                aria-labelledby={`axis-heading-${theme.id}`}
               >
-                <input
-                  id={inputId}
-                  type="checkbox"
-                  className="priority-card__checkbox"
-                  checked={isSelected}
-                  onChange={() => onTogglePriority(theme.id)}
-                />
-                <span>
-                  <strong>{theme.label}</strong>
-                  {isSelected && <span className="priority-badge">Poids ×2</span>}
-                  <br />
-                  <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
-                    {theme.description}
-                  </span>
-                </span>
-              </label>
+                <h2 id={`axis-heading-${theme.id}`} className="priority-axis-block__title">
+                  Axe {idx + 1} · {theme.label}
+                </h2>
+
+                <ul className="priority-question-list">
+                  {themeQuestions.map((q) => {
+                    const userScore = answers[q.id] ?? null;
+                    const importance: QuestionImportance = questionWeights[q.id] ?? 'normal';
+                    const answerLabel = isValidScore(userScore)
+                      ? `${SHORT_SCORE_LABELS[userScore]} (${userScore > 0 ? `+${userScore}` : userScore})`
+                      : 'Non répondue / Passée';
+
+                    return (
+                      <li
+                        key={q.id}
+                        className={`priority-question-row priority-question-row--${importance}`}
+                      >
+                        <div className="priority-question-row__info">
+                          <span className="priority-question-row__statement">
+                            <strong>{q.number}.</strong> {q.statement}
+                          </span>
+                          <span className="priority-question-row__answer">
+                            Votre réponse : <strong>{answerLabel}</strong>
+                          </span>
+                        </div>
+
+                        <div
+                          className="priority-segmented"
+                          role="radiogroup"
+                          aria-label={`Importance de la proposition ${q.number}`}
+                        >
+                          {IMPORTANCE_CHOICES.map((choice) => {
+                            const active = importance === choice.value;
+                            return (
+                              <button
+                                key={choice.value}
+                                type="button"
+                                role="radio"
+                                aria-checked={active}
+                                className={`priority-seg-btn priority-seg-btn--${choice.value} ${
+                                  active ? 'priority-seg-btn--active' : ''
+                                }`}
+                                onClick={() => onSetImportance(q.id, choice.value)}
+                              >
+                                {choice.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             );
           })}
         </div>
@@ -75,7 +141,9 @@ export function PrioritiesView({
             disabled={answeredCount === 0}
           >
             Afficher mes résultats
-            {selectedCount > 0 ? ` (${selectedCount} thème${selectedCount > 1 ? 's' : ''} ×2)` : ''} →
+            {priorityCount + redlineCount > 0
+              ? ` (${priorityCount} ×2 · ${redlineCount} ligne${redlineCount > 1 ? 's' : ''} rouge)`
+              : ''} →
           </button>
         </div>
       </div>

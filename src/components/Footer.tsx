@@ -27,8 +27,9 @@ export function Footer({ onOpenMethodology }: FooterProps) {
           <div>
             <h3>Transparence et code source ouvert</h3>
             <p>
-              Chaque position chiffrée s&apos;appuie exclusivement sur le panorama sourcé du 13
-              décembre 2026. Les positions absentes sont exclues sans pénalité (<code>null</code>).
+              Chaque position chiffrée s&apos;appuie exclusivement sur des sources primaires au 13
+              décembre 2026. Les positions absentes sont exclues (<code>null</code>) avec affichage
+              du taux de couverture.
             </p>
             <p>
               <button
@@ -38,6 +39,14 @@ export function Footer({ onOpenMethodology }: FooterProps) {
               >
                 Consulter la méthodologie
               </button>{' '}
+              <a
+                href="https://github.com/shotoly/boussole-presidentielle-2027/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Signaler une erreur
+              </a>{' '}
+              ·{' '}
               <a
                 href="https://github.com/shotoly/boussole-presidentielle-2027"
                 target="_blank"

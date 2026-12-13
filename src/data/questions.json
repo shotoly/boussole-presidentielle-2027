@@ -1,146 +1,266 @@
 [
   {
-    "id": "smic-salaires",
-    "themeId": "economie-fiscalite",
-    "statement": "Faut-il augmenter fortement le SMIC (à au moins 1 600 € nets par mois) et réindexer les salaires sur l'inflation ?",
-    "context": "Certains candidats privilégient une hausse directe du salaire minimum et l'échelle mobile des salaires ; d'autres préfèrent baisser les cotisations salariales, la CSG ou défiscaliser les heures supplémentaires."
+    "id": "smic-1600",
+    "number": 1,
+    "themeId": "salaires-fiscalite-finances",
+    "statement": "Porter le SMIC à au moins 1 600 € nets par mois.",
+    "help": {
+      "context": "Le salaire minimum interprofessionnel de croissance (SMIC) est revalorisé automatiquement en fonction de l'inflation et de la moitié du gain de pouvoir d'achat du salaire horaire ouvrier, avec possibilité de « coup de pouce » par décret. Fin 2026, le SMIC brut mensuel dépasse légèrement 1 860 € (environ 1 475 € nets).",
+      "pro": "Ses partisans estiment qu'une hausse directe du SMIC soutient le pouvoir d'achat des ménages modestes et stimule la consommation intérieure.",
+      "con": "Ses opposants soulignent qu'un relèvement du salaire minimum renchérit le coût du travail, fragilise les TPE et risque de tasser les grilles salariales."
+    }
   },
   {
-    "id": "taxation-patrimoine",
-    "themeId": "economie-fiscalite",
-    "statement": "Faut-il créer ou renforcer un impôt sur les très hauts patrimoines (ISF / taxe sur les ultrariches) et taxer davantage les plus gros héritages ?",
-    "context": "Le débat oppose la création d'un ISF climatique ou d'une taxe sur les patrimoines supérieurs à 100 millions d'euros à la suppression de l'IFI et des droits de succession en ligne directe."
+    "id": "impot-hauts-patrimoines",
+    "number": 2,
+    "themeId": "salaires-fiscalite-finances",
+    "statement": "Instaurer un impôt sur les très hauts patrimoines (type ISF ou taxe > 100 M€) — hors droits de succession.",
+    "help": {
+      "context": "Depuis 2018, l'Impôt de Solidarité sur la Fortune (ISF) a été remplacé par l'Impôt sur la Fortune Immobilière (IFI), qui exonère les actifs financiers, les actions et l'épargne mobilière au-delà de 1,3 million d'euros de patrimoine net.",
+      "pro": "Ses partisans estiment qu'imposer le patrimoine financier corrige la faible progressivité fiscale effective aux sommets de la distribution et finance les services publics.",
+      "con": "Ses opposants soulignent que la taxation du capital mobilier freine l'investissement productif en France et encourage l'exil fiscal des contribuables concernés."
+    }
   },
   {
-    "id": "reduction-depenses-publiques",
-    "themeId": "economie-fiscalite",
-    "statement": "Faut-il réduire massivement la dépense publique (plus de 100 Md€ d'économies, réduction d'effectifs publics et règle d'or constitutionnelle) ?",
-    "context": "Avec une dette publique dépassant 120 % du PIB fin 2026, les programmes divergent entre plans d'économies structurels avec règle d'or et relance par l'investissement public financée par la fiscalité."
+    "id": "reduction-depense-fonctionnaires",
+    "number": 3,
+    "themeId": "salaires-fiscalite-finances",
+    "statement": "Réduire la dépense publique d'au moins 100 milliards d'euros sur le quinquennat en baissant le nombre de fonctionnaires.",
+    "help": {
+      "context": "Les dépenses publiques françaises représentent environ 57 % du PIB et la dette publique atteint 120 % du PIB fin 2026. Les trois versants de la fonction publique (État, territoriale et hospitalière) regroupent près de 5,7 millions d'agents.",
+      "pro": "Ses partisans estiment qu'une baisse ciblée de la masse salariale publique et des normes réduit durablement le déficit et évite toute hausse d'impôts.",
+      "con": "Ses opposants soulignent que la suppression de postes publics dégrade la qualité des services de proximité et pèse sur la croissance économique nationale."
+    }
   },
   {
     "id": "impots-production-entreprises",
-    "themeId": "economie-fiscalite",
-    "statement": "Faut-il baisser massivement les impôts de production et la fiscalité des entreprises (CVAE, C3S, CFE, impôt sur les sociétés) ?",
-    "context": "Plusieurs programmes prévoient de supprimer des dizaines de milliards d'euros d'impôts de production pour restaurer la compétitivité, tandis que d'autres proposent de taxer les superprofits et rachats d'actions."
+    "number": 4,
+    "themeId": "salaires-fiscalite-finances",
+    "statement": "Supprimer ou réduire massivement les impôts de production des entreprises (CVAE, C3S, CFE).",
+    "help": {
+      "context": "Les impôts de production (CFE, C3S et reliquat de CVAE, dont la suppression définitive a été plusieurs fois reportée) sont dus par les entreprises indépendamment de leurs bénéfices, sur la base du chiffre d'affaires, de la valeur ajoutée ou du foncier.",
+      "pro": "Ses partisans estiment que baisser ces prélèvements restaure la compétitivité-coût de l'industrie française face à ses voisins européens et favorise les relocalisations.",
+      "con": "Ses opposants soulignent que ces baisses creusent les recettes des collectivités et de la Sécurité sociale sans garantie directe sur l'emploi ni sur l'investissement."
+    }
+  },
+  {
+    "id": "abroger-reforme-retraites-2023",
+    "number": 5,
+    "themeId": "retraites-solidarites-sante",
+    "statement": "Abroger la réforme des retraites de 2023 pour revenir à un départ à 60 ou 62 ans.",
+    "help": {
+      "context": "La réforme des retraites promulguée en 2023 prévoyait le relèvement progressif de l'âge légal d'ouverture des droits de 62 à 64 ans et l'accélération de la durée de cotisation vers 43 annuités, trajectoire suspendue fin 2025 au niveau de 62 ans et 9 mois.",
+      "pro": "Ses partisans estiment que le retour à 60 ou 62 ans reconnaît la pénibilité des carrières ouvrières et peut être financé par les salaires et les revenus du capital.",
+      "con": "Ses opposants soulignent qu'abaisser l'âge de départ accroît fortement le déficit du régime face au vieillissement démographique et réduit l'emploi des seniors."
+    }
   },
   {
     "id": "retraite-capitalisation",
-    "themeId": "retraites-social-ecole",
-    "statement": "Faut-il introduire un pilier de retraite par capitalisation (individuelle ou collective) en complément ou en remplacement de la répartition ?",
-    "context": "Marqueur inédit de la campagne 2027, la capitalisation figure dans la majorité des programmes du centre à la droite nationale, tandis que la gauche défend exclusivement la répartition."
+    "number": 6,
+    "themeId": "retraites-solidarites-sante",
+    "statement": "Introduire un pilier obligatoire ou incitatif de retraite par capitalisation.",
+    "help": {
+      "context": "Le système français repose très majoritairement sur la répartition (les cotisations des actifs financent directement les pensions versées), l'épargne retraite individuelle ou collective par capitalisation (PER) demeurant facultative et minoritaire.",
+      "pro": "Ses partisans estiment que la capitalisation diversifie les sources de financement face à la démographie et oriente l'épargne longue vers l'économie productive.",
+      "con": "Ses opposants soulignent qu'un pilier capitalisé expose les pensions aux aléas des marchés financiers et risque de détourner des cotisations du régime solidaire."
+    }
   },
   {
-    "id": "retraite-age-65",
-    "themeId": "retraites-social-ecole",
-    "statement": "Faut-il porter le départ à la retraite à taux plein à 65 ans (ou allonger la durée de cotisation) plutôt que d'abroger la réforme des 64 ans ?",
-    "context": "Les propositions vont du retour à la retraite à 60 ou 62 ans à l'abrogation des 64 ans au profit d'un régime par points, jusqu'au relèvement à 65 ans et 43,5 à 45 annuités."
+    "id": "rsa-heures-activite",
+    "number": 7,
+    "themeId": "retraites-solidarites-sante",
+    "statement": "Conditionner le versement du RSA à des heures d'activité obligatoire.",
+    "help": {
+      "context": "Depuis la loi Plein emploi entrée en vigueur en 2025, tout bénéficiaire du Revenu de Solidarité Active (RSA) est automatiquement inscrit à France Travail et doit signer un contrat d'engagement prévoyant en principe 15 à 20 heures hebdomadaires d'activité d'insertion.",
+      "pro": "Ses partisans estiment qu'un encadrement actif renforce l'accompagnement vers l'emploi et répond à une exigence d'équité envers les travailleurs modestes.",
+      "con": "Ses opposants soulignent que ces contreparties contraignantes accentuent le non-recours des ménages vulnérables et créent un travail peu rémunéré sans débouchés."
+    }
   },
   {
-    "id": "conditionnement-aides-sociales",
-    "themeId": "retraites-social-ecole",
-    "statement": "Faut-il plafonner les aides sociales non contributives (allocation sociale unique) et renforcer leurs conditions d'accès (activité obligatoire ou limitation de durée) ?",
-    "context": "Certains projets créent une allocation unique plafonnée (70 à 75 % du SMIC) ou limitent la durée du RSA et du chômage ; d'autres proposent une garantie d'autonomie au seuil de pauvreté."
+    "id": "regulation-installation-medecins",
+    "number": 8,
+    "themeId": "retraites-solidarites-sante",
+    "statement": "Réguler l'installation des médecins pour lutter contre les déserts médicaux.",
+    "help": {
+      "context": "En France, les médecins libéraux choisissent librement leur lieu d'exercice sur tout le territoire, contrairement aux pharmaciens ou aux infirmiers soumis à un zonage conventionnel, bien que des aides financières incitent à l'exercice en zones sous-dotées.",
+      "pro": "Ses partisans estiment qu'un conventionnement sélectif dans les zones surdotées rééquilibre l'offre de soins vers les territoires ruraux et périurbains en pénurie.",
+      "con": "Ses opposants soulignent que la contrainte d'installation décourage les vocations médicales libérales dans un contexte de pénurie globale de praticiens formés."
+    }
   },
   {
-    "id": "ecole-autonomie-uniforme",
-    "themeId": "retraites-social-ecole",
-    "statement": "Faut-il renforcer l'autonomie des établissements scolaires (fin de la carte scolaire, recrutement local, groupes de niveau ou uniforme) ?",
-    "context": "Les réformes proposées opposent l'école publique autonome, la liberté de choix scolaire et l'uniforme au renforcement de la mixité sociale et de la gratuité intégrale du service public éducatif."
+    "id": "hopital-public-fin-t2a",
+    "number": 9,
+    "themeId": "retraites-solidarites-sante",
+    "statement": "Augmenter massivement les moyens de l'hôpital public et sortir de la tarification à l'activité (T2A).",
+    "help": {
+      "context": "Introduite à partir de 2004, la tarification à l'activité (T2A) finance une large part des hôpitaux en fonction du volume et de la nature des actes réalisés, dans le cadre d'un objectif national annuel de dépenses d'assurance maladie (ONDAM) voté par le Parlement.",
+      "pro": "Ses partisans estiment que remplacer la T2A par une dotation globale garantit la continuité des soins et allège la pression comptable sur les équipes soignantes.",
+      "con": "Ses opposants soulignent que le financement à l'acte favorise la transparence de l'activité et qu'une hausse sans réforme de gouvernance alourdit les dépenses sociales."
+    }
   },
   {
-    "id": "nucleaire-relance",
-    "themeId": "energie-ecologie-logement",
-    "statement": "Faut-il relancer massivement le nucléaire civil en construisant de nouveaux réacteurs (EPR2 et petits réacteurs SMR) ?",
-    "context": "En 2027, un large arc politique allant du PCF à Reconquête soutient la construction de nouveaux réacteurs, tandis que la coalition LFI–Les Écologistes défend une sortie progressive vers 100 % de renouvelables en 2060."
+    "id": "uniforme-scolaire-obligatoire",
+    "number": 10,
+    "themeId": "ecole-education",
+    "statement": "Rendre l'uniforme obligatoire dans les écoles et collèges publics.",
+    "help": {
+      "context": "Le port d'une tenue scolaire commune n'est pas obligatoire en France métropolitaine, où une expérimentation volontaire menée avec les collectivités locales depuis 2024 a concerné moins d'une centaine d'établissements publics volontaires.",
+      "pro": "Ses partisans estiment que la tenue unique atténue les marqueurs sociaux visibles, apaise le climat scolaire et prévient les contestations vestimentaires de la laïcité.",
+      "con": "Ses opposants soulignent que l'uniforme représente un coût logistique pour les collectivités sans effet démontré sur les inégalités sociales ni sur le niveau scolaire."
+    }
   },
   {
-    "id": "eolien-arret-subventions",
-    "themeId": "energie-ecologie-logement",
-    "statement": "Faut-il cesser de subventionner, geler ou démanteler progressivement les parcs éoliens ?",
-    "context": "Certains candidats souhaitent stopper les subventions hors marché, imposer un moratoire ou interdire l'éolien, tandis que d'autres associent le nucléaire au développement de l'éolien et des renouvelables."
+    "id": "carte-scolaire-cheque-education",
+    "number": 11,
+    "themeId": "ecole-education",
+    "statement": "Supprimer la carte scolaire ou instaurer un chèque-éducation.",
+    "help": {
+      "context": "La sectorisation scolaire affecte les élèves des écoles et collèges publics à l'établissement de leur secteur géographique de résidence (sauf dérogation), tandis que les établissements privés sous contrat recrutent hors carte scolaire avec des enseignants payés par l'État.",
+      "pro": "Ses partisans estiment que la liberté de choix scolaire met fin à l'assignation résidentielle des familles modestes et stimule l'émulation entre établissements.",
+      "con": "Ses opposants soulignent que supprimer la sectorisation ou financer le privé par bon scolaire accentue la ségrégation sociale et affaiblit l'école publique de proximité."
+    }
   },
   {
-    "id": "normes-ecologiques-zfe",
-    "themeId": "energie-ecologie-logement",
-    "statement": "Faut-il supprimer les Zones à faibles émissions (ZFE) et lever les contraintes environnementales jugées pénalisantes (principe de précaution, restrictions agricoles) ?",
-    "context": "La question porte sur la déréglementation écologique (fin des ZFE, retrait du principe de précaution de la Constitution, assouplissement des règles agricoles) face au renforcement de la planification climatique."
+    "id": "nouveaux-reacteurs-nucleaires",
+    "number": 12,
+    "themeId": "energie-agriculture-ecologie",
+    "statement": "Construire de nouveaux réacteurs nucléaires (EPR2 / SMR) pour assurer l'avenir énergétique.",
+    "help": {
+      "context": "Le parc nucléaire français compte 57 réacteurs en exploitation qui assurent environ deux tiers de la production d'électricité du pays ; la loi d'accélération de 2023 a préparé le lancement d'un programme de six premiers réacteurs EPR2.",
+      "pro": "Ses partisans estiment que le nouveau nucléaire garantit une électricité pilotable, souveraine et bas carbone indispensable à la réindustrialisation.",
+      "con": "Ses opposants soulignent les dérives de coûts et de délais des chantiers récents, la vulnérabilité au réchauffement des fleuves et la gestion des déchets radioactifs."
+    }
   },
   {
-    "id": "logement-sru-dpe",
-    "themeId": "energie-ecologie-logement",
-    "statement": "Faut-il assouplir les règles du logement en abrogeant les quotas HLM (loi SRU), en levant les interdictions de location liées au DPE ou en gelant les normes de construction ?",
-    "context": "Pour relancer la construction, plusieurs candidats veulent lever les contraintes SRU, ZAN et DPE ; d'autres privilégient la construction massive de logements sociaux et la rénovation thermique obligatoire."
+    "id": "sortie-nucleaire-100-renouvelable",
+    "number": 13,
+    "themeId": "energie-agriculture-ecologie",
+    "statement": "Fixer un objectif de sortie progressive du nucléaire au profit d'un mix 100 % renouvelable.",
+    "help": {
+      "context": "La France a renoncé depuis 2023 à l'ancien objectif législatif de ramener à 50 % la part du nucléaire dans sa production électrique, tout en développant le solaire, l'éolien terrestre et l'éolien en mer pour répondre à l'électrification des usages.",
+      "pro": "Ses partisans estiment qu'un mix 100 % renouvelable combiné à la sobriété élimine le risque nucléaire et s'appuie sur des filières aux coûts rapidement décroissants.",
+      "con": "Ses opposants soulignent que la sortie de l'atome complique l'équilibrage du réseau électrique lors des pointes hivernales et augmente la dépendance aux importations."
+    }
   },
   {
-    "id": "droit-du-sol-suppression",
-    "themeId": "immigration-asile",
-    "statement": "Faut-il supprimer ou mettre fin à l'automaticité du droit du sol pour l'acquisition de la nationalité française ?",
-    "context": "La droite républicaine, libérale et nationale propose la suppression du droit du sol, tandis que la gauche défend son maintien ou son rétablissement intégral."
+    "id": "interdiction-pesticides-conditionnalite",
+    "number": 14,
+    "themeId": "energie-agriculture-ecologie",
+    "statement": "Interdire immédiatement les pesticides les plus dangereux (glyphosate, néonicotinoïdes) et conditionner les aides agricoles à la transition écologique.",
+    "help": {
+      "context": "L'autorisation du glyphosate a été renouvelée au niveau européen jusqu'en 2033, tandis que les dérogations nationales sur certains néonicotinoïdes font l'objet de débats parlementaires récurrents face aux distorsions de concurrence intra-européennes.",
+      "pro": "Ses partisans estiment que l'interdiction rapide protège la santé des agriculteurs, la qualité de l'eau et les pollinisateurs tout en réorientant les aides vers l'agroécologie.",
+      "con": "Ses opposants soulignent qu'une interdiction sans alternative technique pénalise les rendements agricoles français face à des importations soumises à des règles moins strictes."
+    }
   },
   {
-    "id": "regroupement-familial-quotas",
-    "themeId": "immigration-asile",
-    "statement": "Faut-il réduire drastiquement l'immigration légale par des quotas stricts et suspendre ou durcir fortement le regroupement familial ?",
-    "context": "Le durcissement de l'immigration légale s'étend en 2027 du centre (quotas, suspension du regroupement familial) jusqu'à l'objectif « immigration zéro », contre une politique d'accueil et de régularisation."
+    "id": "suppression-zfe",
+    "number": 15,
+    "themeId": "energie-agriculture-ecologie",
+    "statement": "Supprimer les Zones à Faibles Émissions (ZFE) dans les agglomérations.",
+    "help": {
+      "context": "Instaurées par la loi Climat et Résilience de 2021 dans les agglomérations de plus de 150 000 habitants, les ZFE restreignent la circulation des véhicules les plus anciens classés selon les vignettes Crit'Air, malgré plusieurs votes parlementaires récents pour les remettre en cause.",
+      "pro": "Ses partisans estiment que la suppression des ZFE met fin à une restriction socialement inéquitable qui pénalise les ménages modestes dépendants de leur voiture.",
+      "con": "Ses opposants soulignent que ces zones réduisent l'exposition urbaine aux particules fines et au dioxyde d'azote, responsables de milliers de décès prématurés par an."
+    }
   },
   {
-    "id": "priorite-nationale-aides",
-    "themeId": "immigration-asile",
-    "statement": "Faut-il réserver les aides sociales non contributives aux Français ou imposer un délai de carence de 5 ans, et remplacer l'AME par une aide d'urgence ?",
-    "context": "Le clivage oppose la priorité nationale ou un délai de 5 ans de séjour/travail (avec suppression ou transformation de l'AME) au maintien ou à l'intégration de l'AME dans le régime général."
+    "id": "loi-sru-encadrement-loyers",
+    "number": 16,
+    "themeId": "logement-nationalite-immigration",
+    "statement": "Imposer un quota de logements sociaux (loi SRU) et encadrer les loyers dans les zones tendues.",
+    "help": {
+      "context": "La loi Solidarité et Renouvellement Urbains (SRU) impose à certaines communes urbaines 20 % à 25 % de logements sociaux sous peine de pénalités financières, tandis que l'encadrement des loyers s'applique à titre expérimental dans plusieurs grandes agglomérations.",
+      "pro": "Ses partisans estiment que les quotas SRU et le plafonnement des loyers garantissent la mixité sociale et protègent le pouvoir d'achat des locataires en zone tendue.",
+      "con": "Ses opposants soulignent que ces contraintes découragent l'investissement locatif privé, réduisent l'offre de logements disponibles et privent les maires de marge d'appréciation."
+    }
   },
   {
-    "id": "asile-expulsions-cra",
-    "themeId": "immigration-asile",
-    "statement": "Faut-il externaliser le traitement des demandes d'asile hors de France, augmenter les capacités de rétention et refuser les régularisations de sans-papiers ?",
-    "context": "Les candidats s'opposent entre dépôt d'asile aux consulats/pays tiers, centres de retour et allongement de la rétention d'un côté, et fermeture des CRA avec régularisation des travailleurs sans papiers de l'autre."
+    "id": "suppression-droit-du-sol",
+    "number": 17,
+    "themeId": "logement-nationalite-immigration",
+    "statement": "Supprimer le droit du sol automatique pour l'acquisition de la nationalité française.",
+    "help": {
+      "context": "En droit français, un enfant né en France de parents étrangers acquiert automatiquement la nationalité française à sa majorité s'il réside en France à 18 ans et y a vécu au moins cinq ans depuis l'âge de 11 ans (avec régime spécifique durci à Mayotte).",
+      "pro": "Ses partisans estiment que la nationalité doit résulter d'une démarche volontaire d'assimilation ou de la filiation plutôt que d'une acquisition automatique par naissance.",
+      "con": "Ses opposants soulignent que le droit du sol favorise l'intégration républicaine des jeunes nés et scolarisés en France et évite l'enracinement de populations sans droits civiques."
+    }
   },
   {
-    "id": "peines-planchers-prisons",
-    "themeId": "securite-justice-institutions",
-    "statement": "Faut-il rétablir les peines planchers, exécuter systématiquement les courtes peines et construire massivement de nouvelles places de prison ?",
-    "context": "Une grande partie du centre et de la droite défend les peines planchers et 15 000 à 100 000 places de prison, face à une approche privilégiant la police de proximité et la prévention."
+    "id": "regularisation-metiers-tension",
+    "number": 18,
+    "themeId": "logement-nationalite-immigration",
+    "statement": "Régulariser les travailleurs sans papiers exerçant dans les métiers en tension.",
+    "help": {
+      "context": "La loi immigration de janvier 2024 a créé un dispositif exceptionnel et discrétionnaire permettant aux préfets de délivrer une carte de séjour d'un an aux travailleurs sans titre exerçant dans des métiers en tension (bâtiment, restauration, aide à la personne).",
+      "pro": "Ses partisans estiment que la régularisation reconnaît la contribution fiscale de ces salariés, lutte contre l'exploitation au noir et répond aux besoins de main-d'œuvre.",
+      "con": "Ses opposants soulignent que régulariser des personnes en situation irrégulière crée un appel d'air migratoire et fragilise l'autorité des décisions d'éloignement."
+    }
   },
   {
-    "id": "police-pouvoirs-surveillance",
-    "themeId": "securite-justice-institutions",
-    "statement": "Faut-il élargir les moyens et protections des forces de l'ordre (reconnaissance faciale ciblée, présomption de légitime défense ou armement libre des polices municipales) ?",
-    "context": "Les propositions vont de la présomption de légitime défense et de la reconnaissance faciale ciblée jusqu'à l'interdiction des LBD et la création d'une autorité indépendante remplaçant l'IGPN."
+    "id": "carence-aides-sociales-etrangers",
+    "number": 19,
+    "themeId": "logement-nationalite-immigration",
+    "statement": "Réserver les aides sociales non contributives aux Français ou imposer un délai de carence de 5 ans aux étrangers.",
+    "help": {
+      "context": "Les prestations non contributives (APL, allocations familiales, minimum vieillesse) sont aujourd'hui ouvertes aux étrangers en situation régulière sous conditions variables de durée de résidence ; le Conseil constitutionnel censure à ce jour la préférence nationale en matière sociale.",
+      "pro": "Ses partisans estiment qu'un délai de carence réduit l'attractivité sociale de la France et réserve prioritairement la solidarité nationale aux résidents établis durablement.",
+      "con": "Ses opposants soulignent que priver d'aides des résidents réguliers qui paient impôts et TVA aggrave la pauvreté et rompt avec le principe républicain d'égalité."
+    }
   },
   {
-    "id": "justice-mineurs-familles",
-    "themeId": "securite-justice-institutions",
-    "statement": "Faut-il abaisser la majorité pénale à 16 ans ou instaurer des sanctions financières et de logement contre les parents de mineurs délinquants ?",
-    "context": "Plusieurs programmes prévoient la majorité pénale à 16 ans, la responsabilité financière des parents ou l'expulsion des HLM des familles délinquantes, contre des réponses éducatives et sociales."
+    "id": "peines-planchers-automatiques",
+    "number": 20,
+    "themeId": "justice-police-institutions",
+    "statement": "Rétablir des peines planchers automatiques pour les délits et crimes.",
+    "help": {
+      "context": "Instaurées en 2007 pour les infractions en état de récidive légale puis abrogées en 2014 au nom du principe d'individualisation des peines, les peines minimales d'emprisonnement font l'objet de débats réguliers face à la saturation du parc carcéral.",
+      "pro": "Ses partisans estiment que des seuils automatiques garantissent la fermeté de la réponse pénale, dissuadent la récidive et corrigent le sentiment d'impunité.",
+      "con": "Ses opposants soulignent que les peines planchers limitent l'appréciation du juge sur chaque dossier et aggravent la surpopulation carcérale sans réduire la récidive."
+    }
   },
   {
-    "id": "ric-democratie-directe",
-    "themeId": "securite-justice-institutions",
-    "statement": "Faut-il instaurer un Référendum d'initiative citoyenne (RIC) ou élargir fortement le champ du référendum populaire ?",
-    "context": "Du RIC constituant ou révocatoire à l'ouverture constitutionnelle du référendum à toute matière législative, la démocratie directe traverse une large partie du spectre politique."
+    "id": "autorite-independante-igpn-lbd",
+    "number": 21,
+    "themeId": "justice-police-institutions",
+    "statement": "Remplacer l'IGPN/IGGN par une autorité indépendante et interdire les LBD en maintien de l'ordre.",
+    "help": {
+      "context": "Les enquêtes administratives et judiciaires visant des policiers ou gendarmes sont confiées à l'IGPN et à l'IGGN (rattachées aux directions générales sous contrôle des parquets et du Défenseur des droits), et l'usage du lanceur de balles de défense (LBD) reste autorisé.",
+      "pro": "Ses partisans estiment qu'une autorité extérieure et le retrait des armes sublétales mutilantes renforcent la confiance citoyenne et préviennent les blessures graves en manifestation.",
+      "con": "Ses opposants soulignent que la police dispose déjà de contrôles hiérarchiques et judiciaires et que retirer le LBD exposerait davantage les forces de l'ordre face aux violences."
+    }
   },
   {
-    "id": "europe-integration",
-    "themeId": "europe-defense-international",
-    "statement": "Faut-il approfondir l'intégration européenne (saut fédéral, emprunt communautaire ou défense européenne) plutôt que de réduire les pouvoirs de l'UE ou d'en sortir ?",
-    "context": "Le spectre va des « États-Unis d'Europe » et d'un emprunt commun de 500 Md€ jusqu'à l'Europe intergouvernementale, la suppression de la Commission ou le Frexit."
+    "id": "instauration-ric",
+    "number": 22,
+    "themeId": "justice-police-institutions",
+    "statement": "Instauration du Référendum d'Initiative Citoyenne (RIC) en toutes matières (législative ou constituante).",
+    "help": {
+      "context": "La Constitution française ne prévoit aujourd'hui que le référendum d'initiative présidentielle (article 11) et le référendum d'initiative partagée (RIP), dont le seuil très élevé de signatures (un cinquième des parlementaires et 10 % du corps électoral) n'a jamais abouti.",
+      "pro": "Ses partisans estiment que le RIC redonne un pouvoir direct de proposition, d'abrogation et de contrôle aux citoyens entre les échéances électorales.",
+      "con": "Ses opposants soulignent que des consultations fréquentes peuvent contourner la délibération parlementaire et ouvrir la voie à des réformes peu financées ou instables."
+    }
   },
   {
-    "id": "primaute-droit-national",
-    "themeId": "europe-defense-international",
-    "statement": "Faut-il affirmer la primauté constitutionnelle du droit français sur le droit européen et les traités (quitte à écarter des règles de l'UE ou de la CEDH) ?",
-    "context": "De nombreux candidats de droite et souverainistes veulent réviser la Constitution pour faire primer le droit national (parfois jusqu'à la CEDH), tandis que d'autres excluent toute dérogation aux traités."
+    "id": "approfondissement-integration-europeenne",
+    "number": 23,
+    "themeId": "europe-otan-ukraine",
+    "statement": "Approfondir l'intégration européenne (fédéralisme, emprunt commun européen ou défense européenne intégrée).",
+    "help": {
+      "context": "Les traités européens reposent aujourd'hui sur l'unanimité des 27 États membres en matière fiscale, diplomatique et de défense, tandis que la question d'un nouvel emprunt commun européen après le plan de relance de 2020 divise les capitales.",
+      "pro": "Ses partisans estiment que mutualiser les budgets, la défense et les décisions à la majorité qualifiée donne à l'Europe la masse critique face aux puissances américaine et chinoise.",
+      "con": "Ses opposants soulignent que ces transferts de compétences réduisent la souveraineté démocratique des peuples nationaux et imposent des règles contraires aux intérêts français."
+    }
   },
   {
-    "id": "otan-maintien",
-    "themeId": "europe-defense-international",
-    "statement": "La France doit-elle rester membre du commandement intégré de l'OTAN ?",
-    "context": "Le maintien plein dans l'Alliance atlantique ou le développement d'un pilier européen en son sein s'oppose aux propositions de sortie du commandement intégré ou de retrait complet de l'OTAN."
-  },
-  {
-    "id": "soutien-ukraine",
-    "themeId": "europe-defense-international",
-    "statement": "La France doit-elle poursuivre un soutien militaire et financier soutenu à l'Ukraine ?",
-    "context": "La plupart des programmes soutiennent durablement Kiev (y compris militairement), tandis que d'autres souhaitent limiter l'aide aux armes défensives ou stopper toute nouvelle aide financière."
+    "id": "maintien-otan-soutien-ukraine",
+    "number": 24,
+    "themeId": "europe-otan-ukraine",
+    "statement": "Maintenir la France dans le commandement intégré de l'OTAN et poursuivre le soutien militaire à l'Ukraine.",
+    "help": {
+      "context": "Réintégrée en 2009 dans le commandement militaire intégré de l'Organisation du traité de l'Atlantique Nord (OTAN) tout en gardant l'indépendance de sa dissuasion nucléaire, la France apporte depuis 2022 une aide financière et militaire bilatérale et européenne à l'Ukraine.",
+      "pro": "Ses partisans estiment que l'ancrage atlantique et le soutien militaire soutenu à Kiev garantissent la sécurité collective européenne et dissuadent toute agression territoriale.",
+      "con": "Ses opposants soulignent que le maintien dans le commandement intégré aligne la diplomatie française sur Washington et que l'aide militaire accroît le risque d'escalade."
+    }
   }
 ]

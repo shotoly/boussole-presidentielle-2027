@@ -3,8 +3,9 @@ node_modules/
 dist/
 coverage/
 
-# Local raw source copy (canonical versioned copy is docs/programmes-2027.md)
+# Local raw source copies (canonical versioned copies are in docs/)
 Programmes Élection Présidentielle 2027.txt
+Positions Programmatiques Présidentielle Française 2027.txt
 
 # Environment & secrets (never commit tokens or keys)
 .env

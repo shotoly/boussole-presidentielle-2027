@@ -1,8 +1,9 @@
-import type { Candidate, Theme } from '../types/election';
+import type { Candidate, Question, Theme } from '../types/election';
 import { CandidateAvatar } from './CandidateAvatar';
 
 interface HomeViewProps {
   themes: Theme[];
+  questions: Question[];
   candidates: Candidate[];
   answeredCount: number;
   totalQuestions: number;
@@ -13,6 +14,7 @@ interface HomeViewProps {
 
 export function HomeView({
   themes,
+  questions,
   candidates,
   answeredCount,
   totalQuestions,
@@ -27,17 +29,19 @@ export function HomeView({
           <span className="hero__eyebrow">Élection présidentielle 2027 · État au 13 décembre 2026</span>
           <h1>Comparez vos convictions aux programmes sourcés des candidats</h1>
           <p className="hero__lead">
-            Répondez à <strong>24 questions clivantes</strong> réparties sur 6 grands thèmes,
-            pondérez vos sujets prioritaires (×2) et consultez votre proximité idéologique avec{' '}
-            <strong>{candidates.length} candidatures structurées</strong>, accompagnée pour chaque
-            mesure d&apos;un extrait factuel et d&apos;un lien vers la source exacte.
+            Répondez à <strong>24 propositions atomiques</strong> réparties sur{' '}
+            <strong>{themes.length} grands axes</strong>, consultez des fiches pédagogiques neutres
+            (arguments des partisans et des opposants), définissez vos{' '}
+            <strong>priorités (×2)</strong> et vos <strong>lignes rouges</strong>, puis mesurez
+            votre accord directionnel avec <strong>{candidates.length} candidatures</strong> sur la
+            base de <strong>254 positions primaires sourcées</strong>.
           </p>
 
           <div className="hero__actions">
             <button type="button" className="btn btn--primary" onClick={onStartQuiz}>
               {answeredCount > 0
                 ? `Reprendre le questionnaire (${answeredCount}/${totalQuestions})`
-                : 'Commencer le questionnaire (24 questions)'}
+                : 'Commencer le questionnaire (24 propositions)'}
             </button>
             {answeredCount > 0 && (
               <button type="button" className="btn btn--secondary" onClick={onViewResults}>
@@ -50,28 +54,29 @@ export function HomeView({
           </div>
 
           <div className="callout callout--alert">
-            <p className="callout__title">Repère légal et état d&apos;avancement des programmes</p>
+            <p className="callout__title">Repère légal et sources primaires vérifiées</p>
             <p>
-              Les données reflètent l&apos;état documenté au <strong>13 décembre 2026</strong>{' '}
-              (incluant l&apos;accord de coalition LFI–Les Écologistes ratifié ce jour). La liste
-              officielle des candidats ne sera arrêtée par le Conseil constitutionnel qu&apos;en{' '}
-              <strong>mars 2027</strong>. Lorsqu&apos;un candidat n&apos;a pas pris position sur une
-              mesure, celle-ci est exclue du calcul sans biais et signalée explicitement.
+              Les données reflètent exclusivement les <strong>sources primaires</strong>{' '}
+              (programmes officiels, livrets PDF de partis, médias parlementaires Public Sénat et
+              LCP) arrêtées au <strong>13 décembre 2026</strong>, sans aucun comparateur tiers. La
+              liste officielle des candidats ne sera arrêtée par le Conseil constitutionnel qu&apos;en{' '}
+              <strong>mars 2027</strong>. Toute mesure non documentée (<code>null</code>) est exclue
+              du calcul et le taux de couverture exact est affiché pour chaque candidat.
             </p>
           </div>
 
           <div className="hero__stats" aria-label="Chiffres clés de la boussole">
             <div className="stat-card">
               <span className="stat-card__value">24</span>
-              <span className="stat-card__label">Questions clivantes (6 thèmes × 4)</span>
+              <span className="stat-card__label">Propositions atomiques sur {themes.length} axes</span>
+            </div>
+            <div className="stat-card">
+              <span className="stat-card__value">254</span>
+              <span className="stat-card__label">Positions primaires sourcées (88,2 % de la matrice)</span>
             </div>
             <div className="stat-card">
               <span className="stat-card__value">{candidates.length}</span>
-              <span className="stat-card__label">Candidatures structurées analysées</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-card__value">100 %</span>
-              <span className="stat-card__label">Positions sourcées ou marquées non documentées</span>
+              <span className="stat-card__label">Candidatures déclarées analysées</span>
             </div>
             <div className="stat-card">
               <span className="stat-card__value">0</span>
@@ -83,19 +88,24 @@ export function HomeView({
 
       <section className="section">
         <div className="container">
-          <h2>Les 6 thèmes du questionnaire</h2>
+          <h2>Les {themes.length} axes du questionnaire</h2>
           <p>
-            Chaque thème comporte 4 propositions équilibrées issues des grands clivages documentés de
-            la pré-campagne 2027. Vous pourrez doubler le poids (×2) de vos thèmes prioritaires.
+            Chaque proposition dispose d&apos;une fiche pédagogique neutre et peut être marquée
+            individuellement en <strong>Prioritaire (×2)</strong> ou en <strong>Ligne rouge</strong>.
           </p>
           <ul className="themes-grid">
-            {themes.map((theme, index) => (
-              <li key={theme.id} className="theme-tile">
-                <span className="theme-tile__meta">Thème {index + 1} · 4 questions</span>
-                <h3>{theme.label}</h3>
-                <p>{theme.description}</p>
-              </li>
-            ))}
+            {themes.map((theme, index) => {
+              const count = questions.filter((q) => q.themeId === theme.id).length;
+              return (
+                <li key={theme.id} className="theme-tile">
+                  <span className="theme-tile__meta">
+                    Axe {index + 1} · {count} propositions
+                  </span>
+                  <h3>{theme.label}</h3>
+                  <p>{theme.description}</p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -104,9 +114,9 @@ export function HomeView({
         <div className="container">
           <h2>Candidatures incluses (état au 13 décembre 2026)</h2>
           <p>
-            Panel couvrant les principales candidatures déclarées disposant d&apos;un programme
-            publié ou d&apos;un corpus thématique structuré au 13 décembre 2026, classées de gauche
-            à droite.
+            Panel couvrant les 12 principales candidatures déclarées au 13 décembre 2026, classées
+            de gauche à droite, avec mention transparente de leur couverture documentaire sur les 24
+            propositions.
           </p>
           <ul className="candidates-grid">
             {candidates.map((candidate) => (
@@ -128,7 +138,7 @@ export function HomeView({
                   rel="noopener noreferrer"
                   className="position-card__source-link"
                 >
-                  Source : {candidate.mainSourceLabel} ↗
+                  Source primaire : {candidate.mainSourceLabel} ↗
                 </a>
               </li>
             ))}

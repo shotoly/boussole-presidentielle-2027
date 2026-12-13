@@ -3,13 +3,14 @@ import {
   buildPositionMap,
   getAgreementKind,
   getAgreementLabel,
+  isDirectionalScore,
   isValidScore,
 } from '../engine/scoring';
 import type {
   Candidate,
   CandidatePosition,
-  PriorityThemes,
   Question,
+  QuestionWeights,
   Theme,
   UserAnswers,
 } from '../types/election';
@@ -22,7 +23,7 @@ interface ComparisonMatrixProps {
   candidates: Candidate[];
   positions: CandidatePosition[];
   userAnswers: UserAnswers;
-  priorityThemes: PriorityThemes;
+  questionWeights: QuestionWeights;
   selectedCandidateId: string;
   selectedThemeId: string;
   onSelectCandidate: (candidateId: string) => void;
@@ -35,7 +36,7 @@ export function ComparisonMatrix({
   candidates,
   positions,
   userAnswers,
-  priorityThemes,
+  questionWeights,
   selectedCandidateId,
   selectedThemeId,
   onSelectCandidate,
@@ -71,16 +72,16 @@ export function ComparisonMatrix({
         </div>
 
         <div className="filter-field">
-          <label htmlFor="filter-theme">Filtrer par thème</label>
+          <label htmlFor="filter-theme">Filtrer par axe thématique</label>
           <select
             id="filter-theme"
             value={selectedThemeId}
             onChange={(e) => onSelectTheme(e.target.value)}
           >
-            <option value="all">Tous les thèmes ({themes.length})</option>
-            {themes.map((t) => (
+            <option value="all">Tous les axes ({themes.length})</option>
+            {themes.map((t, idx) => (
               <option key={t.id} value={t.id}>
-                {t.label} {priorityThemes[t.id] ? '(Prioritaire ×2)' : ''}
+                Axe {idx + 1} · {t.label}
               </option>
             ))}
           </select>
@@ -90,7 +91,6 @@ export function ComparisonMatrix({
       <div className="accordion-group">
         {visibleThemes.map((theme, idx) => {
           const themeQuestions = questions.filter((q) => q.themeId === theme.id);
-          const isPriority = Boolean(priorityThemes[theme.id]);
           const defaultOpen = idx === 0 || selectedThemeId !== 'all' || selectedCandidateId !== 'all';
 
           return (
@@ -98,18 +98,29 @@ export function ComparisonMatrix({
               <summary className="accordion-summary">
                 <span className="accordion-summary__label">{theme.label}</span>
                 <span className="accordion-summary__meta">
-                  {isPriority ? 'Prioritaire ×2 · ' : ''}
-                  {themeQuestions.length} questions
+                  {themeQuestions.length} proposition{themeQuestions.length > 1 ? 's' : ''}
                 </span>
               </summary>
 
               <div className="accordion-body">
                 {themeQuestions.map((question) => {
                   const userScore = userAnswers[question.id] ?? null;
+                  const imp = questionWeights[question.id] ?? 'normal';
 
                   return (
                     <div key={question.id} className="question-comparison">
-                      <h3 className="question-comparison__title">{question.statement}</h3>
+                      <div className="question-comparison__header">
+                        <h3 className="question-comparison__title">
+                          {question.number}. {question.statement}
+                        </h3>
+                        {imp === 'priority' && (
+                          <span className="badge badge--info">Prioritaire ×2</span>
+                        )}
+                        {imp === 'redline' && (
+                          <span className="badge badge--desaccord-fort">Ligne rouge</span>
+                        )}
+                      </div>
+
                       <p className="question-comparison__user">
                         Votre réponse :{' '}
                         <strong>
@@ -125,9 +136,19 @@ export function ComparisonMatrix({
                           const score = pos?.score ?? null;
                           const agreement = getAgreementKind(userScore, score);
                           const agreementText = getAgreementLabel(agreement);
+                          const isRedlineViolation =
+                            imp === 'redline' &&
+                            isDirectionalScore(userScore) &&
+                            isDirectionalScore(score) &&
+                            userScore * score < 0;
 
                           return (
-                            <li key={candidate.id} className="position-card">
+                            <li
+                              key={candidate.id}
+                              className={`position-card ${
+                                isRedlineViolation ? 'position-card--redline' : ''
+                              }`}
+                            >
                               <div className="position-card__top">
                                 <span className="position-card__candidate-group">
                                   <CandidateAvatar candidate={candidate} size="sm" />
@@ -140,9 +161,15 @@ export function ComparisonMatrix({
                                 </span>
                               </div>
 
+                              {isRedlineViolation && (
+                                <p className="position-card__redline-flag">
+                                  Opposition sur ligne rouge
+                                </p>
+                              )}
+
                               <p className="position-card__summary">
                                 {pos?.summary ??
-                                  'Position non documentée dans le corpus de référence au 13 décembre 2026.'}
+                                  'Non documenté dans les sources primaires au 13 décembre 2026.'}
                               </p>
 
                               <div className="position-card__source">
@@ -153,12 +180,12 @@ export function ComparisonMatrix({
                                     rel="noopener noreferrer"
                                     className="position-card__source-link"
                                   >
-                                    Source : {pos.sourceLabel} ↗
+                                    Source primaire : {pos.sourceLabel} ↗
                                   </a>
                                 ) : (
                                   <span style={{ color: 'var(--color-text-muted)' }}>
-                                    Aucune position chiffrée dans le corpus au 13/12/2026 — exclue du
-                                    dénominateur.
+                                    Aucune source primaire documentée au 13/12/2026 — exclue du
+                                    calcul.
                                   </span>
                                 )}
                               </div>

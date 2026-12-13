@@ -4,8 +4,8 @@ import type {
   Candidate,
   CandidatePosition,
   CandidateResult,
-  PriorityThemes,
   Question,
+  QuestionWeights,
   Theme,
   UserAnswers,
 } from '../types/election';
@@ -19,13 +19,17 @@ interface ResultsViewProps {
   candidates: Candidate[];
   positions: CandidatePosition[];
   userAnswers: UserAnswers;
-  priorityThemes: PriorityThemes;
-  onTogglePriority: (themeId: string) => void;
+  questionWeights: QuestionWeights;
+  onEditPriorities: () => void;
   onEditAnswers: () => void;
   onReset: () => void;
 }
 
 type ResultsTab = 'ranking' | 'comparison';
+
+function formatSignedScore(value: number): string {
+  return value > 0 ? `+${value}` : `${value}`;
+}
 
 export function ResultsView({
   results,
@@ -34,8 +38,8 @@ export function ResultsView({
   candidates,
   positions,
   userAnswers,
-  priorityThemes,
-  onTogglePriority,
+  questionWeights,
+  onEditPriorities,
   onEditAnswers,
   onReset,
 }: ResultsViewProps) {
@@ -46,7 +50,13 @@ export function ResultsView({
   const rankingTabRef = useRef<HTMLButtonElement>(null);
   const comparisonTabRef = useRef<HTMLButtonElement>(null);
 
-  const answeredCount = results[0]?.answeredCount ?? 0;
+  const sample = results[0];
+  const answeredCount = sample?.answeredCount ?? 0;
+  const directionalAnsweredCount = sample?.directionalAnsweredCount ?? 0;
+  const neutralAnsweredCount = sample?.neutralAnsweredCount ?? 0;
+
+  const priorityCount = questions.filter((q) => questionWeights[q.id] === 'priority').length;
+  const redlineCount = questions.filter((q) => questionWeights[q.id] === 'redline').length;
 
   const handleInspectCandidate = (candidateId: string) => {
     setSelectedCandidateId(candidateId);
@@ -55,7 +65,12 @@ export function ResultsView({
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft' || event.key === 'Home' || event.key === 'End') {
+    if (
+      event.key === 'ArrowRight' ||
+      event.key === 'ArrowLeft' ||
+      event.key === 'Home' ||
+      event.key === 'End'
+    ) {
       event.preventDefault();
       const nextTab: ResultsTab =
         event.key === 'Home'
@@ -79,45 +94,45 @@ export function ResultsView({
       <section className="results-header">
         <div className="container">
           <span className="hero__eyebrow">
-            Résultats indicatifs · Distance de Manhattan normalisée · État au 13 décembre 2026
+            Résultats indicatifs · Accord directionnel sur sources primaires · 13 décembre 2026
           </span>
           <h1>Votre proximité avec les programmes 2027</h1>
           <p className="hero__lead">
-            Calcul établi à partir de vos <strong>{answeredCount}</strong> réponse
-            {answeredCount > 1 ? 's' : ''} sur {questions.length}. Les mesures non documentées pour
-            un candidat (<code>null</code>) sont exclues de son dénominateur et signalées par le
-            compteur <em>« basé sur X/{answeredCount} mesures »</em>.
+            Calcul établi à partir de <strong>{directionalAnsweredCount}</strong> prise
+            {directionalAnsweredCount > 1 ? 's' : ''} de position directionnelle
+            {directionalAnsweredCount > 1 ? 's' : ''} (<code>±1</code> ou <code>±2</code>) sur{' '}
+            {questions.length}
+            {neutralAnsweredCount > 0
+              ? ` (${neutralAnsweredCount} réponse${neutralAnsweredCount > 1 ? 's' : ''} neutre${neutralAnsweredCount > 1 ? 's' : ''} « 0 » exclue${neutralAnsweredCount > 1 ? 's' : ''})`
+              : ''}
+            . Pour neutraliser tout biais de silence (<em>null-shielding</em>), le taux de
+            couverture exact est affiché pour chaque candidat avec une alerte sous{' '}
+            <strong>75 %</strong>.
           </p>
+
+          {directionalAnsweredCount === 0 && (
+            <div className="callout callout--alert" role="alert">
+              <p className="callout__title">Aucune prise de position directionnelle enregistrée</p>
+              <p>
+                Vous avez répondu <code>0 (Neutre)</code> ou passé toutes les propositions. Conformément
+                à notre méthodologie anti-plancher artificiel, aucun score d&apos;accord
+                directionnel n&apos;est calculé tant que vous n&apos;avez pas exprimé au moins une
+                position tranchée (<code>-2</code>, <code>-1</code>, <code>+1</code> ou{' '}
+                <code>+2</code>).
+              </p>
+            </div>
+          )}
 
           <div className="hero__actions">
             <button type="button" className="btn btn--secondary" onClick={onEditAnswers}>
-              Modifier mes réponses
+              Modifier mes réponses ({answeredCount}/{questions.length})
+            </button>
+            <button type="button" className="btn btn--secondary" onClick={onEditPriorities}>
+              Priorités (×2 : {priorityCount}) &amp; Lignes rouges ({redlineCount})
             </button>
             <button type="button" className="btn btn--tertiary" onClick={onReset}>
               Recommencer à zéro
             </button>
-          </div>
-
-          <div className="priority-toolbar">
-            <p className="priority-toolbar__title">
-              Ajuster vos thèmes prioritaires en direct (poids ×2) :
-            </p>
-            <div className="priority-chips" role="group" aria-label="Basculer les thèmes prioritaires fois deux">
-              {themes.map((theme) => {
-                const active = Boolean(priorityThemes[theme.id]);
-                return (
-                  <button
-                    key={theme.id}
-                    type="button"
-                    className="priority-chip"
-                    aria-pressed={active}
-                    onClick={() => onTogglePriority(theme.id)}
-                  >
-                    {theme.shortLabel} {active ? '×2 ✓' : ''}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </section>
@@ -156,21 +171,21 @@ export function ResultsView({
             </button>
           </div>
 
-          <div
-            role="tabpanel"
-            aria-labelledby="tab-ranking"
-            hidden={activeTab !== 'ranking'}
-          >
+          <div role="tabpanel" aria-labelledby="tab-ranking" hidden={activeTab !== 'ranking'}>
             <ol className="results-list">
               {results.map((item, idx) => {
                 const isTop = idx < 3 && item.displayProximity !== null;
                 const scoreText =
-                  item.displayProximity !== null ? `${item.displayProximity} %` : 'N/A';
+                  item.displayProximity !== null ? `${item.displayProximity} %` : 'Indéterminé';
+                const coveragePct = Math.round(item.coverageRate * 100);
+                const corpusPct = Math.round(item.corpusCoverageRate * 100);
 
                 return (
                   <li
                     key={item.candidate.id}
-                    className={`result-card ${isTop ? 'result-card--top' : ''}`}
+                    className={`result-card ${isTop ? 'result-card--top' : ''} ${
+                      item.redlineViolations.length > 0 ? 'result-card--redline' : ''
+                    }`}
                   >
                     <div className="result-card__head">
                       <div className="result-card__person">
@@ -183,14 +198,36 @@ export function ResultsView({
                           <p className="result-card__party" style={{ margin: '0.2rem 0 0' }}>
                             {item.candidate.party} · {item.candidate.family}
                           </p>
+                          <div className="result-card__badges">
+                            {item.lowCoverageWarning && (
+                              <span
+                                className="badge badge--warning"
+                                title="Moins de 75 % des mesures documentées dans les sources primaires"
+                              >
+                                Couverture partielle (&lt; 75 %)
+                              </span>
+                            )}
+                            {item.redlineViolations.length > 0 && (
+                              <span className="badge badge--desaccord-fort">
+                                {item.redlineViolations.length} ligne
+                                {item.redlineViolations.length > 1 ? 's' : ''} rouge
+                                {item.redlineViolations.length > 1 ? 's' : ''} franchie
+                                {item.redlineViolations.length > 1 ? 's' : ''}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
 
                       <div className="result-card__score-box">
                         <span className="result-card__percent">{scoreText}</span>
                         <span className="result-card__coverage">
-                          basé sur {item.comparedCount}/{item.answeredCount} mesure
-                          {item.answeredCount > 1 ? 's' : ''}
+                          {directionalAnsweredCount > 0
+                            ? `basé sur ${item.comparedCount}/${directionalAnsweredCount} mesures (${coveragePct} %)`
+                            : `${item.documentedCount}/${item.totalQuestions} mesures documentées (${corpusPct} %)`}
+                        </span>
+                        <span className="result-card__corpus-meta">
+                          Corpus primaire : {item.documentedCount}/{item.totalQuestions} ({corpusPct} %)
                         </span>
                       </div>
                     </div>
@@ -198,7 +235,7 @@ export function ResultsView({
                     <div
                       className="meter-track"
                       role="img"
-                      aria-label={`Proximité de ${scoreText} avec ${item.candidate.name}, basée sur ${item.comparedCount} mesures sur ${item.answeredCount}`}
+                      aria-label={`Accord directionnel de ${scoreText} avec ${item.candidate.name}, basé sur ${item.comparedCount} mesures documentées sur ${directionalAnsweredCount}`}
                     >
                       <div
                         className="meter-fill"
@@ -208,25 +245,49 @@ export function ResultsView({
                       />
                     </div>
 
+                    {item.redlineViolations.length > 0 && (
+                      <div className="redline-alert" role="alert">
+                        <p className="redline-alert__title">
+                          Alerte Ligne rouge — Opposition de position sur {item.redlineViolations.length}{' '}
+                          mesure{item.redlineViolations.length > 1 ? 's' : ''} critique
+                          {item.redlineViolations.length > 1 ? 's' : ''} :
+                        </p>
+                        <ul className="redline-alert__list">
+                          {item.redlineViolations.map((v) => (
+                            <li key={v.questionId}>
+                              <strong>
+                                P{v.questionNumber}. {v.statement}
+                              </strong>{' '}
+                              — Vous : <code>{formatSignedScore(v.userScore)}</code> · Candidat :{' '}
+                              <code>{formatSignedScore(v.candidateScore)}</code>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
                     <div className="theme-breakdown">
                       {item.byTheme.map((themeItem) => {
                         const themeMeta = themes.find((t) => t.id === themeItem.themeId);
                         const pct =
                           themeItem.proximity !== null ? `${Math.round(themeItem.proximity)} %` : '—';
+                        const hasPriorityOrRedline = questions.some(
+                          (q) => q.themeId === themeItem.themeId && questionWeights[q.id],
+                        );
                         return (
                           <div
                             key={themeItem.themeId}
-                            className={`theme-pill ${themeItem.isPriority ? 'theme-pill--priority' : ''}`}
+                            className={`theme-pill ${
+                              hasPriorityOrRedline ? 'theme-pill--priority' : ''
+                            }`}
                           >
                             <div className="theme-pill__top">
-                              <span>
-                                {themeMeta?.shortLabel}
-                                {themeItem.isPriority ? ' ×2' : ''}
-                              </span>
+                              <span>{themeMeta?.shortLabel}</span>
                               <span>{pct}</span>
                             </div>
                             <div className="theme-pill__meta">
-                              {themeItem.comparedCount}/{themeItem.answeredInTheme} mes.
+                              {themeItem.comparedCount}/{themeItem.directionalAnsweredInTheme} comp. ·{' '}
+                              {themeItem.documentedInTheme}/{themeItem.totalInTheme} doc.
                             </div>
                           </div>
                         );
@@ -234,7 +295,10 @@ export function ResultsView({
                     </div>
 
                     {item.candidate.note && (
-                      <p className="candidate-overview-card__note" style={{ marginBottom: '0.75rem' }}>
+                      <p
+                        className="candidate-overview-card__note"
+                        style={{ marginBottom: '0.75rem' }}
+                      >
                         {item.candidate.note}
                       </p>
                     )}
@@ -245,7 +309,7 @@ export function ResultsView({
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Programme de référence : {item.candidate.mainSourceLabel} ↗
+                        Source primaire : {item.candidate.mainSourceLabel} ↗
                       </a>
                       <button
                         type="button"
@@ -272,7 +336,7 @@ export function ResultsView({
               candidates={candidates}
               positions={positions}
               userAnswers={userAnswers}
-              priorityThemes={priorityThemes}
+              questionWeights={questionWeights}
               selectedCandidateId={selectedCandidateId}
               selectedThemeId={selectedThemeId}
               onSelectCandidate={setSelectedCandidateId}

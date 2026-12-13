@@ -1,38 +1,44 @@
 [
   {
-    "id": "economie-fiscalite",
-    "label": "Économie, Travail & Fiscalité",
-    "shortLabel": "Économie & Fiscalité",
-    "description": "Salaires, SMIC, fiscalité du patrimoine et des entreprises, trajectoire de la dépense publique."
+    "id": "salaires-fiscalite-finances",
+    "label": "Salaires, fiscalité et finances publiques",
+    "shortLabel": "Salaires & Finances",
+    "description": "Revalorisation du SMIC, fiscalité des très hauts patrimoines, trajectoire de la dépense publique et impôts de production."
   },
   {
-    "id": "retraites-social-ecole",
-    "label": "Retraites, Social & École",
-    "shortLabel": "Retraites & École",
-    "description": "Capitalisation, âge de départ à la retraite, aides sociales et organisation de l'école."
+    "id": "retraites-solidarites-sante",
+    "label": "Retraites, solidarités et système de santé",
+    "shortLabel": "Retraites & Santé",
+    "description": "Âge de départ à la retraite, pilier de capitalisation, contreparties du RSA, installation des médecins et financement hospitalier."
   },
   {
-    "id": "energie-ecologie-logement",
-    "label": "Énergie, Écologie & Logement",
-    "shortLabel": "Énergie & Logement",
-    "description": "Nucléaire, éolien, normes environnementales (ZFE, pesticides) et règles de construction et de logement."
+    "id": "ecole-education",
+    "label": "École et politiques éducatives",
+    "shortLabel": "École",
+    "description": "Uniforme obligatoire dans le public, carte scolaire et dispositifs de choix scolaire."
   },
   {
-    "id": "immigration-asile",
-    "label": "Immigration, Asile & Nationalité",
-    "shortLabel": "Immigration & Asile",
-    "description": "Droit du sol, regroupement familial, accès aux aides sociales (dont AME) et politique d'asile."
+    "id": "energie-agriculture-ecologie",
+    "label": "Énergie, agriculture et transition écologique",
+    "shortLabel": "Énergie & Écologie",
+    "description": "Construction de nouveaux réacteurs nucléaires, objectif 100 % renouvelable, pesticides et Zones à Faibles Émissions (ZFE)."
   },
   {
-    "id": "securite-justice-institutions",
-    "label": "Sécurité, Justice & Institutions",
-    "shortLabel": "Sécurité & Institutions",
-    "description": "Peines planchers et prisons, moyens des forces de l'ordre, justice des mineurs et référendum d'initiative citoyenne."
+    "id": "logement-nationalite-immigration",
+    "label": "Logement, nationalité et politiques migratoires",
+    "shortLabel": "Logement & Immigration",
+    "description": "Quotas de logements sociaux (loi SRU) et encadrement des loyers, droit du sol, régularisations et accès aux aides sociales."
   },
   {
-    "id": "europe-defense-international",
-    "label": "Europe, Défense & International",
+    "id": "justice-police-institutions",
+    "label": "Justice pénale, police et institutions démocratiques",
+    "shortLabel": "Justice & Institutions",
+    "description": "Peines planchers automatiques, contrôle et moyens du maintien de l'ordre (IGPN, LBD) et Référendum d'Initiative Citoyenne (RIC)."
+  },
+  {
+    "id": "europe-otan-ukraine",
+    "label": "Intégration européenne, OTAN et guerre en Ukraine",
     "shortLabel": "Europe & Défense",
-    "description": "Intégration européenne, primauté du droit national, OTAN et soutien militaire et financier à l'Ukraine."
+    "description": "Approfondissement de l'intégration européenne, maintien dans le commandement intégré de l'OTAN et soutien militaire à l'Ukraine."
   }
 ]

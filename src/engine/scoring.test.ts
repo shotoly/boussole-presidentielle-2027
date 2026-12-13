@@ -7,6 +7,7 @@ import candidatesData from '../data/candidates.json';
 import positionsData from '../data/positions.json';
 import {
   calculateResults,
+  computePairAgreement,
   getAgreementKind,
   isValidScore,
 } from './scoring';
@@ -14,6 +15,7 @@ import type {
   Candidate,
   CandidatePosition,
   Question,
+  QuestionWeights,
   ScoreValue,
   Theme,
   UserAnswers,
@@ -24,16 +26,53 @@ const questions = questionsData as Question[];
 const candidates = candidatesData as Candidate[];
 const positions = positionsData as CandidatePosition[];
 
+const FORBIDDEN_DOMAINS = [
+  'swipetonvote.fr',
+  'votons-2027.fr',
+  'monvote2027.fr',
+  'quizz-du-berger.com',
+  'boussolepolitique.fr',
+  'ifrap.org',
+  'carriva.fr',
+  'barometre-2027.fr',
+  'civiqo.fr',
+  'poligraph.fr',
+];
+
 const miniThemes: Theme[] = [
-  { id: 't1', label: 'Thème 1', shortLabel: 'T1', description: '' },
-  { id: 't2', label: 'Thème 2', shortLabel: 'T2', description: '' },
+  { id: 't1', label: 'Axe 1', shortLabel: 'A1', description: '' },
+  { id: 't2', label: 'Axe 2', shortLabel: 'A2', description: '' },
 ];
 
 const miniQuestions: Question[] = [
-  { id: 'q1', themeId: 't1', statement: 'Q1', context: '' },
-  { id: 'q2', themeId: 't1', statement: 'Q2', context: '' },
-  { id: 'q3', themeId: 't2', statement: 'Q3', context: '' },
-  { id: 'q4', themeId: 't2', statement: 'Q4', context: '' },
+  {
+    id: 'q1',
+    number: 1,
+    themeId: 't1',
+    statement: 'Q1',
+    help: { context: 'c', pro: 'p', con: 'c' },
+  },
+  {
+    id: 'q2',
+    number: 2,
+    themeId: 't1',
+    statement: 'Q2',
+    help: { context: 'c', pro: 'p', con: 'c' },
+  },
+  {
+    id: 'q3',
+    number: 3,
+    themeId: 't2',
+    statement: 'Q3',
+    help: { context: 'c', pro: 'p', con: 'c' },
+  },
+  {
+    id: 'q4',
+    number: 4,
+    themeId: 't2',
+    statement: 'Q4',
+    help: { context: 'c', pro: 'p', con: 'c' },
+  },
 ];
 
 const miniCandidates: Candidate[] = [
@@ -42,150 +81,172 @@ const miniCandidates: Candidate[] = [
     name: 'Candidat A',
     party: 'Parti A',
     family: 'Famille A',
-    programStatus: 'Complet',
-    mainSourceLabel: 'Source A',
-    mainSourceUrl: 'https://example.org/a',
+    programStatus: '4/4',
     photoUrl: '/candidates/a.jpg',
     photoCredit: 'Test A',
     photoSourceUrl: 'https://commons.wikimedia.org/wiki/File:A.jpg',
+    mainSourceLabel: 'Source A',
+    mainSourceUrl: 'https://example.org/a',
   },
   {
     id: 'c2',
     name: 'Candidat B',
     party: 'Parti B',
     family: 'Famille B',
-    programStatus: 'Partiel',
-    mainSourceLabel: 'Source B',
-    mainSourceUrl: 'https://example.org/b',
+    programStatus: '0/4',
     photoUrl: '/candidates/b.jpg',
     photoCredit: 'Test B',
     photoSourceUrl: 'https://commons.wikimedia.org/wiki/File:B.jpg',
+    mainSourceLabel: 'Source B',
+    mainSourceUrl: 'https://example.org/b',
   },
 ];
 
-describe('Moteur de calcul Manhattan normalisé', () => {
-  it('retourne 100 % en cas d’accord parfait et 0 % en cas d’opposition totale', () => {
-    const miniPositions: CandidatePosition[] = [
-      { candidateId: 'c1', questionId: 'q1', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q2', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q3', score: 1, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q4', score: -1, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c2', questionId: 'q1', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c2', questionId: 'q2', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c2', questionId: 'q3', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c2', questionId: 'q4', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-    ];
+describe('Moteur d’accord directionnel', () => {
+  it('exclut les 0 utilisateur sans accorder de plancher artificiel >= 50 %', () => {
+    const neutralAnswers: UserAnswers = {};
+    for (const q of questions) {
+      neutralAnswers[q.id] = 0;
+    }
 
-    const answers: UserAnswers = { q1: 2, q2: -2, q3: 1, q4: -1 };
-    const results = calculateResults(miniCandidates, miniThemes, miniQuestions, miniPositions, answers, {});
-
-    expect(results[0].candidate.id).toBe('c1');
-    expect(results[0].proximity).toBe(100);
-    expect(results[0].displayProximity).toBe(100);
-    expect(results[0].comparedCount).toBe(4);
-
-    // Opposition totale sur toutes les questions (-2 vs +2)
-    const extremeAnswers: UserAnswers = { q1: 2, q2: -2, q3: 2, q4: -2 };
-    const resExtreme = calculateResults(miniCandidates, miniThemes, miniQuestions, miniPositions, extremeAnswers, {});
-    const c2 = resExtreme.find((r) => r.candidate.id === 'c2');
-    expect(c2?.proximity).toBe(0);
-    expect(c2?.displayProximity).toBe(0);
+    const results = calculateResults(candidates, themes, questions, positions, neutralAnswers, {});
+    for (const res of results) {
+      expect(res.proximity).toBeNull();
+      expect(res.displayProximity).toBeNull();
+      expect(res.comparedCount).toBe(0);
+      expect(res.directionalAnsweredCount).toBe(0);
+      expect(res.neutralAnsweredCount).toBe(24);
+    }
   });
 
-  it('applique correctement la pondération ×2 sur les thèmes prioritaires', () => {
+  it('applique un malus de franchissement de clivage (+1 vs -1 < +1 vs +2) et normalise sur l’amplitude réelle', () => {
+    const oppositeModerate = computePairAgreement(1, -1);
+    const sameCampStronger = computePairAgreement(1, 2);
+    const oppositeExtremeFromMod = computePairAgreement(1, -2);
+    const candidateNeutral = computePairAgreement(2, 0);
+
+    expect(oppositeModerate).not.toBeNull();
+    expect(sameCampStronger).not.toBeNull();
+    // +1 vs -1 (20 %) doit être strictement inférieur à +1 vs +2 (80 %)
+    expect(oppositeModerate!).toBeLessThan(sameCampStronger!);
+    expect(oppositeModerate!).toBeCloseTo(0.2, 6);
+    expect(sameCampStronger!).toBeCloseTo(0.8, 6);
+
+    // Symétrie négative : -1 vs +1 < -1 vs -2
+    expect(computePairAgreement(-1, 1)!).toBeLessThan(computePairAgreement(-1, -2)!);
+
+    // Amplitude réelle : +1 face à -2 vaut 0 (et non un plancher artificiel à 25 %)
+    expect(oppositeExtremeFromMod).toBe(0);
+
+    // Position explicitement conditionnelle (0) face à un utilisateur tranché vaut 50 %
+    expect(candidateNeutral).toBe(0.5);
+  });
+
+  it('résiste au biais d’acquiescement : répondre +1 partout ne favorise pas un seul camp', () => {
+    const acquiescenceAnswers: UserAnswers = {};
+    for (const q of questions) {
+      acquiescenceAnswers[q.id] = 1;
+    }
+
+    const results = calculateResults(
+      candidates,
+      themes,
+      questions,
+      positions,
+      acquiescenceAnswers,
+      {},
+    );
+
+    const leftIds = new Set(['nathalie-arthaud', 'jean-luc-melenchon', 'fabien-roussel', 'raphael-glucksmann']);
+    const rightIds = new Set(['david-lisnard', 'bruno-retailleau', 'nicolas-dupont-aignan', 'marine-le-pen', 'eric-zemmour']);
+
+    const avg = (ids: Set<string>) => {
+      const subset = results.filter((r) => ids.has(r.candidate.id));
+      return subset.reduce((acc, r) => acc + (r.proximity ?? 0), 0) / subset.length;
+    };
+
+    const leftAvg = avg(leftIds);
+    const rightAvg = avg(rightIds);
+    // Aucune polarisation artificielle massive vers un seul bloc lors d'un acquiescement uniforme
+    expect(Math.abs(leftAvg - rightAvg)).toBeLessThan(10);
+
+    // Le top 5 regroupe plusieurs familles politiques (gauche, centre, droite nationale)
+    const topFamilies = new Set(results.slice(0, 5).map((r) => r.candidate.family));
+    expect(topFamilies.size).toBeGreaterThanOrEqual(3);
+  });
+
+  it('applique la pondération individuelle ×2 et détecte les lignes rouges uniquement sur opposition de signe', () => {
     const miniPositions: CandidatePosition[] = [
-      // Sur t1 : accord total (distance 0)
-      { candidateId: 'c1', questionId: 'q1', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q2', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      // Sur t2 : opposition totale (distance 4 par question)
-      { candidateId: 'c1', questionId: 'q3', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q4', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
+      { candidateId: 'c1', questionId: 'q1', score: 2, summary: 'Accord', sourceLabel: 'S', sourceUrl: 'https://example.org' },
+      { candidateId: 'c1', questionId: 'q2', score: -2, summary: 'Opposition frontale', sourceLabel: 'S', sourceUrl: 'https://example.org' },
+      { candidateId: 'c1', questionId: 'q3', score: 0, summary: 'Nuancé', sourceLabel: 'S', sourceUrl: 'https://example.org' },
+      { candidateId: 'c1', questionId: 'q4', score: null, summary: 'Non doc', sourceLabel: null, sourceUrl: null },
     ];
     const answers: UserAnswers = { q1: 2, q2: 2, q3: 2, q4: 2 };
 
-    // Sans pondération : distance = 0 + 0 + 4 + 4 = 8, max = 16 -> 50 %
-    const unweighted = calculateResults([miniCandidates[0]], miniThemes, miniQuestions, miniPositions, answers, {});
-    expect(unweighted[0].proximity).toBeCloseTo(50, 6);
+    // Poids normaux : (1.0 + 0.0 + 0.5) / 3 = 50 %
+    const normal = calculateResults([miniCandidates[0]], miniThemes, miniQuestions, miniPositions, answers, {});
+    expect(normal[0].proximity).toBeCloseTo(50, 6);
+    expect(normal[0].redlineViolations).toHaveLength(0);
 
-    // Avec t1 prioritaire (×2) : distance = 0 + 0 + 4 + 4 = 8, max = 8 + 8 + 4 + 4 = 24 -> 66.6667 %
-    const weightedT1 = calculateResults(
+    // q1 en Prioritaire (×2) : (2*1.0 + 1*0.0 + 1*0.5) / 4 = 62.5 %
+    const weighted = calculateResults([miniCandidates[0]], miniThemes, miniQuestions, miniPositions, answers, {
+      q1: 'priority',
+    });
+    expect(weighted[0].proximity).toBeCloseTo(62.5, 6);
+
+    // q2 en Ligne rouge (poids ×2 + alerte) et q3 en Ligne rouge (s=0 donc pas d'opposition de signe)
+    const withRedline: QuestionWeights = { q2: 'redline', q3: 'redline' };
+    const redlineRes = calculateResults(
       [miniCandidates[0]],
       miniThemes,
       miniQuestions,
       miniPositions,
       answers,
-      { t1: true },
+      withRedline,
     );
-    expect(weightedT1[0].proximity).toBeCloseTo((1 - 8 / 24) * 100, 6);
-    expect(weightedT1[0].displayProximity).toBe(67);
-
-    // Avec t2 prioritaire (×2) : distance = 0 + 0 + 8 + 8 = 16, max = 4 + 4 + 8 + 8 = 24 -> 33.3333 %
-    const weightedT2 = calculateResults(
-      [miniCandidates[0]],
-      miniThemes,
-      miniQuestions,
-      miniPositions,
-      answers,
-      { t2: true },
-    );
-    expect(weightedT2[0].proximity).toBeCloseTo((1 - 16 / 24) * 100, 6);
-    expect(weightedT2[0].displayProximity).toBe(33);
+    expect(redlineRes[0].redlineViolations).toHaveLength(1);
+    expect(redlineRes[0].redlineViolations[0].questionId).toBe('q2');
+    expect(redlineRes[0].redlineViolations[0].candidateScore).toBe(-2);
+    // (1*1.0 + 2*0.0 + 2*0.5) / 5 = 40 %
+    expect(redlineRes[0].proximity).toBeCloseTo(40, 6);
   });
 
-  it('exclut les positions null du numérateur et du dénominateur sans biais', () => {
-    const miniPositions: CandidatePosition[] = [
-      // c1 a 2 positions en accord total et 2 null -> doit obtenir 100 % basé sur 2/4 mesures
-      { candidateId: 'c1', questionId: 'q1', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q2', score: null, summary: 'non doc', sourceLabel: null, sourceUrl: null },
-      { candidateId: 'c1', questionId: 'q3', score: -1, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q4', score: null, summary: 'non doc', sourceLabel: null, sourceUrl: null },
-      // c2 n'a aucune position documentée -> proximity null, pas de NaN
-      { candidateId: 'c2', questionId: 'q1', score: null, summary: 'non doc', sourceLabel: null, sourceUrl: null },
-      { candidateId: 'c2', questionId: 'q2', score: null, summary: 'non doc', sourceLabel: null, sourceUrl: null },
-      { candidateId: 'c2', questionId: 'q3', score: null, summary: 'non doc', sourceLabel: null, sourceUrl: null },
-      { candidateId: 'c2', questionId: 'q4', score: null, summary: 'non doc', sourceLabel: null, sourceUrl: null },
-    ];
-    const answers: UserAnswers = { q1: 2, q2: 2, q3: -1, q4: 2 };
+  it('neutralise le null-shielding en signalant une couverture < 75 % (ex. Glucksmann et Attal 16/24)', () => {
+    const allPosAnswers: UserAnswers = {};
+    for (const q of questions) {
+      allPosAnswers[q.id] = 2;
+    }
 
-    const results = calculateResults(miniCandidates, miniThemes, miniQuestions, miniPositions, answers, { t2: true });
-    expect(results[0].candidate.id).toBe('c1');
-    expect(results[0].proximity).toBe(100);
-    expect(results[0].comparedCount).toBe(2);
-    expect(results[0].answeredCount).toBe(4);
+    const results = calculateResults(candidates, themes, questions, positions, allPosAnswers, {});
+    const glucksmann = results.find((r) => r.candidate.id === 'raphael-glucksmann');
+    const attal = results.find((r) => r.candidate.id === 'gabriel-attal');
+    const melenchon = results.find((r) => r.candidate.id === 'jean-luc-melenchon');
 
-    expect(results[1].candidate.id).toBe('c2');
-    expect(results[1].proximity).toBeNull();
-    expect(results[1].displayProximity).toBeNull();
-    expect(results[1].comparedCount).toBe(0);
+    expect(glucksmann?.documentedCount).toBe(16);
+    expect(glucksmann?.corpusCoverageRate).toBeCloseTo(16 / 24, 6);
+    expect(glucksmann?.lowCoverageWarning).toBe(true);
+
+    expect(attal?.documentedCount).toBe(16);
+    expect(attal?.lowCoverageWarning).toBe(true);
+
+    expect(melenchon?.documentedCount).toBe(24);
+    expect(melenchon?.lowCoverageWarning).toBe(false);
   });
 
-  it('exclut également les questions passées (null) par l’utilisateur', () => {
-    const miniPositions: CandidatePosition[] = [
-      { candidateId: 'c1', questionId: 'q1', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q2', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q3', score: 2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-      { candidateId: 'c1', questionId: 'q4', score: -2, summary: 's', sourceLabel: 'l', sourceUrl: 'https://example.org' },
-    ];
-    // L'utilisateur ne répond qu'à q1 (accord parfait) et passe le reste
-    const answers: UserAnswers = { q1: 2, q2: null, q3: null, q4: null };
-    const results = calculateResults([miniCandidates[0]], miniThemes, miniQuestions, miniPositions, answers, {});
-    expect(results[0].proximity).toBe(100);
-    expect(results[0].comparedCount).toBe(1);
-    expect(results[0].answeredCount).toBe(1);
-  });
-
-  it('maintient strictement tous les scores bornés entre 0 % et 100 % sur le corpus réel', () => {
+  it('maintient tous les scores strictement bornés dans [0, 100] sans NaN sur 50 profils variés', () => {
     const scale: ScoreValue[] = [-2, -1, 0, 1, 2];
     for (let trial = 0; trial < 50; trial += 1) {
       const answers: UserAnswers = {};
+      const weights: QuestionWeights = {};
       for (let i = 0; i < questions.length; i += 1) {
         const pick = (trial * 7 + i * 3) % 6;
         answers[questions[i].id] = pick === 5 ? null : scale[pick];
+        if (i % 7 === trial % 7) weights[questions[i].id] = 'priority';
+        if (i % 11 === trial % 11) weights[questions[i].id] = 'redline';
       }
-      const priorities: Record<string, boolean> = {};
-      priorities[themes[trial % themes.length].id] = true;
 
-      const results = calculateResults(candidates, themes, questions, positions, answers, priorities);
+      const results = calculateResults(candidates, themes, questions, positions, answers, weights);
       for (const res of results) {
         if (res.proximity !== null) {
           expect(res.proximity).toBeGreaterThanOrEqual(0);
@@ -202,30 +263,74 @@ describe('Moteur de calcul Manhattan normalisé', () => {
     }
   });
 
-  it('qualifie correctement les niveaux d’accord', () => {
+  it('qualifie correctement les accords directionnels et clivages', () => {
     expect(getAgreementKind(2, 2)).toBe('accord-fort');
-    expect(getAgreementKind(2, 1)).toBe('accord');
+    expect(getAgreementKind(1, 2)).toBe('accord');
     expect(getAgreementKind(2, 0)).toBe('nuance');
-    expect(getAgreementKind(2, -1)).toBe('desaccord');
+    expect(getAgreementKind(0, 2)).toBe('nuance');
+    expect(getAgreementKind(1, -1)).toBe('desaccord');
     expect(getAgreementKind(2, -2)).toBe('desaccord-fort');
     expect(getAgreementKind(2, null)).toBe('non-documente');
     expect(getAgreementKind(null, 2)).toBe('passe');
   });
 });
 
-describe('Intégrité et traçabilité du corpus présidentiel 2027', () => {
-  it('contient exactement 6 thèmes × 4 questions = 24 questions équilibrées', () => {
-    expect(themes).toHaveLength(6);
+describe('Intégrité documentaire primaire et neutralité pédagogique', () => {
+  it('contient exactement 7 axes, 24 propositions numérotées et 12 candidats (254 documentées + 34 null = 288)', () => {
+    expect(themes).toHaveLength(7);
     expect(questions).toHaveLength(24);
-    for (const theme of themes) {
-      const count = questions.filter((q) => q.themeId === theme.id).length;
-      expect(count).toBe(4);
+    expect(candidates).toHaveLength(12);
+    expect(positions).toHaveLength(288);
+
+    const nonNull = positions.filter((p) => p.score !== null);
+    const nullItems = positions.filter((p) => p.score === null);
+    expect(nonNull).toHaveLength(254);
+    expect(nullItems).toHaveLength(34);
+
+    for (let i = 0; i < questions.length; i += 1) {
+      expect(questions[i].number).toBe(i + 1);
+      expect(themes.some((t) => t.id === questions[i].themeId)).toBe(true);
     }
   });
 
-  it('couvre les 12 candidats sur les 24 questions (288 positions uniques)', () => {
-    expect(candidates).toHaveLength(12);
-    expect(positions).toHaveLength(candidates.length * questions.length);
+  it('vérifie que les 24 questions disposent d’un bloc help (context, pro, con) non vide et symétrique (±15 %)', () => {
+    for (const q of questions) {
+      expect(q.help).toBeDefined();
+      expect(q.help.context.trim().length).toBeGreaterThan(40);
+      expect(q.help.pro.trim().length).toBeGreaterThan(40);
+      expect(q.help.con.trim().length).toBeGreaterThan(40);
+
+      const maxLen = Math.max(q.help.pro.length, q.help.con.length);
+      const relDiff = Math.abs(q.help.pro.length - q.help.con.length) / maxLen;
+      expect(
+        relDiff,
+        `Asymétrie > 15 % sur ${q.id}: pro=${q.help.pro.length}, con=${q.help.con.length}`,
+      ).toBeLessThanOrEqual(0.15);
+    }
+  });
+
+  it('vérifie que 100 % des sourceUrl non nulles et mainSourceUrl existent verbatim dans docs/programmes-2027-primaires.md et zéro domaine interdit', () => {
+    const primaryDocPath = path.resolve(process.cwd(), 'docs', 'programmes-2027-primaires.md');
+    const primaryDoc = fs.readFileSync(primaryDocPath, 'utf-8');
+
+    const assertPrimaryUrl = (url: string, label: string) => {
+      expect(url, `URL invalide pour ${label}: ${url}`).toMatch(/^https?:\/\/\S+$/);
+      expect(url).not.toContain('](');
+      for (const forbidden of FORBIDDEN_DOMAINS) {
+        expect(
+          url.toLowerCase(),
+          `Domaine tiers interdit "${forbidden}" détecté pour ${label}: ${url}`,
+        ).not.toContain(forbidden);
+      }
+      expect(
+        primaryDoc.includes(url),
+        `URL absente de docs/programmes-2027-primaires.md pour ${label}: ${url}`,
+      ).toBe(true);
+    };
+
+    for (const candidate of candidates) {
+      assertPrimaryUrl(candidate.mainSourceUrl, `candidate:${candidate.id}`);
+    }
 
     const seen = new Set<string>();
     const candidateIds = new Set(candidates.map((c) => c.id));
@@ -243,42 +348,25 @@ describe('Intégrité et traçabilité du corpus présidentiel 2027', () => {
 
       if (pos.score !== null) {
         expect(pos.sourceLabel).toBeTruthy();
-        expect(pos.sourceUrl).toMatch(/^https:\/\/\S+$/);
-        // Aucun artefact Markdown dans les URLs
-        expect(pos.sourceUrl).not.toContain('](');
+        expect(pos.sourceUrl).toBeTruthy();
+        assertPrimaryUrl(pos.sourceUrl!, `${pos.candidateId}/${pos.questionId}`);
       } else {
+        expect(pos.sourceLabel).toBeNull();
         expect(pos.sourceUrl).toBeNull();
       }
     }
   });
 
-  it('vérifie que 100 % des URLs sources proviennent verbatim de docs/programmes-2027.md', () => {
-    const referenceDocPath = path.resolve(process.cwd(), 'docs', 'programmes-2027.md');
-    const referenceDoc = fs.readFileSync(referenceDocPath, 'utf-8');
-
-    for (const candidate of candidates) {
-      expect(
-        referenceDoc.includes(candidate.mainSourceUrl),
-        `URL introuvable dans docs/programmes-2027.md pour ${candidate.id}: ${candidate.mainSourceUrl}`,
-      ).toBe(true);
-    }
-
-    for (const pos of positions) {
-      if (pos.sourceUrl !== null) {
-        expect(
-          referenceDoc.includes(pos.sourceUrl),
-          `URL introuvable dans docs/programmes-2027.md pour ${pos.candidateId}/${pos.questionId}: ${pos.sourceUrl}`,
-        ).toBe(true);
-      }
-    }
-  });
-
-  it('vérifie que chaque candidat dispose d’un portrait local existant et crédité', () => {
+  it('vérifie que chaque candidat dispose toujours d’un portrait local et de ses crédits Wikimedia Commons', () => {
     for (const candidate of candidates) {
       expect(candidate.photoUrl).toMatch(/^\/candidates\/[a-z-]+\.jpg$/);
       expect(candidate.photoCredit.trim().length).toBeGreaterThan(5);
       expect(candidate.photoSourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-      const localFile = path.resolve(process.cwd(), 'public', candidate.photoUrl.replace(/^\//, ''));
+      const localFile = path.resolve(
+        process.cwd(),
+        'public',
+        candidate.photoUrl.replace(/^\//, ''),
+      );
       expect(fs.existsSync(localFile), `Portrait absent : ${localFile}`).toBe(true);
       expect(fs.statSync(localFile).size).toBeGreaterThan(5000);
     }
