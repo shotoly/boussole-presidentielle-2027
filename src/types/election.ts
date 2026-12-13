@@ -23,6 +23,9 @@ export interface Candidate {
   family: string;
   programStatus: string;
   note?: string;
+  photoUrl: string;
+  photoCredit: string;
+  photoSourceUrl: string;
   mainSourceLabel: string;
   mainSourceUrl: string;
 }

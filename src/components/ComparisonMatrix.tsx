@@ -14,6 +14,7 @@ import type {
   UserAnswers,
 } from '../types/election';
 import { SCORE_LABELS, SHORT_SCORE_LABELS } from '../types/election';
+import { CandidateAvatar } from './CandidateAvatar';
 
 interface ComparisonMatrixProps {
   themes: Theme[];
@@ -128,7 +129,10 @@ export function ComparisonMatrix({
                           return (
                             <li key={candidate.id} className="position-card">
                               <div className="position-card__top">
-                                <span className="position-card__candidate">{candidate.name}</span>
+                                <span className="position-card__candidate-group">
+                                  <CandidateAvatar candidate={candidate} size="sm" />
+                                  <span className="position-card__candidate">{candidate.name}</span>
+                                </span>
                                 <span className={`badge badge--${agreement}`}>
                                   {isValidScore(score)
                                     ? `${SHORT_SCORE_LABELS[score]} (${score > 0 ? `+${score}` : score}) · ${agreementText}`

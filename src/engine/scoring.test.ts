@@ -45,6 +45,9 @@ const miniCandidates: Candidate[] = [
     programStatus: 'Complet',
     mainSourceLabel: 'Source A',
     mainSourceUrl: 'https://example.org/a',
+    photoUrl: '/candidates/a.jpg',
+    photoCredit: 'Test A',
+    photoSourceUrl: 'https://commons.wikimedia.org/wiki/File:A.jpg',
   },
   {
     id: 'c2',
@@ -54,6 +57,9 @@ const miniCandidates: Candidate[] = [
     programStatus: 'Partiel',
     mainSourceLabel: 'Source B',
     mainSourceUrl: 'https://example.org/b',
+    photoUrl: '/candidates/b.jpg',
+    photoCredit: 'Test B',
+    photoSourceUrl: 'https://commons.wikimedia.org/wiki/File:B.jpg',
   },
 ];
 
@@ -264,6 +270,17 @@ describe('Intégrité et traçabilité du corpus présidentiel 2027', () => {
           `URL introuvable dans docs/programmes-2027.md pour ${pos.candidateId}/${pos.questionId}: ${pos.sourceUrl}`,
         ).toBe(true);
       }
+    }
+  });
+
+  it('vérifie que chaque candidat dispose d’un portrait local existant et crédité', () => {
+    for (const candidate of candidates) {
+      expect(candidate.photoUrl).toMatch(/^\/candidates\/[a-z-]+\.jpg$/);
+      expect(candidate.photoCredit.trim().length).toBeGreaterThan(5);
+      expect(candidate.photoSourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      const localFile = path.resolve(process.cwd(), 'public', candidate.photoUrl.replace(/^\//, ''));
+      expect(fs.existsSync(localFile), `Portrait absent : ${localFile}`).toBe(true);
+      expect(fs.statSync(localFile).size).toBeGreaterThan(5000);
     }
   });
 });

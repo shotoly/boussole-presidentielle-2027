@@ -1,4 +1,5 @@
 import type { Candidate, Theme } from '../types/election';
+import { CandidateAvatar } from './CandidateAvatar';
 
 interface HomeViewProps {
   themes: Theme[];
@@ -110,8 +111,13 @@ export function HomeView({
           <ul className="candidates-grid">
             {candidates.map((candidate) => (
               <li key={candidate.id} className="candidate-overview-card">
-                <h3>{candidate.name}</h3>
-                <span className="candidate-overview-card__party">{candidate.party}</span>
+                <div className="candidate-overview-card__head">
+                  <CandidateAvatar candidate={candidate} size="md" />
+                  <div className="candidate-overview-card__titles">
+                    <h3 style={{ marginBottom: '0.15rem' }}>{candidate.name}</h3>
+                    <span className="candidate-overview-card__party">{candidate.party}</span>
+                  </div>
+                </div>
                 <span className="candidate-overview-card__status">{candidate.programStatus}</span>
                 {candidate.note && (
                   <p className="candidate-overview-card__note">{candidate.note}</p>

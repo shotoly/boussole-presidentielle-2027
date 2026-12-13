@@ -91,6 +91,31 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
           <details className="accordion-item">
             <summary className="accordion-summary">
               <span className="accordion-summary__label">
+                Crédits photographiques des portraits (Wikimedia Commons)
+              </span>
+              <span className="accordion-summary__meta">Licences libres</span>
+            </summary>
+            <div className="accordion-body">
+              <p style={{ margin: 0 }}>
+                Les portraits sont hébergés localement dans l&apos;application (zéro appel tiers) à
+                partir de fichiers libres issus de Wikimedia Commons :
+              </p>
+              <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.45rem' }}>
+                {candidates.map((c) => (
+                  <li key={c.id}>
+                    <strong>{c.name}</strong> — {c.photoCredit} ·{' '}
+                    <a href={c.photoSourceUrl} target="_blank" rel="noopener noreferrer">
+                      Fiche Wikimedia Commons ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+
+          <details className="accordion-item">
+            <summary className="accordion-summary">
+              <span className="accordion-summary__label">
                 Protection de la vie privée (zéro serveur, zéro traceur)
               </span>
               <span className="accordion-summary__meta">100 % local</span>

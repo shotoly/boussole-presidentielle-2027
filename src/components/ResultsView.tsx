@@ -10,6 +10,7 @@ import type {
   UserAnswers,
 } from '../types/election';
 import { ComparisonMatrix } from './ComparisonMatrix';
+import { CandidateAvatar } from './CandidateAvatar';
 
 interface ResultsViewProps {
   results: CandidateResult[];
@@ -172,16 +173,17 @@ export function ResultsView({
                     className={`result-card ${isTop ? 'result-card--top' : ''}`}
                   >
                     <div className="result-card__head">
-                      <div>
-                        <div className="result-card__identity">
-                          <span className="result-card__rank" aria-label={`Rang ${idx + 1}`}>
-                            #{idx + 1}
-                          </span>
+                      <div className="result-card__person">
+                        <span className="result-card__rank" aria-label={`Rang ${idx + 1}`}>
+                          #{idx + 1}
+                        </span>
+                        <CandidateAvatar candidate={item.candidate} size="lg" highlight={isTop} />
+                        <div>
                           <h2 className="result-card__name">{item.candidate.name}</h2>
+                          <p className="result-card__party" style={{ margin: '0.2rem 0 0' }}>
+                            {item.candidate.party} · {item.candidate.family}
+                          </p>
                         </div>
-                        <p className="result-card__party" style={{ margin: '0.25rem 0 0' }}>
-                          {item.candidate.party} · {item.candidate.family}
-                        </p>
                       </div>
 
                       <div className="result-card__score-box">
