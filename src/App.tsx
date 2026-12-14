@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import themesData from './data/themes.json';
 import questionsData from './data/questions.json';
 import candidatesData from './data/candidates.json';
 import positionsData from './data/positions.json';
 import { calculateResults, isValidScore } from './engine/scoring';
+import { parseViewFromHash, viewToHash } from './engine/navigation';
 import {
   buildQuestionQueue,
   clearOptInSession,
@@ -12,6 +13,7 @@ import {
   saveOptInSession,
   seededShuffle,
 } from './engine/session';
+import { useNetworkStatus } from './hooks/useNetworkStatus';
 import type {
   Candidate,
   CandidatePosition,
@@ -26,6 +28,7 @@ import type {
   WeightingMode,
 } from './types/election';
 import { DisclaimerBanner } from './components/DisclaimerBanner';
+import { NetworkStatusBanner } from './components/NetworkStatusBanner';
 import { Header } from './components/Header';
 import type { AppView } from './components/Header';
 import { Footer } from './components/Footer';
@@ -58,8 +61,15 @@ const VIEW_TITLES: Record<AppView, string> = {
 
 export function App() {
   const restoredSession = useMemo(() => loadOptInSession(getSafeLocalStorage()), []);
+  const networkStatus = useNetworkStatus();
 
-  const [view, setView] = useState<AppView>('home');
+  const [view, setView] = useState<AppView>(() => {
+    if (typeof window === 'undefined') return 'home';
+    const hasRestoredAnswers =
+      restoredSession !== null &&
+      Object.values(restoredSession.answers).some((val) => isValidScore(val));
+    return parseViewFromHash(window.location.hash, hasRestoredAnswers);
+  });
   const [quizMode, setQuizMode] = useState<QuizMode>(restoredSession?.quizMode ?? 'express');
   const [extendedFromExpress, setExtendedFromExpress] = useState<boolean>(
     restoredSession?.extendedFromExpress ?? false,
@@ -156,35 +166,83 @@ export function App() {
     [persistOptIn, answers, questionWeights],
   );
 
-  const results = useMemo(
-    () =>
-      calculateResults(
-        candidates,
-        themes,
-        activeQuestions,
-        positions,
-        answers,
-        questionWeights,
-        {
-          redlineStrictMode,
-          weightingMode,
-          excludeHistoricalPre2025,
-        },
-      ),
-    [
+  const results = useMemo(() => {
+    if (view !== 'results') {
+      return [];
+    }
+    return calculateResults(
+      candidates,
+      themes,
       activeQuestions,
+      positions,
       answers,
       questionWeights,
-      redlineStrictMode,
-      weightingMode,
-      excludeHistoricalPre2025,
-    ],
-  );
+      {
+        redlineStrictMode,
+        weightingMode,
+        excludeHistoricalPre2025,
+      },
+    );
+  }, [
+    view,
+    activeQuestions,
+    answers,
+    questionWeights,
+    redlineStrictMode,
+    weightingMode,
+    excludeHistoricalPre2025,
+  ]);
 
-  const navigate = (nextView: AppView) => {
+  const navigate = useCallback((nextView: AppView) => {
     setView(nextView);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+    if (typeof window !== 'undefined') {
+      const targetHash = viewToHash(nextView);
+      if (window.location.hash !== targetHash) {
+        try {
+          window.history.pushState({ view: nextView }, '', targetHash);
+        } catch {
+          // Ignore restricted history API contexts
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  // Synchronise le bouton Retour/Avancer du navigateur sans rechargement réseau
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const initialHash = viewToHash(view);
+    if (!window.location.hash) {
+      try {
+        window.history.replaceState({ view }, '', initialHash);
+      } catch {
+        // Ignore restricted history API contexts
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      const next = parseViewFromHash(window.location.hash, answeredInActiveMode > 0);
+      setView(next);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [answeredInActiveMode]);
+
+  // Prévient la perte accidentelle des réponses en RAM lors d'un rechargement involontaire
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (answeredInActiveMode === 0 || persistOptIn) return;
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [answeredInActiveMode, persistOptIn]);
 
   const handleSelectAnswer = (questionId: string, score: NullableScore) => {
     setAnswers((prev) => ({ ...prev, [questionId]: score }));
@@ -261,6 +319,12 @@ export function App() {
   return (
     <div className="app-shell">
       <DisclaimerBanner />
+      <NetworkStatusBanner
+        status={networkStatus}
+        hasUnsavedAnswers={answeredInActiveMode > 0}
+        persistOptIn={persistOptIn}
+        onEnablePersistOptIn={() => handleTogglePersistOptIn(true)}
+      />
       <Header
         currentView={view}
         quizMode={quizMode}

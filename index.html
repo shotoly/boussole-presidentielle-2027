@@ -10,9 +10,111 @@
     <meta name="theme-color" content="#000091" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Boussole 2027 — Comparateur citoyen des programmes présidentiels</title>
+    <style>
+      .boot-shell {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #161616;
+        background: #ffffff;
+      }
+      .boot-shell__title {
+        margin: 0.75rem 0 0.25rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #000091;
+      }
+      .boot-shell__sub {
+        margin: 0 0 1.25rem;
+        font-size: 0.9375rem;
+        color: #595959;
+        max-width: 34ch;
+      }
+      progress.boot-spinner:indeterminate {
+        appearance: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 3px solid #ececfe;
+        border-top-color: #000091;
+        background: transparent;
+        animation: boot-spin 1s linear infinite;
+      }
+      progress.boot-spinner:indeterminate::-webkit-progress-bar,
+      progress.boot-spinner:indeterminate::-webkit-progress-value,
+      progress.boot-spinner:indeterminate::-moz-progress-bar {
+        display: none;
+        background: none;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        progress.boot-spinner:indeterminate {
+          animation-duration: 4s;
+        }
+      }
+      .boot-shell__slow {
+        margin-top: 1.25rem;
+        font-size: 0.875rem;
+        color: #3a3a3a;
+        max-width: 38ch;
+        opacity: 0;
+        animation: boot-slow-reveal 0.3s ease forwards;
+        animation-delay: 8s;
+      }
+      .boot-shell__reload {
+        display: inline-block;
+        margin-top: 0.65rem;
+        padding: 0.45rem 0.9rem;
+        font-weight: 600;
+        color: #000091;
+        border: 1px solid #000091;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+      @keyframes boot-slow-reveal {
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-shell" role="status" aria-live="polite">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" stroke="#000091" stroke-width="3.5" />
+          <polygon points="32,10 39,32 32,28 25,32" fill="#E1000F" />
+          <polygon points="32,54 25,32 32,36 39,32" fill="#000091" />
+          <circle cx="32" cy="32" r="3.5" fill="#FFFFFF" stroke="#000091" stroke-width="2" />
+        </svg>
+        <p class="boot-shell__title">Boussole 2027</p>
+        <p class="boot-shell__sub">
+          Chargement du corpus citoyen en mémoire locale…
+        </p>
+        <progress class="boot-spinner" aria-label="Chargement de l'application"></progress>
+        <div class="boot-shell__slow">
+          Connexion lente ou instable ? Une fois chargée, l&apos;application fonctionne 100 %
+          localement, même hors ligne.
+          <br />
+          <a class="boot-shell__reload" href="">Réessayer le chargement</a>
+        </div>
+        <noscript>
+          <p class="boot-shell__sub" style="margin-top: 1rem; color: #ce0500">
+            JavaScript est requis pour calculer les résultats localement dans votre navigateur.
+          </p>
+        </noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

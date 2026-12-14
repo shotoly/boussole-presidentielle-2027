@@ -25,12 +25,26 @@ export function Header({
   onClearSession,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  useEffect(() => {
+    if (!confirmClear) return;
+    const timer = window.setTimeout(() => setConfirmClear(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [confirmClear]);
+
+  useEffect(() => {
+    if (!hasUserData) {
+      setConfirmClear(false);
+    }
+  }, [hasUserData]);
 
   useEffect(() => {
     if (!menuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        setConfirmClear(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -39,10 +53,16 @@ export function Header({
 
   const handleNavClick = (view: AppView) => {
     setMenuOpen(false);
+    setConfirmClear(false);
     onNavigate(view);
   };
 
   const handleClear = () => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    setConfirmClear(false);
     setMenuOpen(false);
     onClearSession();
   };
@@ -95,11 +115,14 @@ export function Header({
           <span className="header-meta__pill">Corpus au 13 déc. 2026</span>
           <button
             type="button"
-            className="btn btn--tertiary btn--small header-purge-btn"
+            className={`btn btn--small header-purge-btn ${
+              confirmClear ? 'btn--danger' : 'btn--tertiary'
+            }`}
             onClick={handleClear}
             disabled={!hasUserData}
+            aria-live="polite"
           >
-            Effacer mes réponses maintenant
+            {confirmClear ? 'Confirmer l’effacement ?' : 'Effacer mes réponses maintenant'}
           </button>
         </div>
 
@@ -195,11 +218,14 @@ export function Header({
             <span className="site-nav__mobile-privacy">{privacyLabel}</span>
             <button
               type="button"
-              className="btn btn--tertiary btn--small site-nav__mobile-purge"
+              className={`btn btn--small site-nav__mobile-purge ${
+                confirmClear ? 'btn--danger' : 'btn--tertiary'
+              }`}
               onClick={handleClear}
               disabled={!hasUserData}
+              aria-live="polite"
             >
-              Effacer mes réponses maintenant
+              {confirmClear ? 'Confirmer l’effacement ?' : 'Effacer mes réponses maintenant'}
             </button>
           </div>
         </div>

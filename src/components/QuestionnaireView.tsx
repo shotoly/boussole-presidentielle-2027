@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isValidScore } from '../engine/scoring';
 import { shouldSwapProCon } from '../engine/session';
 import type {
@@ -66,10 +66,33 @@ export function QuestionnaireView({
   onReset,
 }: QuestionnaireViewProps) {
   const [dismissedMilestones, setDismissedMilestones] = useState<Record<number, boolean>>({});
+  const [confirmReset, setConfirmReset] = useState<boolean>(false);
+  const questionCardRef = useRef<HTMLElement>(null);
+  const previousIndexRef = useRef<number>(currentIndex);
 
   useEffect(() => {
     setDismissedMilestones({});
+    setConfirmReset(false);
   }, [sessionSeed]);
+
+  useEffect(() => {
+    if (!confirmReset) return;
+    const timer = window.setTimeout(() => setConfirmReset(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [confirmReset]);
+
+  // Recentre la carte de question lorsqu'on change d'étape après avoir fait défiler les arguments
+  useEffect(() => {
+    if (previousIndexRef.current === currentIndex) return;
+    previousIndexRef.current = currentIndex;
+    const card = questionCardRef.current;
+    if (!card || typeof window === 'undefined') return;
+    const rect = card.getBoundingClientRect();
+    if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }, [currentIndex]);
 
   if (questions.length === 0) {
     return null;
@@ -260,7 +283,7 @@ export function QuestionnaireView({
           </div>
         )}
 
-        <article className="question-card" aria-labelledby="question-heading">
+        <article ref={questionCardRef} className="question-card" aria-labelledby="question-heading">
           <div className="question-card__meta-top">
             <span className="question-card__theme">
               Axe {currentThemeIndex + 1} · {currentTheme?.shortLabel}
@@ -478,11 +501,19 @@ export function QuestionnaireView({
               )}
               <button
                 type="button"
-                className="btn-link"
-                onClick={onReset}
+                className={`btn-link ${confirmReset ? 'btn-link--danger' : ''}`}
+                onClick={() => {
+                  if (!confirmReset) {
+                    setConfirmReset(true);
+                    return;
+                  }
+                  setConfirmReset(false);
+                  onReset();
+                }}
                 disabled={!hasAnySessionInput}
+                aria-live="polite"
               >
-                Effacer tout
+                {confirmReset ? 'Confirmer l’effacement ?' : 'Effacer tout'}
               </button>
             </div>
           </div>
