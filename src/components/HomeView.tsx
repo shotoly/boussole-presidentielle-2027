@@ -124,7 +124,7 @@ export function HomeView({
                 <div className="candidate-overview-card__head">
                   <CandidateAvatar candidate={candidate} size="md" />
                   <div className="candidate-overview-card__titles">
-                    <h3 style={{ marginBottom: '0.15rem' }}>{candidate.name}</h3>
+                    <h3 className="candidate-overview-card__name">{candidate.name}</h3>
                     <span className="candidate-overview-card__party">{candidate.party}</span>
                   </div>
                 </div>
@@ -136,7 +136,7 @@ export function HomeView({
                   href={candidate.mainSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="position-card__source-link"
+                  className="position-card__source-link candidate-overview-card__source"
                 >
                   Source primaire : {candidate.mainSourceLabel} ↗
                 </a>

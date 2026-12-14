@@ -7,7 +7,7 @@ export function Footer({ onOpenMethodology }: FooterProps) {
     <footer className="site-footer">
       <div className="container">
         <div className="site-footer__grid">
-          <div>
+          <div className="site-footer__col">
             <h3>Boussole 2027 — Initiative citoyenne indépendante</h3>
             <p>
               <strong>Initiative citoyenne indépendante</strong> — Ce site n&apos;est pas affilié au
@@ -15,7 +15,7 @@ export function Footer({ onOpenMethodology }: FooterProps) {
               personnelle : vos réponses restent uniquement dans votre navigateur.
             </p>
           </div>
-          <div>
+          <div className="site-footer__col">
             <h3>Cadre électoral et date des données</h3>
             <p>
               État des programmes arrêtés au <strong>13 décembre 2026</strong>. La liste officielle
@@ -24,14 +24,14 @@ export function Footer({ onOpenMethodology }: FooterProps) {
               après clôture du recueil des 500 parrainages le 12 mars 2027).
             </p>
           </div>
-          <div>
+          <div className="site-footer__col">
             <h3>Transparence et code source ouvert</h3>
             <p>
               Chaque position chiffrée s&apos;appuie exclusivement sur des sources primaires au 13
               décembre 2026. Les positions absentes sont exclues (<code>null</code>) avec affichage
               du taux de couverture.
             </p>
-            <p>
+            <p className="site-footer__actions">
               <button
                 type="button"
                 className="btn btn--secondary btn--small"
@@ -45,8 +45,7 @@ export function Footer({ onOpenMethodology }: FooterProps) {
                 rel="noopener noreferrer"
               >
                 Signaler une erreur
-              </a>{' '}
-              ·{' '}
+              </a>
               <a
                 href="https://github.com/shotoly/boussole-presidentielle-2027"
                 target="_blank"

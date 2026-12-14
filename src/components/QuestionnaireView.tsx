@@ -285,7 +285,7 @@ export function QuestionnaireView({
           </div>
         </article>
 
-        <div className="quiz-controls" style={{ borderTop: 'none', marginTop: '1rem' }}>
+        <div className="quiz-controls quiz-controls--secondary">
           <button
             type="button"
             className="btn btn--tertiary btn--small"

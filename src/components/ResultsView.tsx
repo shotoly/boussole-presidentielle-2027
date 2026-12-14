@@ -126,9 +126,9 @@ export function ResultsView({
               </span>
             )}
             <CandidateAvatar candidate={item.candidate} size="lg" highlight={isTop} />
-            <div>
+            <div className="result-card__identity-col">
               <h2 className="result-card__name">{item.candidate.name}</h2>
-              <p className="result-card__party" style={{ margin: '0.2rem 0 0' }}>
+              <p className="result-card__party">
                 {item.candidate.party} · {item.candidate.family}
               </p>
               <div className="result-card__badges">
@@ -246,7 +246,7 @@ export function ResultsView({
         </div>
 
         {item.candidate.note && (
-          <p className="candidate-overview-card__note" style={{ marginBottom: '0.75rem' }}>
+          <p className="candidate-overview-card__note result-card__note">
             {item.candidate.note}
           </p>
         )}

@@ -55,7 +55,7 @@ export function PrioritiesView({
         </p>
 
         <div className="callout" role="status">
-          <p style={{ margin: 0 }}>
+          <p className="callout__compact">
             Sélection actuelle : <strong>{priorityCount}</strong> mesure
             {priorityCount > 1 ? 's' : ''} prioritaire{priorityCount > 1 ? 's' : ''} (×2) ·{' '}
             <strong>{redlineCount}</strong> ligne{redlineCount > 1 ? 's' : ''} rouge

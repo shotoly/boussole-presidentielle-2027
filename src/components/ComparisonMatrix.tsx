@@ -191,7 +191,7 @@ export function ComparisonMatrix({
                                     Source primaire : {pos.sourceLabel} ↗
                                   </a>
                                 ) : (
-                                  <span style={{ color: 'var(--color-text-muted)' }}>
+                                  <span className="position-card__empty-source">
                                     Aucune source primaire documentée au 13/12/2026 — exclue du
                                     calcul.
                                   </span>

@@ -32,7 +32,7 @@ export function Header({
               <circle cx="32" cy="32" r="3.5" fill="#FFFFFF" stroke="#000091" strokeWidth="2" />
             </svg>
           </span>
-          <span>
+          <span className="brand-text">
             <span className="brand-title">Boussole 2027</span>
             <span className="brand-subtitle">
               Comparateur citoyen des programmes — Présidentielle 2027

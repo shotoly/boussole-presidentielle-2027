@@ -17,7 +17,7 @@ const MATRIX_LEVELS: Array<{ value: ScoreValue; label: string }> = [
 export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProps) {
   return (
     <section className="section">
-      <div className="container">
+      <div className="container methodology-content">
         <span className="hero__eyebrow">Transparence, Psychométrie &amp; Sources Primaires</span>
         <h1>Méthodologie, matrice d&apos;accord 5×5 et limites</h1>
 
@@ -43,9 +43,14 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
           comparée via la matrice symétrique ci-dessous.
         </p>
 
-        <div className="matrix-table-wrap">
+        <div
+          className="matrix-table-wrap"
+          tabIndex={0}
+          role="region"
+          aria-labelledby="matrix-table-caption"
+        >
           <table className="matrix-table">
-            <caption>
+            <caption id="matrix-table-caption">
               Table de correspondance symétrique d&apos;accord par question (en pourcentage)
             </caption>
             <thead>
@@ -141,20 +146,20 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
             les programmes publiés fin 2026 peuvent évoluer d&apos;ici le dépôt officiel des
             candidatures en mars 2027.
           </p>
-          <p style={{ marginBottom: 0 }}>
+          <p className="callout__footer">
             Vous constatez une imprécision ou une source primaire plus récente ?{' '}
             <a
               href="https://github.com/shotoly/boussole-presidentielle-2027/issues"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontWeight: 700 }}
+              className="callout__cta-link"
             >
               Signaler une erreur de codage ou de source ↗
             </a>
           </p>
         </div>
 
-        <div className="accordion-group" style={{ marginTop: '1.25rem' }}>
+        <div className="accordion-group methodology-accordions">
           <details className="accordion-item" open>
             <summary className="accordion-summary">
               <span className="accordion-summary__label">
@@ -163,7 +168,7 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
               <span className="accordion-summary__meta">Sources vérifiées</span>
             </summary>
             <div className="accordion-body">
-              <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.5rem' }}>
+              <ul className="methodology-list">
                 {candidates.map((c) => (
                   <li key={c.id}>
                     <strong>{c.name}</strong> ({c.party}) — {c.programStatus} ·{' '}
@@ -184,11 +189,11 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
               <span className="accordion-summary__meta">Licences libres</span>
             </summary>
             <div className="accordion-body">
-              <p style={{ margin: 0 }}>
+              <p className="accordion-body__intro">
                 Les portraits sont hébergés localement dans l&apos;application (zéro appel tiers) à
                 partir de fichiers libres issus de Wikimedia Commons :
               </p>
-              <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.45rem' }}>
+              <ul className="methodology-list">
                 {candidates.map((c) => (
                   <li key={c.id}>
                     <strong>{c.name}</strong> — {c.photoCredit} ·{' '}
@@ -209,7 +214,7 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
               <span className="accordion-summary__meta">100 % local</span>
             </summary>
             <div className="accordion-body">
-              <p style={{ margin: 0 }}>
+              <p className="accordion-body__intro">
                 Cette application est entièrement statique. Aucun cookie publicitaire, outil de
                 mesure d&apos;audience ou appel réseau tiers n&apos;est exécuté. Vos réponses,
                 priorités et lignes rouges sont uniquement conservés dans le stockage local (
@@ -220,7 +225,7 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
           </details>
         </div>
 
-        <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div className="methodology-actions">
           <button type="button" className="btn btn--primary" onClick={onStartQuiz}>
             Accéder au questionnaire →
           </button>
