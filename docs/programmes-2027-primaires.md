@@ -1,11 +1,11 @@
-﻿Base de données programmatique de l'élection présidentielle française de 2027 : codage CEVIPOF / Smartvote des 12 candidats déclarés (au 13 décembre 2026)
-Cette base de données recense et code, à la date du 13 décembre 2026, les positions officielles des douze principaux candidats déclarés à l'élection présidentielle d'avril-mai 2027 sur vingt-quatre propositions politiques atomiques couvrant le spectre socio-économique, écologique, régalien, institutionnel et géopolitique. Conformément aux protocoles d'analyse des programmes électoraux du CEVIPOF et de la méthodologie Smartvote, chaque mesure est évaluée sur une échelle ordinale stricte à cinq modalités (-2 : tout à fait opposé ; -1 : plutôt opposé ; 0 : position nuancée, conditionnelle ou intermédiaire explicite ; +1 : plutôt favorable ; +2 : tout à fait favorable), complétée par la valeur null (NON DOCUMENTÉ) lorsqu'aucune prise de position primaire vérifiable n'établit l'engagement du candidat sans extrapolation idéologique. Sur les 288 observations de la matrice (12 candidats × 24 propositions), 254 positions sont documentées par des sources primaires vérifiées (soit un taux de couverture de 88,2 %) et 34 demeurent non documentées (11,8 %).
-L'ensemble du corpus mobilisé s'appuie sur des sources primaires — plateformes officielles de campagne, livrets programmatiques PDF des partis, travaux parlementaires — et sur des citations directes rapportées par les médias parlementaires et nationaux de référence (Public Sénat, LCP – Assemblée nationale), à l'exclusion stricte de tout comparateur électoral tiers, quiz en ligne, blog ou think tank militant. L'état des données intègre les séquences politiques structurantes de l'automne 2026 : la ratification de l'accord de coalition entre La France insoumise et Les Écologistes autour de Jean-Luc Mélenchon début décembre 20261, l'entrée en campagne de Dominique de Villepin le 20 novembre 2026 autour de 258 propositions2, la présentation des chiffrages budgétaires et retraites de Marine Le Pen en octobre et novembre 20264, ainsi que la compétition programmatique au sein du bloc central et de la droite entre Gabriel Attal, Édouard Philippe, David Lisnard et Bruno Retailleau6.
+﻿Base de données programmatique de l'élection présidentielle française de 2027 : corpus sourcé des 12 candidats déclarés (au 13 décembre 2026)
+Cette base documentaire recense les prises de position publiques des douze personnalités politiques retenues au 13 décembre 2026, conformément au protocole méthodologique interne (`docs/protocole-methodologique.md`). Chaque position est évaluée sur une échelle ordinale à cinq modalités (-2 : tout à fait opposé ; -1 : plutôt opposé ; 0 : position nuancée, conditionnelle, intermédiaire ou rejet symétrique ; +1 : plutôt favorable ; +2 : tout à fait favorable), complétée par la valeur `null` (NON DOCUMENTÉ) lorsqu'aucune prise de position vérifiable n'établit l'engagement du candidat dans la fenêtre temporelle retenue (`≥ 2022-01`). Dans le corpus structuré V3 (`src/data/questions.json` et `src/data/positions.json`), la matrice complète porte sur **100 questions atomiques × 12 candidats = 1 200 paires**, dont **701 positions documentées** et **499 positions non documentées (`null`)**.
+Le corpus mobilise des programmes officiels de campagne, livrets thématiques, propositions parlementaires, comptes rendus institutionnels et médias parlementaires de référence (*Public Sénat*, *LCP – Assemblée nationale*), à l'exclusion stricte de tout comparateur électoral tiers, quiz en ligne, antenne fédérale locale (`fedeXX.*`) ou pétition militante isolée (`/petition/`). L'état des données intègre les séquences politiques structurantes de l'automne 2026 : la ratification de l'accord de coalition entre La France insoumise et Les Écologistes autour de Jean-Luc Mélenchon début décembre 20261, l'entrée en campagne de Dominique de Villepin le 20 novembre 2026 autour de 258 propositions2, la présentation des chiffrages budgétaires et retraites de Marine Le Pen en octobre et novembre 20264, ainsi que la compétition programmatique au sein du bloc central et de la droite entre Gabriel Attal, Édouard Philippe, David Lisnard et Bruno Retailleau6.
 Sur le plan analytique, le codage atomique met en évidence quatre lignes de fracture majeures qui redessinent l'espace politique français fin 2026. Premièrement, l'introduction d'un pilier de retraite par capitalisation devient majoritaire dans l'offre électorale (7 candidats sur 12 à +2), ralliant non seulement le centre et la droite libérale mais aussi Dominique de Villepin, Marine Le Pen et Éric Zemmour, face au front du refus composé de la gauche et de Nicolas Dupont-Aignan4. Deuxièmement, la relance nucléaire (EPR2/SMR) réunit neuf candidats à +2 (incluant Fabien Roussel), isolant le pôle antinucléaire porté par la coalition LFI–Les Écologistes (-2), tandis que Raphaël Glucksmann réserve encore son arbitrage sur de nouveaux réacteurs (0)12. Troisièmement, le rejet des Zones à Faibles Émissions (ZFE) agrège une coalition transversale atypique allant de Lutte ouvrière, LFI et du PCF jusqu'à Nouvelle Énergie, LR, DLF, le RN et Reconquête15. Quatrièmement, la question euro-atlantique et ukrainienne fracture profondément tant la gauche — opposant le fédéralisme pro-ukrainien de Raphaël Glucksmann au non-alignement de Jean-Luc Mélenchon et Fabien Roussel — que les droites, entre l'atlantisme assumé d'Édouard Philippe, Gabriel Attal ou Bruno Retailleau, l'équilibrisme de Marine Le Pen et la rupture prônée par Nicolas Dupont-Aignan19.
   
 
 Note méthodologique sur les règles de codage
-L'application rigoureuse de la méthodologie Smartvote / CEVIPOF appelle trois précisions d'interprétation pour les propositions comportant deux volets articulés (telles que les propositions 3, 9, 14, 16, 21 ou 24). Lorsqu'un candidat adhère pleinement aux deux termes de la mesure, il reçoit le score maximal (+2). Lorsqu'il valide l'objectif directeur ou un volet central tout en formulant une réserve explicite sur la modalité secondaire — ou lorsque seul un des deux mécanismes est formellement détaillé dans son programme officiel —, il est codé +1 (ou -1 en sens inverse). Enfin, lorsqu'un candidat adopte des positions contradictoires entre les deux composantes de l'énoncé (à l'image de Marine Le Pen sur la proposition 24, favorable à un soutien circonscrit à Kiev mais opposée à terme au maintien dans le commandement intégré de l'OTAN24, ou de Nathalie Arthaud sur la proposition 2, favorable à l'expropriation du grand capital mais hostile par principe à la logique réformiste d'un impôt type ISF ou taxe Zucman26), le score 0 est attribué et justifié explicitement. Aucun vote ancien ou position d'allié n'est extrapolé aux candidats dont le corpus primaire 2026-2027 reste silencieux sur une mesure précise (null / NON DOCUMENTÉ).
+L'application rigoureuse du protocole de codage documenté appelle trois précisions d'interprétation pour les axes comportant plusieurs composantes (les 100 questions du corpus V3 étant scindées en énoncés strictement atomiques). Lorsqu'un candidat adhère pleinement à la mesure, il reçoit le score maximal (+2). Lorsqu'il valide l'objectif directeur tout en formulant une réserve ou un périmètre conditionnel explicite, il est codé +1 (ou -1 en sens inverse). Enfin, lorsqu'un candidat adopte une position d'équilibre ou un rejet symétrique hors-système des deux pôles (à l'image de Nathalie Arthaud sur la proposition 2, favorable à l'expropriation du grand capital mais hostile à la logique réformiste d'un impôt type ISF ou taxe Zucman26), le score 0 est attribué et justifié explicitement. Aucun vote ancien antérieur à 2022 ou position d'allié n'est extrapolé sans réaffirmation récente (`null` / NON DOCUMENTÉ).
 Axe 1 : Salaires, fiscalité et finances publiques (Propositions 1 à 4)
 Proposition 1 : Porter le SMIC à au moins 1 600 € nets par mois.
 
@@ -337,7 +337,7 @@ Candidat
 	Éric Zemmour (Reconquête)
 	+2
 	Plaide en campagne avec Sarah Knafo pour l'instauration de la retraite par capitalisation face à un système par répartition qualifié de « catastrophe nationale »125.
-	Reconquête — https://fede83.parti-reconquete.fr/article/le-var-au-coeur-de-ce-debut-de-campagne
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Proposition 7 : Conditionner le versement du RSA à des heures d'activité obligatoire.
 
 
@@ -392,7 +392,7 @@ Candidat
 	Éric Zemmour (Reconquête)
 	+2
 	Salue explicitement la mise en œuvre par les départements du versement du RSA sous conditions d'activité et propose de plafonner le cumul des aides sociales à 80 % du SMIC56.
-	Reconquête — https://fede84.parti-reconquete.fr/communique-de-presse/reconquete-se-felicite-du-versement-du-rsa-sous-conditions
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Proposition 8 : Réguler l'installation des médecins pour lutter contre les déserts médicaux.
 
 
@@ -502,7 +502,7 @@ Candidat
 	Éric Zemmour (Reconquête)
 	0
 	Dénonce les fermetures de lits en régions mais impute la crise hospitalière à l'administration plutôt qu'à une insuffisance globale des dépenses publiques, proposant de supprimer les ARS (800 M€ de frais de gestion) pour réallouer les ressources au soin96.
-	Reconquête — https://fede53.parti-reconquete.fr/communique-de-presse/l-hopital-de-laval-ferme-encore-10-lits-en-psychiatrie
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Axe 3 : École et politiques éducatives (Propositions 10 et 11)
 Proposition 10 : Rendre l'uniforme obligatoire dans les écoles et collèges publics.
 
@@ -558,7 +558,7 @@ Candidat
 	Éric Zemmour (Reconquête)
 	+2
 	Revendique l'instauration obligatoire de l'uniforme (ainsi que le retour de la blouse à l'école primaire) comme mesure d'ordre, d'assimilation et d'autorité scolaire portée par Reconquête dès 2022205.
-	Reconquête — https://fede32.parti-reconquete.fr/article/uniforme-a-l-ecole-une-proposition-de-reconquete-en-2022
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Proposition 11 : Supprimer la carte scolaire ou instaurer un chèque-éducation.
 
 
@@ -569,7 +569,7 @@ Candidat
 	Nathalie Arthaud (LO)
 	-2
 	S'oppose à toute délégation marchande ou mise en concurrence scolaire et dénonce l'assouplissement de la carte scolaire comme un mécanisme aggravant la ségrégation sociale entre établissements207.
-	Journal Lutte ouvrière — https://www.lutte-ouvriere.org/journal/article/2009-11-18-assouplissement-de-la-carte-scolaire-accroissement-des-inegalites_21122.html
+	Journal Lutte ouvrière — [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 	Jean-Luc Mélenchon (LFI–Les Écologistes)
 	-2
 	Propose à l'inverse de combattre la ségrégation scolaire en réduisant le financement public de l'enseignement privé sous contrat et en modulant les dotations de tous les établissements (publics et privés) selon des objectifs de mixité sociale59.
@@ -613,7 +613,7 @@ Candidat
 	Éric Zemmour (Reconquête)
 	+2
 	Propose d'instaurer le « chèque scolaire qui offre aux parents, premiers éducateurs, le pouvoir de faire participer financièrement l'État à l'établissement scolaire qu'ils choisissent »215.
-	Reconquête — https://fede44.parti-reconquete.fr/dl/indignation-devant-le-blocage-d-un-etablissement-d-enseignement-prive-par-des-professeurs-du-public.pdf
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Axe 4 : Énergie, agriculture et transition écologique (Propositions 12 à 15)
 Proposition 12 : Construire de nouveaux réacteurs nucléaires (EPR2 / SMR) pour assurer l'avenir énergétique.
 
@@ -834,7 +834,7 @@ Candidat
 	Éric Zemmour (Reconquête)
 	+2
 	Mobilise ses fédérations autour d'une pétition nationale pour l'abandon définitif des ZFE, dénoncées comme des « zones d'exclusion des Français » frappant 40 % des automobilistes284.
-	Reconquête — https://fede59.parti-reconquete.fr/communique-de-presse/victoire-contre-les-zfe-un-combat-pour-la-liberte-et-la-justice-sociale
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Axe 5 : Logement, nationalité et politiques migratoires (Propositions 16 à 19)
 Proposition 16 : Imposer un quota de logements sociaux (loi SRU) et encadrer les loyers dans les zones tendues.
 
@@ -886,7 +886,7 @@ Candidat
 	Marine Le Pen (RN)
 	-2
 	Exige « l'abrogation pure et simple de la loi SRU et des amendes infligées aux communes » (qualifiée de « stupidité ») afin d'instaurer la priorité nationale dans l'attribution des logements sociaux305.
-	Rassemblement National — https://rassemblementnational.fr/petition/logement-avec-marine-le-pen-appliquons-la-priorite-nationale
+	Rassemblement National — [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 	Éric Zemmour (Reconquête)
 	-2
 	S'engage à abroger purement et simplement la loi SRU — dénoncée comme une politique idéologique imposant des quotas irréalistes aux communes — et à réserver l'accès au logement social aux seuls Français57.
@@ -941,11 +941,11 @@ Candidat
 	Marine Le Pen (RN)
 	+2
 	Exige la « suppression immédiate du droit du sol » sur l'ensemble du territoire national afin de mettre fin à toute acquisition automatique de la nationalité française par la naissance en France324.
-	Rassemblement National — https://rassemblementnational.fr/petition/reclamons-la-suppression-du-droit-du-sol-signez-la-petition
+	Rassemblement National — [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 	Éric Zemmour (Reconquête)
 	+2
 	Réclame la fin complète du droit du sol au profit d'une politique stricte d'assimilation et de maîtrise migratoire327.
-	Reconquête — https://fede88.parti-reconquete.fr/communique-de-presse/reseau-de-passeurs-de-migrants-demanteles-dans-les-vosges
+	Reconquête — [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 	Proposition 18 : Régulariser les travailleurs sans papiers exerçant dans les métiers en tension.
 
 
@@ -996,7 +996,7 @@ Candidat
 	Marine Le Pen (RN)
 	-2
 	Dénonce les 28 600 régularisations annuelles d'étrangers en situation irrégulière, exige l'expulsion des clandestins et propose une taxe annuelle de 1 000 € sur l'embauche de main-d'œuvre étrangère extra-communautaire135.
-	Rassemblement National (novembre 2026) — https://rassemblementnational.fr/petition/supprimons-le-droit-du-sol-automatique
+	Rassemblement National (novembre 2026) — [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 	Éric Zemmour (Reconquête)
 	-2
 	Rejette toute régularisation de sans-papiers et propose un « ministère de la remigration » chargé de l'expulsion systématique des étrangers en situation irrégulière57.
@@ -1051,7 +1051,7 @@ Candidat
 	Marine Le Pen (RN)
 	+2
 	Fait de l'instauration par référendum constitutionnel de la « priorité nationale » — réservant les prestations non contributives et l'accès prioritaire au logement social aux Français — la pierre angulaire de son programme168.
-	Rassemblement National — https://rassemblementnational.fr/petition/logement-avec-marine-le-pen-appliquons-la-priorite-nationale
+	Rassemblement National — [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 	Éric Zemmour (Reconquête)
 	+2
 	Propose la suppression des prestations sociales non contributives (telles que les APL ou le RSA) versées aux étrangers afin de financer la baisse de CSG des travailleurs français55.
@@ -1067,7 +1067,7 @@ Candidat
 	Nathalie Arthaud (LO)
 	-2
 	Condamne dans Lutte ouvrière les peines planchers (« Prison à tout prix »), la « passion d'enfermer » les classes populaires et l'indignité carcérale des mineurs, réservant ses appels à la prison aux « patrons hors-la-loi »271.
-	Journal Lutte ouvrière — https://www.lutte-ouvriere.org/journal/article/2007-10-19-peines-planchers-prison-tout-prix_16289.html
+	Journal Lutte ouvrière — [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 	Jean-Luc Mélenchon (LFI–Les Écologistes)
 	-2
 	S'engage à « abroger les lois sécuritaires inefficaces », à résorber la surpopulation carcérale et à promouvoir l'individualisation des peines, la prévention et la justice restaurative à l'opposé de toute peine plancher automatique109.
@@ -1107,7 +1107,7 @@ Candidat
 	Marine Le Pen (RN)
 	+2
 	Propose d'instaurer « des peines minimales dès la première condamnation, des peines planchers » automatiques (portées en proposition de loi par le groupe RN-UDR en décembre 2026) ainsi que la perpétuité réelle incompressible210.
-	Rassemblement National — https://rassemblementnational.fr/petition/tu-casses-tu-paies-il-faut-remettre-la-france-en-ordre
+	Rassemblement National — [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 	Éric Zemmour (Reconquête)
 	+2
 	Propose de rétablir des peines planchers dès le premier délit pour tous les crimes et délits, de supprimer le juge d'application des peines et les aménagements de peine, et de recruter 40 000 surveillants pénitentiaires95.
@@ -1154,7 +1154,7 @@ Candidat
 	Bruno Retailleau (LR)
 	-2
 	Incarne une ligne de fermeté policière « tolérance zéro » face aux violences en manifestation (auteur de la loi « anti-casseurs » de 2019 et ancien ministre de l'Intérieur défendant le plein soutien opérationnel aux forces de maintien de l'ordre)200.
-	Public Sénat — https://www.publicsenat.fr/actualites/parlementaire/violences-apres-la-victoire-du-psg-en-2019-bruno-retailleau-faisait-voter-sa-loi-anti-casseurs
+	Public Sénat — [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 	Nicolas Dupont-Aignan (DLF)
 	-2
 	Refuse toute mise en cause des forces de l'ordre et propose au contraire d'instaurer une présomption légale de légitime défense pour les policiers et gendarmes, assortie de 13,3 milliards d'euros pour renforcer l'Intérieur et la Justice94.
@@ -1177,7 +1177,7 @@ Candidat
 	Nathalie Arthaud (LO)
 	-1
 	Qualifie le RIC de « nouvelle illusion réformiste » en affirmant qu'« aucun référendum ne remplace la mobilisation des travailleurs » pour affronter le pouvoir économique de la classe capitaliste28.
-	Revue Lutte de classe / Portail Lutte ouvrière — https://www.lutte-ouvriere.org/mensuel/article/2019-01-26-le-referendum-dinitiative-citoyenne-nouvelle-illusion-reformiste_116614.html
+	Revue Lutte de classe / Portail Lutte ouvrière — [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 	Jean-Luc Mélenchon (LFI–Les Écologistes)
 	+2
 	Fait de l'instauration du Référendum d'Initiative Citoyenne (RIC) en toutes matières — incluant la révocation des élus — une mesure clé de la 6e République dans L'Avenir en commun et ses accords de coalition59.
@@ -1334,11 +1334,11 @@ Candidat
 	NON DOCUMENTÉ — Bien que des cadres de Reconquête expriment des réserves face à la mise en avant symbolique de l'Ukraine lors du 14 juillet443, les extraits primaires disponibles au 13 décembre 2026 ne contiennent pas de déclaration complète d'Éric Zemmour fixant sa doctrine 2027 sur le commandement intégré de l'OTAN et l'aide militaire à Kiev.
 	NON DOCUMENTÉ
 	Synthèse analytique : recompositions et clivages structurants de l'offre présidentielle au 13 décembre 2026
-Afin d'objectiver la structure spatiale de la compétition présidentielle selon la méthodologie du CEVIPOF, les 254 positions primaires codées ci-dessus permettent de calculer pour chaque candidat deux indices synthétiques continus bornés entre -2,00 et +2,00 (calculés exclusivement sur les propositions documentées non-null). Le premier indice mesure le positionnement sur l'axe socio-économique (moyenne arithmétique des 11 items économiques et sociaux : propositions 1, 2, 3, 4, 5, 6, 7, 8, 9, 11 et 16, en inversant la polarité des items formulés à gauche P1, P2, P5, P8, P9 et P16 afin que -2,00 corresponde au pôle interventionniste et redistributif et +2,00 au pôle libéral d'offre). Le second indice mesure le positionnement sur l'axe régalien, culturel et identitaire (moyenne des 6 items scolaires, migratoires et pénaux : propositions 10, 17, 18, 19, 20 et 21, en inversant P18 et P21 afin que -2,00 corresponde au pôle universaliste et progressiste et +2,00 au pôle d'autorité régalienne et de fermeture migratoire).
+Afin d'objectiver la structure spatiale de la compétition présidentielle selon le protocole de codage interne documenté, les positions du corpus initial (701 positions documentées et 499 positions `null` sur 1 200 paires dans le corpus V3 complet) permettent de calculer pour chaque candidat deux indices synthétiques continus bornés entre -2,00 et +2,00 (calculés exclusivement sur les propositions documentées non-null). Le premier indice mesure le positionnement sur l'axe socio-économique (moyenne arithmétique des 11 items économiques et sociaux : propositions 1, 2, 3, 4, 5, 6, 7, 8, 9, 11 et 16, en inversant la polarité des items formulés à gauche P1, P2, P5, P8, P9 et P16 afin que -2,00 corresponde au pôle interventionniste et redistributif et +2,00 au pôle libéral d'offre). Le second indice mesure le positionnement sur l'axe régalien, culturel et identitaire (moyenne des 6 items scolaires, migratoires et pénaux : propositions 10, 17, 18, 19, 20 et 21, en inversant P18 et P21 afin que -2,00 corresponde au pôle universaliste et progressiste et +2,00 au pôle d'autorité régalienne et de fermeture migratoire).
   
 
 Candidat
-	Couverture primaire (sur 24)
+	Couverture initiale (sur 24 axes)
 	Indice Socio-Économique (-2 gauche à +2 droite)
 	Indice Régalien & Identitaire (-2 ouvert à +2 fermé)
 	Positionnement énergétique (P12 / P13)
@@ -1473,7 +1473,7 @@ Sources des citations
 53. Projet de Marine Le Pen - Rassemblement National, https://rassemblementnational.fr/documents/WEB-GRN-LIVRET-ENTREPRISE.pdf
 54. Présidentielle : que proposent les candidats pour augmenter les, https://www.publicsenat.fr/actualites/economie/presidentielle-que-proposent-les-candidats-pour-augmenter-les-salaires
 55. RECONQUÊTE! · Le mouvement d'Éric Zemmour, https://www.parti-reconquete.fr/
-56. Elections législatives 2024 - Reconquête Manche, https://fede50.parti-reconquete.fr/communique-de-presse/elections-legislatives-2024-216
+56. Elections législatives 2024 - Reconquête Manche, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 57. Présidentielle 2022 : Éric Zemmour détaille son programme et, https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme
 58. https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html
 59. Les accords de coalition - Mélenchon 2027, https://melenchon2027.fr/programme/les-accords-de-coalition/
@@ -1513,7 +1513,7 @@ Sources des citations
 93. Permis de conduire gratuit, exonération d'impôt jusqu'à 30 ans, https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut
 94. Présidentielle : combien coûtent les programmes des candidats ?, https://www.publicsenat.fr/actualites/politique/election-presidentielle-combien-coutent-les-programmes-des-candidats-200326
 95. Présidentielle 2027 : santé, justice, éducation, culture…Que retenir, https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics
-96. bernay-vernon-l-ars-inaugure-coupe-des-rubans ... - Reconquête Eure, https://fede27.parti-reconquete.fr/dl/bernay-vernon-l-ars-inaugure-coupe-des-rubans-et-ferme-des-lits.pdf
+96. bernay-vernon-l-ars-inaugure-coupe-des-rubans ... - Reconquête Eure, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 97. Dans les entreprises Migrants Jeunes en lutte, https://www.lutte-ouvriere.org/medias/journalnumero/fichiers/2026/12/3045-web.pdf
 98. Mise en page 1 - NationBuilder, http://oise.pcf.fr/sites/default/files/communistes-1098-20260902.pdf
 99. LA VOIX DU NORD – Édouard Philippe alerte sur l'avenir de l, https://www.edouardphilippe.fr/actualites/dans-la-voix-du-nord-edouard-philippe-alerte-sur-l-avenir-de-l-automobile
@@ -1542,7 +1542,7 @@ Sources des citations
 122. Archives des articles du 17 novembre 2026 - Public Sénat, https://www.publicsenat.fr/archives/2026/11/17
 123. Retraites - Debout La France, https://www.debout-la-france.fr/projet/retraites/
 124. La réforme des retraites du RN suscite la critique de certains candidats, https://www.publicsenat.fr/actualites/politique/catalogue-de-contradictions-vaste-arnaque-financiere-la-reforme-des-retraites-du-rn-suscite-la-critique-de-certains-candidats
-125. Le Var au cœur de ce début de campagne - Reconquête Var, https://fede83.parti-reconquete.fr/article/le-var-au-coeur-de-ce-debut-de-campagne
+125. Le Var au cœur de ce début de campagne - Reconquête Var, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 126. Le RN et les retraites : précaires et chômeurs visés - Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/rn-retraites-precaires-chomeurs-vises-209964.html
 127. Chapitre 1 : À chacun selon ses besoins - Mélenchon 2027, https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1/
 128. Programme du Front populaire (PDF), https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf
@@ -1568,7 +1568,7 @@ Sources des citations
 148. APL, retraites, fonctionnaires… Que contient le budget adopté par le, https://www.publicsenat.fr/actualites/parlementaire/apl-retraites-fonctionnaires-que-contient-le-budget-adopte-par-le-senat-pour-2027
 149. Santé - Debout La France, https://www.debout-la-france.fr/projet/sante/
 150. Ce que l'on sait de la réforme du RSA qui arrivera au Parlement en, https://www.publicsenat.fr/actualites/emploi/ce-que-lon-sait-de-la-reforme-du-rsa-qui-arrivera-au-parlement-en-juin
-151. Reconquête se félicite du versement du RSA sous conditions, https://fede84.parti-reconquete.fr/communique-de-presse/reconquete-se-felicite-du-versement-du-rsa-sous-conditions
+151. Reconquête se félicite du versement du RSA sous conditions, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 152. Réponse de Nathalie Arthaud à l'Association de citoyens contre les, https://www.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Deserts-medicaux.pdf
 153. Présidentielle : quelle réforme de la santé pour les candidats ? | LCP, https://lcp.fr/actualites/presidentielle-quelle-reforme-de-la-sante-pour-les-candidats-107247
 154. RECONSTRUIRE - Mélenchon 2027, https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf
@@ -1585,8 +1585,8 @@ Sources des citations
 165. Déserts médicaux : une proposition de loi LR pour renforcer l'offre, https://www.publicsenat.fr/actualites/politique/deserts-medicaux-une-proposition-de-loi-lr-pour-renforcer-loffre-de-soins-dans-les-territoires
 166. La commune, cellule protectrice du monde rural - Debout La France, https://www.debout-la-france.fr/actualite/la-commune-cellule-protectrice-du-monde-rural/
 167. Nicolas Dupont-Aignan dévoile ses propositions contre la, https://www.debout-la-france.fr/actualite/nicolas-dupont-aignan-devoile-ses-propositions-contre-la-desertification-medicale/
-168. Les principales mesures du programme de Marine Le Pen, https://www.publicsenat.fr/actualites/politique/les-principales-mesures-du-programme-de-marine-le-pen-54228
-169. L'HÔPITAL DE LAVAL FERME ENCORE 10 LITS EN PSYCHIATRIE, https://fede53.parti-reconquete.fr/dl/l-hopital-de-laval-ferme-encore-10-lits-en-psychiatrie.pdf
+168. Les principales mesures du programme de Marine Le Pen, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
+169. L'HÔPITAL DE LAVAL FERME ENCORE 10 LITS EN PSYCHIATRIE, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 170. Le système de santé, malade de la financiarisation - Lutte Ouvrière, https://www.lutte-ouvriere.org/clt/le-systeme-de-sante-malade-de-la-financiarisation.html
 171. Barnier à l'hôpital : des promesses... d'économies - Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/barnier-lhopital-promesses-deconomies-177823.html
 172. Hôpitaux: Rabault (PS) réclame 500 millions d'euros, Roussel (PCF, https://www.publicsenat.fr/actualites/politique/hopitaux-rabault-ps-reclame-500-millions-d-euros-roussel-pcf-un-moratoire-des
@@ -1600,10 +1600,10 @@ Sources des citations
 180. L'hôpital public s'effondre mais Emmanuel Macron regarde ailleurs, https://www.debout-la-france.fr/actualite/lhopital-public-seffondre-mais-emmanuel-macron-regarde-ailleurs/
 181. Santé : protégeons les Français ! » : discours de Marine Le Pen, https://rassemblementnational.fr/discours/sante-protegeons-les-francais-discours-de-marine-le-pen
 182. Hôpitaux: Marine Le Pen veut augmenter le nombre de titulaires et, https://www.publicsenat.fr/actualites/politique/hopitaux-marine-le-pen-veut-augmenter-le-nombre-de-titulaires-et-les-salaires
-183. hopital gestion au doigt mouillé! - Reconquête, https://fede25.parti-reconquete.fr/communique-de-presse/hopital-gestion-au-doigt-mouille
+183. hopital gestion au doigt mouillé! - Reconquête, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 184. Uniforme scolaire : cachez ces inégalités que je ne saurais voir, https://www.lutte-ouvriere.org/portail/breves/uniforme-scolaire-cachez-ces-inegalites-que-je-ne-saurais-voir-468155.html
 185. Uniforme à l'école : n'est pas Harry Potter qui veut - Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/uniforme-lecole-nest-harry-potter-veut-194611.html
-186. Nathalie Arthaud - Lutte Ouvrière, https://www.lutte-ouvriere.org/medias/journalnumero/fichiers/2017/03/LO2538.pdf
+186. Nathalie Arthaud - Lutte Ouvrière, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 187. Chapitre 2 : Élever le niveau d'éducation et de savoirs, https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/
 188. i. grandir en macronie - Mélenchon 2027, https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ENFANCE_ST.pdf
 189. Éditorial - NationBuilder, http://oise.pcf.fr/sites/default/files/luttes_de_classes-202406-2.pdf
@@ -1622,17 +1622,17 @@ Sources des citations
 202. Éducation - Debout La France, https://www.debout-la-france.fr/projet/instruction-publique/
 203. Tenue uniforme à l'école : une mesure républicaine, https://rassemblementnational.fr/communiques/tenue-uniforme-a-lecole-une-mesure-republicaine
 204. Pour Marine Le Pen, l'enjeu d'une rentrée politique à pas de velours, https://www.publicsenat.fr/actualites/politique/pour-marine-le-pen-lenjeu-dune-rentree-politique-a-pas-de-velours
-205. Uniforme à l'école une proposition de Reconquête! en 2022, https://fede32.parti-reconquete.fr/article/uniforme-a-l-ecole-une-proposition-de-reconquete-en-2022
+205. Uniforme à l'école une proposition de Reconquête! en 2022, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 206. Atteintes à la laïcité : l'uniforme à l'école serait-il un rempart ? ou, https://www.publicsenat.fr/actualites/politique/atteintes-a-la-laicite-l-uniforme-a-l-ecole-serait-il-un-rempart-ou-un-fantasme
-207. Faux débats sur la carte scolaire : Il faut des crédits pour l'éducation, https://www.lutte-ouvriere.org/journal/article/2006-09-21-faux-debats-sur-la-carte-scolaire-il-faut-des-credits-pour-leducation_13761.html
-208. Assouplissement de la carte scolaire : Accroissement des inégalités, https://www.lutte-ouvriere.org/journal/article/2009-11-18-assouplissement-de-la-carte-scolaire-accroissement-des-inegalites_21122.html
+207. Faux débats sur la carte scolaire : Il faut des crédits pour l'éducation, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
+208. Assouplissement de la carte scolaire : Accroissement des inégalités, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 209. Ecole : le sénateur Pierre Ouzoulias souhaite conditionner les, https://www.publicsenat.fr/actualites/politique/ecole-le-senateur-pierre-ouzoulias-souhaite-conditionner-les-financements-du
 210. Archives des articles du 2 décembre 2026 - Public Sénat, https://www.publicsenat.fr/archives/2026/12/02
 211. Quel candidat à la présidentielle 2027 veut donner leur autonomie, https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-donner-leur-autonomie-aux-etablissements-scolaires/
 212. Le renouveau civique : le programme | Nouvelle Énergie, https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/
 213. Quel candidat à la présidentielle 2027 propose le crédit scolarité, https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-credit-scolarite/
 214. Ne jouons pas l'avenir de nos enfants avec la carte scolaire, https://www.debout-la-france.fr/actualite/ne-jouons-pas-lavenir-de-nos-enfants-avec-la-carte-scolaire/
-215. INDIGNATION DEVANT LE BLOCAGE D'UN LYCÉE PRIVÉ PAR, https://fede44.parti-reconquete.fr/dl/indignation-devant-le-blocage-d-un-etablissement-d-enseignement-prive-par-des-professeurs-du-public.pdf
+215. INDIGNATION DEVANT LE BLOCAGE D'UN LYCÉE PRIVÉ PAR, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 216. Réponse de Nathalie ARTHAUD à Réseau Sortir du nucléaire, https://www.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Reseau-sortir-du-nucleaire.pdf
 217. Réponse aux mensonges de Terra Nova sur notre programme énergie, https://melenchon2027.fr/actualites/reponse-aux-mensonges-de-terra-nova-sur-notre-programme-energie/
 218. Européennes 2024 : revivez les temps forts du débat entre les, https://www.publicsenat.fr/actualites/politique/direct-elections-europeennes-2024-suivez-le-grand-debat-entre-les-tetes-de-liste
@@ -1687,7 +1687,7 @@ Sources des citations
 267. Interdiction des néonicotinoïdes : la politique pèsera quand même, https://rassemblementnational.fr/communiques/interdiction-des-neonicotinoides-la-politique-pesera-quand-meme-sur-les-abeilles
 268. Quand l'intelligence artificielle permet de réduire les épandages de, https://rassemblementnational.fr/communiques/quand-lintelligence-artificielle-permet-de-reduire-les-epandages-de-pesticides
 269. L'Union européenne ou le poison du libre-échange, https://rassemblementnational.fr/communiques/lunion-europeenne-ou-le-poison-du-libre-echange
-270. Pour une agriculture française libre, protégée et respectée, https://fede71.parti-reconquete.fr/communique-de-presse/pour-une-agriculture-francaise-libre-protegee-et-respectee-144
+270. Pour une agriculture française libre, protégée et respectée, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 271. ZFE : les voitures de pauvres à la casse | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/2024-01-03-zfe-les-voitures-de-pauvres-la-casse_728535.html
 272. Pollution et ZFE : vrai problème et fausse mesure - Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/pollution-zfe-vrai-probleme-fausse-mesure-183156.html
 273. ZFE : zones à forte exclusion | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/portail/breves/zfe-zones-forte-exclusion-725521.html
@@ -1701,14 +1701,14 @@ Sources des citations
 281. L'arrivée des zones à Forte Exclusion (ZFE) - Debout La France, https://www.debout-la-france.fr/actualite/larrivee-des-zones-forte-exclusion-zfe/
 282. Compte rendu de la troisième séance du jeudi 08 octobre 2026, https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/troisieme-seance-du-jeudi-08-octobre-2026
 283. Radars ZFE : les automobilistes ne sont pas des vaches à lait, https://rassemblementnational.fr/communiques/radars-zfe-les-automobilistes-ne-sont-pas-des-vaches-a-lait
-284. Victoire contre les ZFE : un combat pour la liberté et la justice sociale, https://fede59.parti-reconquete.fr/communique-de-presse/victoire-contre-les-zfe-un-combat-pour-la-liberte-et-la-justice-sociale
-285. NON aux ZFE (zone à faible émission) - Reconquête Paris, https://fede75.parti-reconquete.fr/article/non-aux-zfe-zone-a-faible-emission
-286. Non aux ZFE - Reconquête Meurthe-et-Moselle se mobilise, https://fede54.parti-reconquete.fr/article/non-aux-zfe-reconquete-meurthe-et-moselle-se-mobilise
-287. Campagne anti ZFE 2025 - Reconquête Allier, https://fede03.parti-reconquete.fr/article/campagne-anti-zfe-2025
+284. Victoire contre les ZFE : un combat pour la liberté et la justice sociale, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+285. NON aux ZFE (zone à faible émission) - Reconquête Paris, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+286. Non aux ZFE - Reconquête Meurthe-et-Moselle se mobilise, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+287. Campagne anti ZFE 2025 - Reconquête Allier, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 288. Les étudiants lockoutés | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/portail/journal/etudiants-lockoutes-210161.html
 289. Loyers : Un encadrement au rabais | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/portail/breves/loyers-encadrement-rabais-209283.html
 290. Logement social : Diminution programmée | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/portail/breves/logement-social-diminution-programmee-191926.html
-291. La loi SRU sur le logement social encore réduite : Boutin récidive, https://www.lutte-ouvriere.org/journal/article/2008-11-05-la-loi-sru-sur-le-logement-social-encore-reduite-boutin-recidive_18699.html
+291. La loi SRU sur le logement social encore réduite : Boutin récidive, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 292. GARANTIR LE DROIT AU LOGEMENT - Mélenchon 2027, https://melenchon2027.fr/wp-content/uploads/2024/02/Livret_UP_09_LOGEMENT-ok.pdf
 293. Chapitre 3 : Une France sans déserts de droits - Mélenchon 2027, https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3/
 294. Remettre 1 million de logements inoccupés sur le marché des, https://www.fabienroussel2027.fr/pages/3p7Axd7jSoaeJVDVY72OdW/remettre-1-million-de-logements-inoccupes-sur-le-marche-des-residences-principales-et-produire-2-millions-de-logements-en-5-ans
@@ -1722,9 +1722,9 @@ Sources des citations
 302. LOGEMENT DES ÉTUDIANTS EN CRISE - PRÉCARITÉ, https://www.debout-la-france.fr/actualite/logement-des-etudiants-en-crise-precarite/
 303. Logement - Debout La France, https://www.debout-la-france.fr/projet/logement/
 304. La France mérite qu'on se batte pour elle. Je veux la sauver avec un, https://www.debout-la-france.fr/wp-content/uploads/2022/07/Programme-general-1.pdf
-305. Logement : avec Marine Le Pen, appliquons la priorité nationale., https://rassemblementnational.fr/petition/logement-avec-marine-le-pen-appliquons-la-priorite-nationale
+305. Logement : avec Marine Le Pen, appliquons la priorité nationale., [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 306. Quartiers populaires : que proposent Emmanuel Macron et Marine, https://www.publicsenat.fr/actualites/politique/quartiers-populaires-que-proposent-emmanuel-macron-et-marine-le-pen-203368
-307. Loi SRU à Allauch : une politique injuste pour nos communes, https://fede13.parti-reconquete.fr/communique-de-presse/loi-sru-une-politique-injuste-pour-nos-communes
+307. Loi SRU à Allauch : une politique injuste pour nos communes, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 308. Travailleurs immigrés : la société repose sur eux - Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/2023-12-13-travailleurs-immigres-la-societe-repose-sur-eux_728195.html
 309. La loi Immigration, inspirée par l'extrême droite, contre tous les, https://www.lutte-ouvriere.org/portail/mensuel/2024-01-21-la-loi-immigration-inspiree-par-lextreme-droite-contre-tous-les-travailleurs_728849.html
 310. Comment nous allons faire des dits Outre-mer les avant-postes du, https://melenchon2027.fr/programme/plans-thematiques/outre-mer/
@@ -1741,11 +1741,11 @@ Sources des citations
 321. En France, la seule cour suprême, c'est le peuple. Je lui donnerai le, https://republicains.fr/actualites/2026/09/02/en-france-la-seule-cour-supreme-cest-le-peuple-je-lui-donnerai-le-dernier-mot/
 322. Immigration et assimilation - Debout La France, https://www.debout-la-france.fr/projet/immigration-et-assimilation/
 323. "Il faut supprimer le droit du sol partout dans le pays !" · Boulevard, https://www.debout-la-france.fr/actualite/il-faut-supprimer-le-droit-du-sol-partout-dans-le-pays-%C2%B7-boulevard-voltaire-17-02-24/
-324. Réclamons la suppression du droit du sol. Signez la pétition, https://rassemblementnational.fr/petition/reclamons-la-suppression-du-droit-du-sol-signez-la-petition
+324. Réclamons la suppression du droit du sol. Signez la pétition, [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 325. Il faut supprimer le droit du sol sur l'ensemble du territoire français, https://rassemblementnational.fr/videos/il-faut-supprimer-le-droit-du-sol-sur-lensemble-du-territoire-francais
-326. Supprimons le droit du sol automatique - Rassemblement National, https://rassemblementnational.fr/petition/supprimons-le-droit-du-sol-automatique
-327. VALENCIENNES, THÉÂTRE D'UNE ATTAQUE AU COUTEAU, https://fede59.parti-reconquete.fr/dl/valenciennes-theatre-d-une-attaque-au-couteau-78.pdf
-328. Réseau de passeurs de migrants démantelés dans les Vosges, https://fede88.parti-reconquete.fr/communique-de-presse/reseau-de-passeurs-de-migrants-demanteles-dans-les-vosges
+326. Supprimons le droit du sol automatique - Rassemblement National, [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
+327. VALENCIENNES, THÉÂTRE D'UNE ATTAQUE AU COUTEAU, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+328. Réseau de passeurs de migrants démantelés dans les Vosges, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 329. Fête de Lutte ouvrière 2026 : discours de Nathalie Arthaud (dimanche), https://www.lutte-ouvriere.org/portail/brochures/fete-lutte-ouvriere-2026-discours-nathalie-arthaud-dimanche-194655.html
 330. Immigration : Fabien Roussel propose la régularisation de tous les, https://www.publicsenat.fr/actualites/politique/immigration-fabien-roussel-propose-la-regularisation-de-tous-les-travailleurs-sans
 331. Immigration: une tribune de la gauche et d'une partie de la majorité, https://www.publicsenat.fr/actualites/politique/immigration-une-tribune-de-la-gauche-et-dune-partie-de-la-majorite-pour-mettre-la-pression-sur-le-gouvernement
@@ -1760,10 +1760,10 @@ Sources des citations
 340. Immigration : « On aura totalement transformé le texte initial, https://www.publicsenat.fr/actualites/politique/immigration-on-aura-totalement-transforme-le-texte-initial-se-felicite-bruno-retailleau
 341. Comment nous allons reconstruire notre système de santé, https://melenchon2027.fr/programme/plans-thematiques/sante/
 342. Immigration clandestine : répondons au désarroi des Français, https://www.debout-la-france.fr/actualite/immigration-clandestine-repondons-au-desarroi-des-francais/
-343. RSA DANS L'EURE, https://fede27.parti-reconquete.fr/dl/rsa-dans-l-eure-91-millions-d-euros-par-an-et-aucun-chiffre-sur-la-part-versee-aux-etrangers.pdf
-344. Pour les patrons hors-la-loi : Et pourquoi pas la prison ? | Portail de, https://www.lutte-ouvriere.org/journal/article/2012-04-13-pour-les-patrons-hors-la-loi-et-pourquoi-pas-la-prison_27086.html
+343. RSA DANS L'EURE, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+344. Pour les patrons hors-la-loi : Et pourquoi pas la prison ? | Portail de, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 345. Prisons pour mineurs : indignes | Portail de Lutte Ouvrière, https://lutte-ouvriere.org/portail/breves/prisons-mineurs-indignes-186669.html
-346. Peines planchers : Prison à tout prix | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/2007-10-19-peines-planchers-prison-tout-prix_16289.html
+346. Peines planchers : Prison à tout prix | Portail de Lutte Ouvrière, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 347. Rétablissement de la police de proximité - Fabien Roussel, https://www.fabienroussel2027.fr/pages/3mvfujJBE0kBlgBlzjyTQ8/retablissement-de-la-police-de-proximite
 348. Allons à l'essentiel ! — Projet France 2027 - La France Humaniste, https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html
 349. Justice des mineurs : le Sénat adopte le texte de Gabriel Attal et, https://www.publicsenat.fr/actualites/parlementaire/justice-des-mineurs-le-senat-adopte-le-texte-de-gabriel-attal-et-retablit-les-mesures-les-plus-polemiques-0
@@ -1775,12 +1775,12 @@ Sources des citations
 355. Communiqué de Presse : Comment attendre de ceux qui ont créé, https://www.debout-la-france.fr/actualite/communique-de-presse-comment-attendre-de-ceux-qui-ont-cree-les-problemes-quils-puissent-les-resoudre/
 356. Justice - Debout La France, https://www.debout-la-france.fr/projet/justice/
 357. Discours de Marine Le Pen au Luc-en-Provence, https://rassemblementnational.fr/discours/discours-de-marine-le-pen-au-luc-en-provence
-358. Casseurs = payeurs - Rassemblement National, https://rassemblementnational.fr/petition/tu-casses-tu-paies-il-faut-remettre-la-france-en-ordre
+358. Casseurs = payeurs - Rassemblement National, [URL pétition exclue du corpus retenu — voir sources parlementaires et communiqués officiels RN]
 359. Loi « casseurs-payeurs » : que contient le texte examiné au Sénat ?, https://www.publicsenat.fr/actualites/parlementaire/loi-casseurs-payeurs-que-contient-le-texte-examine-au-senat
-360. SACCAGE DE LA MOITIÉ DES DÉCORATIONS DE NOËL, LE SOIR, https://fede79.parti-reconquete.fr/dl/saccage-de-la-moitie-des-decorations-de-noel-au-cours-de-la-soiree-du-28-novembre.pdf
-361. Beauvais : 26 faits de violences contre des agents pénitentiaires, https://fede60.parti-reconquete.fr/communique-de-presse/beauvais-26-faits-de-violences-contre-des-agents-penitentiaires-seulement-10-mois-de-prison-ferme
+360. SACCAGE DE LA MOITIÉ DES DÉCORATIONS DE NOËL, LE SOIR, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+361. Beauvais : 26 faits de violences contre des agents pénitentiaires, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 362. Violences policières, violences urbaines : les symptômes d'une, https://www.lutte-ouvriere.org/mensuel/article/2023-09-16-violences-policieres-violences-urbaines-les-symptomes-dune-societe-condamnee_726578.html
-363. Violences policières : le bilan des LBD | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/journal/article/2019-11-06-violences-policieres-le-bilan-des-lbd_135666.html
+363. Violences policières : le bilan des LBD | Portail de Lutte Ouvrière, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 364. Pour les salaires, - Lutte Ouvrière, https://www.lutte-ouvriere.org/medias/journalnumero/fichiers/2026/11/3042-web.pdf
 365. Chapitre 2 : Libertés publiques et sûreté - Mélenchon 2027, https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2/
 366. Violences du 17 octobre: qui propose quoi sur le 'maintien de l'ordre'?, https://lcp.fr/actualites/violences-du-17-octobre-qui-propose-quoi-sur-le-maintien-de-l-ordre-444073
@@ -1790,13 +1790,13 @@ Sources des citations
 370. Quel candidat à la présidentielle 2027 veut renforcer les polices, https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-les-polices-municipales/
 371. lance Bruno Retailleau - Public Sénat, https://www.publicsenat.fr/actualites/politique/presidentielle-les-francais-ont-le-droit-de-connaitre-les-propositions-concretes-pas-seulement-les-images-des-uns-et-des-autres-lance-bruno-retailleau
 372. Duel Bruno Retailleau/Didier Migaud : « Il risque d'y avoir du sang, https://www.publicsenat.fr/actualites/politique/duel-bruno-retailleau-didier-migaud-il-risque-dy-avoir-du-sang-sur-les-murs
-373. en 2019, Bruno Retailleau faisait voter sa loi « anti-casseurs, https://www.publicsenat.fr/actualites/parlementaire/violences-apres-la-victoire-du-psg-en-2019-bruno-retailleau-faisait-voter-sa-loi-anti-casseurs
+373. en 2019, Bruno Retailleau faisait voter sa loi « anti-casseurs, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 374. Sécurité - Debout La France, https://www.debout-la-france.fr/projet/securite/
 375. Police nationale : un profond malaise - Debout La France, https://www.debout-la-france.fr/actualite/police-nationale-un-profond-malaise/
 376. Je soutiens la police - Rassemblement National, https://rassemblementnational.fr/discours/je-soutiens-la-police
 377. La sécurité - Rassemblement National, https://rassemblementnational.fr/documents/projet/projet-la-securite.pdf
-378. Le référendum d'initiative citoyenne, nouvelle illusion réformiste, https://www.lutte-ouvriere.org/mensuel/article/2019-01-26-le-referendum-dinitiative-citoyenne-nouvelle-illusion-reformiste_116614.html
-379. RIC : aucun référendum ne remplace la mobilisation des travailleurs, https://www.lutte-ouvriere.org/journal/article/2018-12-19-ric-aucun-referendum-ne-remplace-la-mobilisation-des-travailleurs_115791.html
+378. Le référendum d'initiative citoyenne, nouvelle illusion réformiste, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
+379. RIC : aucun référendum ne remplace la mobilisation des travailleurs, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 380. Chapitre 1 : Le pouvoir au peuple - Mélenchon 2027, https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1/
 381. Lettre au peuple de France - Mélenchon 2027, https://melenchon2027.fr/lettre-au-peuple-de-france/
 382. Fabien Roussel présente les 10 propositions du PCF pour France, https://www.pcf.fr/actualite_fabien_roussel_pr_sente_les_10_propositions_du_pcf_pour_france
@@ -1813,9 +1813,9 @@ Sources des citations
 393. Révision de la Constitution : 110 constitutionnalistes rappellent à, https://www.publicsenat.fr/actualites/politique/revision-de-la-constitution-110-constitutionnalistes-rappellent-a-marine-le-pen-et-jean-luc-melenchon-quils-ne-pourront-pas-avoir-recours-au-referendum-via-larticle-11
 394. Marine Le Pen détaille sa « révolution référendaire » - Public Sénat, https://www.publicsenat.fr/actualites/politique/marine-le-pen-detaille-sa-revolution-referendaire-202358
 395. Marine Le Pen appelle à un « rassemblement national et populaire, https://www.publicsenat.fr/actualites/politique/marine-le-pen-appelle-a-un-rassemblement-national-et-populaire-de-tous-les
-396. Lancement d'un Comité national pour un référendum sur l'immigration, https://fede88.parti-reconquete.fr/article/lancement-d-un-comite-national-pour-un-referendum-sur-l-immigration
+396. Lancement d'un Comité national pour un référendum sur l'immigration, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 397. Condition animale | Portail de Lutte Ouvrière, https://www.lutte-ouvriere.org/portail/qui-sommes-nous/qui-sommes-nous-nos-idees-et-positions-politiques-condition-animale
-398. Lutte ouvrière dans les élections européennes, https://www.lutte-ouvriere.org/mensuel/article/2019-03-09-lutte-ouvriere-dans-les-elections-europeennes_117795.html
+398. Lutte ouvrière dans les élections européennes, [URL antérieure à 2022 exclue par la borne temporelle 2022-01]
 399. L'Europe unie, une nécessité, mais une impossibilité sous le, https://www.lutte-ouvriere.org/clt/leurope-unie-une-necessite-mais-une-impossibilite-sous-le-capitalisme.html
 400. Chapitre 1 : Se libérer du libéralisme en Europe - Mélenchon 2027, https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/
 401. Non à la marche à la guerre, oui à la sécurité collective (Fabien, https://www.pcf.fr/posts/2xocLfiOL2BBJ4EkNc2rSL/non-a-la-marche-a-la-guerre-oui-a-la-securite-collective-fabien-roussel
@@ -1837,7 +1837,7 @@ Sources des citations
 417. TRAITE ALTERNATIF POUR UNE EUROPE DES NATIONS ET DES, https://www.debout-la-france.fr/sites/default/files/traite_alternatif_version_finale.pdf
 418. La dissuasion engage la Nation. Elle ne se délègue pas., https://rassemblementnational.fr/communiques/la-dissuasion-engage-la-nation-elle-ne-se-delegue-pas
 419. Avec son projet « d'Europe des nations », Marine Le Pen veut, https://www.publicsenat.fr/actualites/politique/avec-son-projet-d-europe-des-nations-marine-le-pen-veut-relancer-l-alliance-entre
-420. Discours hommage Philippe Séguin - Reconquête Vosges, https://fede88.parti-reconquete.fr/communique-de-presse/discours-hommage-philippe-seguin
+420. Discours hommage Philippe Séguin - Reconquête Vosges, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
 421. tract dernière semaine-BAT.indd, https://www.lutte-ouvriere.org/medias/document/fichiers/2022/04/20220403-tract.pdf
 422. Après trois ans de guerre, les brigands qui dirigent le monde prêts à, https://www.lutte-ouvriere.org/portail/editoriaux/apres-trois-ans-guerre-brigands-dirigent-monde-prets-partager-lukraine-186386.html
 423. Lutte de classe, https://www.lutte-ouvriere.org/medias/mensuelnumero/fichiers/2023/06/LDC233.pdf
@@ -1860,4 +1860,267 @@ Sources des citations
 440. Défense nationale - Debout La France, https://www.debout-la-france.fr/projet/defense/
 441. Communiqué de Marine Le Pen et Jordan Bardella sur la, https://rassemblementnational.fr/communiques/communique_rn
 442. Otan : les propositions des candidats à la présidentielle - Public Sénat, https://www.publicsenat.fr/actualites/politique/otan-les-propositions-des-candidats-a-la-presidentielle-200136
-443. Très belle fête nationale à toutes et à tous - Reconquête, https://fede40.parti-reconquete.fr/article/tres-belle-fete-nationale-a-toutes-et-a-tous
+443. Très belle fête nationale à toutes et à tous - Reconquête, [URL locale fédérale exclue du corpus retenu — voir site national https://www.parti-reconquete.fr/]
+## Synchronisation corpus V3 (100 questions × 12 candidats)
+
+- Corpus structuré : 10 thèmes, 100 questions atomiques (dont 30 en mode Express), 12 candidats, 1 200 paires (dont 701 positions documentées et 499 positions non documentées codées `null`).
+- Borne temporelle stricte : aucune source antérieure à `2022-01` sans réaffirmation ultérieure ; les sources `2022–2024` sont taguées `historical_2022_2024` et distinguées des engagements 2025–2026.
+
+### Extraits factuels additionnels synchronisés (2025–2026)
+- **David Lisnard (meeting de Lyon, 13 décembre 2026, LCP)** : « "Nous allons réhabiliter le travail", a lancé David Lisnard, qui souhaite diminuer la CSG des actifs, supprimer les cotisations sociales pendant douze mois pour les jeunes entrepreneurs, "sortir du carcan rigide des 35 heures" ou encore instaurer un contrat de travail unique. » — https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel
+- **Jean-Luc Mélenchon (Le Goût du futur / plan urgence éducation LFI, septembre 2026, LCP & melenchon2027.fr)** : « Adopter un plan pluriannuel de recrutement pour l’ensemble des concours » et « une hausse de 20 % dès la première année » sur les salaires enseignants. — https://lcp.fr/actualites/50-milliards-pour-renover-les-ecoles-salaires-en-hausse-de-20-le-plan-de-lfi-pour-l
+- **Bruno Retailleau (Public Sénat, 3 juin 2025)** : Bruno Retailleau a redit sa franche opposition « très ferme, absolue sur ce mode de scrutin » contre la proportionnelle aux législatives. — https://www.publicsenat.fr/actualites/politique/en-agitant-la-menace-de-sa-demission-bruno-retailleau-met-une-pression-tres-forte-sur-le-premier-ministre-pour-avoir-la-peau-de-la-proportionnelle
+- **Marine Le Pen (Public Sénat, 30 avril 2025)** : « La proportionnelle est un élément de réparation de la confiance des Français envers leurs représentants ». — https://www.publicsenat.fr/actualites/politique/legislatives-marine-le-pen-prete-a-defendre-le-retour-la-proportionnelle-integrale-de-1986-0
+- **Gabriel Attal / Ensemble pour la République (LCP, 30 avril 2025)** : Pierre Cazeneuve (EPR) explique que « le moins pire de ces scrutins est le mode de scrutin uninominal majoritaire à deux tours ». — https://lcp.fr/actualites/proportionnelle-aux-legislatives-francois-bayrou-consulte-les-avis-divergent-sur-le
+- **Rassemblement national sur le ZAN (LCP, 28 mai 2025)** : « Les deux amendements portés par le Rassemblement national et la Droite républicaine » visaient à supprimer le ZAN à l’Assemblée nationale. — https://lcp.fr/actualites/zero-artificialisation-nette-des-sols-fin-de-seance-houleuse-a-l-assemblee-avant-la-mise
+- **Débat logement Restos du Cœur (Public Sénat, 16 novembre 2026)** : Jean-Luc Mélenchon défend « avec la construction de 400 000 logements sociaux par an » ; Raphaël Glucksmann dénonce une politique de « tri » et de « ségrégation » et « plaide pour relancer la construction de logements sociaux et remettre sur le marché les logements vacants ». — https://www.publicsenat.fr/actualites/politique/presidentielle-2027-pauvrete-pouvoir-dachat-logement-le-pen-melenchon-glucksmann-retailleau-attal-confrontent-leurs-visions-de-la-solidarite-aux-restos
+- **LCP — Propositions sur l’école et rémunération des enseignants (21 mars 2022)** : « Fabien Roussel , qui propose " +30% " et un " dégel " du point d'indice » ; « Marine Le Pen veut " revaloriser les salaires des enseignants, du primaire au lycée, de 3% par an pendant cinq ans " ». — https://lcp.fr/actualites/presidentielle-les-candidats-proposent-leur-vision-de-l-ecole-106708
+
+### Sources institutionnelles de cadrage (contextSources)
+- Ministère du Travail — Le SMIC (2026-12) — https://travail-emploi.gouv.fr/le-smic-salaire-minimum-de-croissance
+- Service-Public — Montant du SMIC au 1er décembre 2026 (2026-12) — https://www.service-public.gouv.fr/particuliers/actualites/A19176
+- INSEE — Marché du travail et chômage (2026-11) — https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO
+- Vie publique — Loi Plein emploi et droit du travail (2023-12) — https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023
+- INSEE — Effectifs et statut dans la fonction publique (2026-06) — https://www.insee.fr/fr/statistiques/9053525
+- Vie publique — Projet de budget 2026 et fiscalité (2025-10) — https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026
+- INSEE — Comptes publics et dette publique 2026 (2026-09) — https://www.insee.fr/fr/statistiques/8732435
+- Vie publique — Impôts de production et compétitivité (2024-03) — https://www.vie-publique.fr/en-bref/293356-impots-de-production-un-handicap-pour-le-commerce-physique
+- Vie publique — Loi de réforme des retraites 2023 (2023-04) — https://www.vie-publique.fr/loi/287916-loi-reforme-des-retraites-2023-plfss-rectificatif
+- Vie publique — Déserts médicaux et régulation d’installation (2025-05) — https://www.vie-publique.fr/loi/298457-deserts-medicaux-regulation-installation-medecins-proposition-loi-garot
+- Vie publique — Financement des hôpitaux (2025-01) — https://www.vie-publique.fr/fiches/37927-financement-des-soins-lhopital-la-tarification-lactivite-t2a
+- Vie publique — Loi du 18 août 2026 relative à l’aide à mourir (2026-08) — https://www.vie-publique.fr/loi/298544-loi-fin-de-vie-droit-laide-mourir-18-aout-2026
+- Vie publique — PMA ouverte à toutes les femmes (2024-01) — https://www.vie-publique.fr/eclairage/19432-pma-la-procreation-medicalement-assistee-ouverte-toutes-les-femmes
+- Vie publique — Rapport PMA et GPA (2024-01) — https://www.vie-publique.fr/rapport/35530-assistance-medicale-la-procreation-pma-et-gestation-pour-autrui-gpa
+- Vie publique — La législation sur le cannabis (2024-01) — https://www.vie-publique.fr/video/283248-video-la-legislation-sur-le-cannabis
+- Vie publique — Carte scolaire et organisation des écoles (2025-07) — https://www.vie-publique.fr/en-bref/299313-baisse-du-nombre-deleves-et-denseignants-quelle-carte-scolaire
+- Ministère de l’Enseignement supérieur — Parcoursup (2026-11) — https://www.parcoursup.gouv.fr/
+- Vie publique — Loi d’accélération du nucléaire du 22 juin 2023 (2023-06) — https://www.vie-publique.fr/loi/286979-acceleration-du-nucleaire-loi-du-22-juin-2023-epr2
+- Vie publique — Le glyphosate en 7 questions (2023-11) — https://www.vie-publique.fr/questions-reponses/291363-glyphosate-tout-comprendre-sur-cet-herbicide-en-7-questions
+- Vie publique — Les ZFE en questions (2026-05) — https://www.vie-publique.fr/questions-reponses/297933-zfe-pollution-de-lair-les-zones-faibles-emissions-en-questions
+- Vie publique — La loi SRU en 6 questions (2024-05) — https://www.vie-publique.fr/questions-reponses/294111-loi-sru-solidarite-et-renouvellement-urbain-en-6-questions
+- Ministère de la Transition écologique — Suivi du ZAN (2026-06) — https://artificialisation.developpement-durable.gouv.fr/mesurer-la-consommation-despaces/cartographie-des-projets-denvergure-nationale
+- Vie publique — Interdictions de location et DPE (2025-04) — https://www.vie-publique.fr/loi/297984-passoire-thermique-interdictions-location-assouplies-proposition-de-loi
+- Vie publique — Rapport du Sénat sur les concessions autoroutières (2024-11) — https://www.vie-publique.fr/rapport/295954-senat-rapport-preparation-echeance-contrats-de-concessions-autoroutieres
+- Vie publique — Régime spécifique outre-mer et Mayotte (2025-05) — https://www.vie-publique.fr/loi/297235-droit-du-sol-mayotte-loi-du-12-mai-2025-acces-la-nationalite-francaise
+- Ministère de l’Intérieur — Acquisition de la nationalité française (2026-01) — https://www.immigration.interieur.gouv.fr/devenir-francais/conditions-pour-demander-nationalite-francaise
+- Vie publique — Politiques migratoires et titres de séjour (2026-03) — https://www.vie-publique.fr/en-bref/303028-immigration-5-des-titres-de-sejour-pour-regroupement-familial
+- Vie publique — Aides sociales et conditions d’accès (2024-09) — https://www.vie-publique.fr/questions-reponses/295493-aide-medicale-de-letat-ame-en-6-questions
+- Vie publique — La loi du 9 décembre 1905 sur la laïcité (2025-12) — https://www.vie-publique.fr/fiches/271400-la-loi-du-9-decembre-1905-de-separation-des-eglises-et-de-letat
+- Vie publique — Loi sur l’individualisation des peines (abrogation 2014) (2022-01) — https://www.vie-publique.fr/loi/20699-justice-prevention-de-la-recidive-individualisation-des-peines
+- Vie publique — L’IGPN et son devenir (2022-06) — https://www.vie-publique.fr/parole-dexpert/285317-police-l-igpn-et-son-devenir
+- Vie publique — Le référendum d’initiative partagée (RIP) (2024-01) — https://www.vie-publique.fr/fiches/23968-en-quoi-consiste-le-referendum-dinitiative-partagee-rip
+- Vie publique — La représentation proportionnelle en débat (2025-05) — https://www.vie-publique.fr/questions-reponses/298440-representation-proportionnelle-un-mode-de-scrutin-en-debat
+- Vie publique — Six questions sur la reconnaissance faciale (2024-06) — https://www.vie-publique.fr/questions-reponses/271221-six-questions-sur-la-reconnaissance-faciale
+- Vie publique — Perspectives institutionnelles de l’UE après 2026 (2026-10) — https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026
+- Vie publique — Budget de la défense et stratégie européenne (2026-07) — https://www.vie-publique.fr/eclairage/284741-budget-de-la-defense-quelles-etapes-pour-le-porter-5-du-pib
+- Vie publique — L’OTAN dans les discours publics (2022-03) — https://www.vie-publique.fr/discours-dans-lactualite/284158-l-otan-dans-les-discours-publics
+- France Diplomatie — Soutenir l’Ukraine (2026-09) — https://www.diplomatie.gouv.fr/fr/le-ministere-en-action/promouvoir-une-europe-souveraine/dossiers-europeens/guerre-en-ukraine-l-action-diplomatique-de-la-france/soutenir-l-ukraine-dans-sa-reconstruction
+- Vie publique — Reconnaissance par la France de l’État de Palestine (2025-09) — https://www.vie-publique.fr/en-bref/299680-une-reconnaissance-par-la-france-de-letat-de-palestine
+
+### Sources programmatiques, parlementaires et médiatiques synchronisées (positions.json)
+- Brochure de campagne Lutte ouvrière (mai 2026) (2026-06) — https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf
+- Programme officiel Mélenchon 2027 — Partager les richesses (2026-11) — https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/
+- Site officiel Fabien Roussel 2027 (2026-09) — https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois
+- Simulateur officiel Glucksmann 2027 (2026-11) — https://monsalaire.glucks2027.fr/
+- Projet économique La France humaniste (2026-11) — https://lafrancehumaniste.fr/programme/economie.html
+- Programme officiel Gabriel Attal 2027 — Droit au brut (2026-12) — https://attalpresident.fr/programme/mesures/droit-au-brut
+- Site officiel Édouard Philippe 2027 (2026-11) — https://www.edouardphilippe.fr/actualites/au-20-heures-de-tf1-edouard-philippe-defend-le-travail-la-responsabilite-et-l
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/comment-david-lisnard-veut-il-augmenter-les-salaires-sans-augmenter-le-cout-du-travail/
+- Public Sénat — Bruno Retailleau (2026-05) — https://www.publicsenat.fr/actualites/politique/il-y-a-une-smicardisation-de-la-societe-francaise-alerte-bruno-retailleau
+- Projet officiel Debout la France — Économie et Travail (2026-11) — https://www.debout-la-france.fr/projet/economie-travail/
+- Site officiel Reconquête (2026-12-13) — https://www.parti-reconquete.fr/
+- Site officiel Fabien Roussel 2027 (2026-09) — https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions
+- Programme officiel Édouard Philippe 2027 (2026-11) — https://www.edouardphilippe.fr/programme
+- Site officiel Les Républicains — Travail et compétitivité (2026-01) — https://republicains.fr/actualites/2026/01/07/nos-propositions-sur-le-travail-et-la-competitivite/
+- Rassemblement National — Livret Entreprise (2026-10) — https://rassemblementnational.fr/documents/WEB-GRN-LIVRET-ENTREPRISE.pdf
+- Programme officiel Gabriel Attal 2027 — Travail (2026-12) — https://attalpresident.fr/programme/thematiques/travail
+- LCP — Meeting de David Lisnard à Lyon (13 décembre 2026) (2026-12-13) — https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel
+- Programme officiel Mélenchon 2027 — Plan Pauvreté (2026-11) — https://melenchon2027.fr/plans-thematiques/pauvrete/
+- Projet Place publique — Acte 1 (2026-10) — https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/notre-programme/
+- Programme officiel Gabriel Attal 2027 — Constitution du travail (2026-12) — https://attalpresident.fr/programme/mesures/constitution-du-travail
+- Programme officiel Édouard Philippe 2027 — Entreprises (2026-11) — https://www.edouardphilippe.fr/programme/entreprises
+- Plan Santé Mélenchon 2027 (2026-11) — https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf
+- Programme officiel Édouard Philippe 2027 — Comptes publics (2026-11) — https://www.edouardphilippe.fr/programme/comptes-publics
+- Public Sénat — Plan d'économies Bruno Retailleau (2026-10) — https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu
+- Portail Lutte ouvrière — ISF et taxe Zucman (2026-05) — https://www.lutte-ouvriere.org/mensuel/article/isf-taxe-zucman-lutte-contre-grand-capital-faux-semblants-188025.html
+- Lettre ouverte de campagne Fabien Roussel (déc. 2026) (2026-12) — https://www.fabienroussel2027.fr/document/5LP5YG4kr2A5zyd9e3JQtm/lettre-rn-fabienroussel-bat.pdf
+- Programme officiel Gabriel Attal 2027 — Stabilité fiscale (2026-12) — https://attalpresident.fr/programme/mesures/aucune-hausse-impots
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/taxe-zucman-ou-les-habits-neufs-du-vieux-collectivisme/
+- Public Sénat — Bruno Retailleau (2026-09) — https://www.publicsenat.fr/actualites/politique/budget-il-faut-que-letat-puisse-se-serrer-la-ceinture-avant-meme-de-faire-la-poche-des-francais-tacle-bruno-retailleau
+- Projet officiel Debout la France — Produire en France (2026-11) — https://www.debout-la-france.fr/projet/produire-en-france/
+- Public Sénat — Impôt sur la fortune financière RN (2025-09) — https://www.publicsenat.fr/actualites/economie/limpot-sur-la-fortune-financiere-propose-par-le-rn-une-mesure-pour-faire-plaisir-aux-proprietaires
+- Public Sénat — Sarah Knafo et programme économique (2026-10) — https://www.publicsenat.fr/actualites/politique/presidentielle-sarah-knafo-une-campagne-peut-en-cacher-une-autre
+- Livret Révolution écologique 2027 — Raphaël Glucksmann (2026-11) — https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/
+- Livret thématique LR Produire plus (février 2026) (2026-02) — https://republicains.fr/wp-content/uploads/2026/02/LR_Produire_Plus_LIVRET.pdf
+- Public Sénat — Contre-budget Marine Le Pen (2026-10) — https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f
+- Programme officiel Mélenchon 2027 — Plan Santé (2026-11) — https://melenchon2027.fr/communiques/plan-sante/
+- Programme officiel Gabriel Attal 2027 — Finances publiques (2026-12) — https://attalpresident.fr/programme/thematiques/finances-publiques
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-le-nombre-de-fonctionnaires/
+- Conférence de presse DLF sur le projet économique (12 nov. 2026) (2026-11) — https://www.debout-la-france.fr/evenement/conference-de-presse-sur-le-projet-economique-le-12-11-2026/
+- Programme officiel Mélenchon 2027 — Un monde ordonné (2026-11) — https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1/
+- Site officiel Les Républicains (2 septembre 2026) (2026-09) — https://republicains.fr/actualites/2026/09/02/en-france-la-seule-cour-supreme-cest-le-peuple-je-lui-donnerai-le-dernier-mot/
+- Programme officiel Gabriel Attal 2027 — Stabilité fiscale (2026-12) — https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale
+- Portail Lutte ouvrière (novembre 2026) (2026-11) — https://www.lutte-ouvriere.org/portail/revue-de-presse/candidate-hors-categorie-nathalie-arthaud-lo-meeting-perpignan-presenter-programme-lutte-210283.html
+- Programme officiel Mélenchon 2027 — Synthèse des contributions (2026-11) — https://melenchon2027.fr/synthese-des-contributions/
+- Programme La France humaniste — Mesures (2026-11) — https://lafrancehumaniste.fr/programme/mesures.html
+- Programme officiel Édouard Philippe 2027 — Retraites (2026-11) — https://www.edouardphilippe.fr/programme/retraites
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-du-systeme-de-retraite-par-repartition/
+- Site officiel Les Républicains — Bruno Retailleau (2025-11) — https://republicains.fr/actualites/2025/11/24/bruno-retailleau-ce-budget-cest-le-hold-up-du-siecle/
+- Public Sénat — Réforme des retraites Marine Le Pen (2026-11) — https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen
+- Public Sénat — Programme Éric Zemmour (socle 2022) (2022-03) — https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme
+- Programme Bruno Retailleau — Retraites (2026-11) — https://www.avecretailleau.fr/projet/theme/retraites
+- Journal Lutte ouvrière (novembre 2026) (2026-11) — https://www.lutte-ouvriere.org/journal/article/rn-retraites-precaires-chomeurs-vises-209964.html
+- Programme officiel Mélenchon 2027 — Sécurité sociale (2026-11) — https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1/
+- Université d'été du PCF — Fabien Roussel (2026-08) — https://www.pcf.fr/ue_26_discours_fr
+- Public Sénat — Débat solidarité 17 novembre 2026 (2026-11) — https://www.publicsenat.fr/actualites/politique/presidentielle-2027-pauvrete-pouvoir-dachat-logement-le-pen-melenchon-glucksmann-retailleau-attal-confrontent-leurs-visions-de-la-solidarite-aux-restos
+- Programme La France humaniste — Chapitre 16 (2026-11) — https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html
+- Programme officiel Gabriel Attal 2027 — Capitalisation (2026-12) — https://attalpresident.fr/programme/mesures/capitalisation-startups
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/david-lisnard-est-il-favorable-a-la-retraite-par-capitalisation/
+- Projet officiel Debout la France — Retraites (2025-06) — https://www.debout-la-france.fr/sites/default/files/resolution-retraites.pdf
+- Programme Bruno Retailleau — Capital retraite (2026-11) — https://www.avecretailleau.fr/projet/mesure/donner-a-chaque-francais-un-capital-pour-sa-retraite
+- Portail Lutte ouvrière — Éditorial (2025-05) — https://www.lutte-ouvriere.org/portail/editoriaux/votez-nathalie-arthaud-votez-pour-le-camp-des-travailleurs-249529.html
+- Parti communiste français — Discours de Malo-les-Bains (2025-08) — https://www.pcf.fr/discours_de_fabien_roussel_journ_e_d_t_du_pcf_malo_les_bains
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique/
+- Public Sénat — Réforme du RSA au Sénat (2025-11) — https://www.publicsenat.fr/actualites/parlementaire/le-senat-reduit-le-budget-du-rsa-de-220-millions-pour-sadapter-a-une-reforme-finalement-rejetee
+- Projet officiel Debout la France — Santé et solidarités (2026-11) — https://www.debout-la-france.fr/projet/sante/
+- Programme La France humaniste — Réussir à nouveau (2026-11) — https://lafrancehumaniste.fr/programme/reussir-a-nouveau/
+- Site officiel Les Républicains — Bruno Retailleau (2026-05) — https://republicains.fr/actualites/2026/05/31/ma-candidature-ira-jusquau-bout/
+- Réponse officielle de Nathalie Arthaud à l'ACCDM (2022-03) — https://www.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Deserts-medicaux.pdf
+- Programme officiel Mélenchon 2027 — Accords de coalition (2026-12) — https://melenchon2027.fr/programme/les-accords-de-coalition/
+- La France humaniste — Santé et environnement (2026-11) — https://lafrancehumaniste.fr/articles/sante-et-environnement.html
+- Programme officiel Édouard Philippe 2027 — Santé (2026-11) — https://www.edouardphilippe.fr/programme/sante
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/le-chef-de-letat-doit-prendre-acte-de-son-echec/
+- Public Sénat — PPL LR déserts médicaux (2025-04) — https://www.publicsenat.fr/actualites/politique/deserts-medicaux-une-proposition-de-loi-lr-pour-renforcer-loffre-de-soins-dans-les-territoires
+- Site officiel Fabien Roussel 2027 — Santé (2026-09) — https://www.fabienroussel2027.fr/pages/4GXIWJ1tKQath0yOFZVBtj/recrutement-de-100-000-personnels-de-sante
+- Programme La France humaniste — Justice sociale (2026-11) — https://lafrancehumaniste.fr/programme/justice-sociale.html
+- Site officiel Nouvelle Énergie (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-une-reforme-de-l-hopital-public/
+- Rassemblement National — Discours Santé Marine Le Pen (2025-05) — https://rassemblementnational.fr/discours/sante-protegeons-les-francais-discours-de-marine-le-pen
+- Site officiel Nouvelle Énergie — Santé (2026-06) — https://www.unenouvelleenergie.fr/notre-programme/sante/
+- Programme officiel Édouard Philippe 2027 — Sécurité (2026-11) — https://www.edouardphilippe.fr/programme/securite
+- Programme officiel Gabriel Attal 2027 — Éducation (2026-12) — https://attalpresident.fr/programme/thematiques/education
+- Journal Lutte ouvrière (27 mai 2026) (2026-05) — https://www.lutte-ouvriere.org/journal/article/uniforme-lecole-nest-harry-potter-veut-194611.html
+- Programme officiel Mélenchon 2027 — Éducation (2026-11) — https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/
+- Réseau École du PCF (Carnets Rouges) (2026-09) — https://www.pcf.fr/presidentielle2027_fabien_roussel_designe_candidat
+- Programme officiel Gabriel Attal 2027 — Uniforme (2026-12) — https://attalpresident.fr/programme/mesures/uniforme-college-et-lycee
+- Programme officiel Édouard Philippe 2027 — École (2026-11) — https://www.edouardphilippe.fr/programme/ecole
+- Livret thématique LR École (septembre 2026) (2026-09) — https://republicains.fr/wp-content/uploads/2026/09/LR_Ecole_vF.pdf
+- Projet officiel Debout la France — Instruction publique (2026-11) — https://www.debout-la-france.fr/projet/instruction-publique/
+- Rassemblement National — Tenue uniforme (2025-09) — https://rassemblementnational.fr/communiques/tenue-uniforme-a-lecole-une-mesure-republicaine
+- Public Sénat — Uniforme et laïcité (2023-09) — https://www.publicsenat.fr/actualites/politique/atteintes-a-la-laicite-l-uniforme-a-l-ecole-serait-il-un-rempart-ou-un-fantasme
+- Public Sénat — Financements du privé et carte scolaire (2024-03) — https://www.publicsenat.fr/actualites/politique/ecole-le-senateur-pierre-ouzoulias-souhaite-conditionner-les-financements-du
+- Site officiel Nouvelle Énergie — Carte scolaire (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-la-carte-scolaire/
+- Site officiel Debout la France — Carte scolaire (2025-05) — https://www.debout-la-france.fr/actualite/ne-jouons-pas-lavenir-de-nos-enfants-avec-la-carte-scolaire/
+- Site officiel Nouvelle Énergie — Crédit scolarité (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-credit-scolarite/
+- LCP — Propositions des candidats sur l'école (21 mars 2022) (2022-03-21) — https://lcp.fr/actualites/presidentielle-les-candidats-proposent-leur-vision-de-l-ecole-106708
+- Programme officiel Gabriel Attal 2027 — Salaires professeurs (2026-12) — https://attalpresident.fr/programme/mesures/revalorisation-salaires-professeurs
+- Site officiel Nouvelle Énergie — Éducation (2026-06) — https://www.unenouvelleenergie.fr/notre-programme/education/
+- Site officiel Nouvelle Énergie — Autonomie des établissements (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-donner-leur-autonomie-aux-etablissements-scolaires/
+- Public Sénat — Grand oral services publics 2027 (2026-11) — https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics
+- Réponse de Nathalie Arthaud au Réseau Sortir du nucléaire (mars 2022) (2022-03) — https://www.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Reseau-sortir-du-nucleaire.pdf
+- Programme officiel Mélenchon 2027 — Bifurcation écologique (2026-11) — https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/
+- Site officiel Fabien Roussel 2027 — Électricité décarbonée (2026-09) — https://www.fabienroussel2027.fr/pages/3TcFZTwh09md7Y2CNQEMj2/doublement-de-la-production-d-electricite-decarbonee-d-ici-2050
+- LCP — Déclarations de Raphaël Glucksmann et Yannick Jadot (25 août 2026) (2026-08-25) — https://lcp.fr/actualites/presidentielle-2027-s-il-gagne-raphael-glucksmann-engagera-les-100-jours-de-la
+- Site officiel Gabriel Attal 2027 — Plan Messmer II (2026-10) — https://attalpresident.fr/actualites/gabriel-attal-manche-made-in-france-souverainete
+- Programme officiel Édouard Philippe 2027 — Énergie (2026-11) — https://www.edouardphilippe.fr/programme/energie
+- Programme officiel Nouvelle Énergie — Renouveau civique (2026-06) — https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/
+- Livret thématique LR — Électricité (juin 2026) (2026-06) — https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf
+- Tribune Rassemblement National — Industrie nucléaire (2025-11) — https://rassemblementnational.fr/tribunes-libres/la-consolidation-de-lindustrie-nucleaire-francaise-est-une-priorite-nationale-absolue
+- Programme officiel Mélenchon 2027 — Réponse sur l'énergie (2026-11) — https://melenchon2027.fr/actualites/reponse-aux-mensonges-de-terra-nova-sur-notre-programme-energie/
+- Public Sénat — Débat des têtes de liste (2024) (2024-06) — https://www.publicsenat.fr/actualites/politique/direct-elections-europeennes-2024-suivez-le-grand-debat-entre-les-tetes-de-liste
+- Programme officiel Gabriel Attal 2027 — Dette climatique (2026-11) — https://attalpresident.fr/programme/urgences/et-la-dette-climatique
+- Site officiel Nouvelle Énergie — Réindustrialisation (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reindustrialiser-la-france/
+- Site officiel Les Républicains — Plan Énergie (juillet 2025) (2025-07) — https://republicains.fr/actualites/2025/07/02/rebatir-un-parc-nucleaire-et-stopper-le-financement-des-renouvelables-notre-plan-pour-lenergie/
+- Site officiel Debout la France — Éoliennes terrestres (2025-11) — https://www.debout-la-france.fr/actualite/maires-ruraux-attention-au-piege-de-la-repartition-de-la-fiscalite-en-matiere-deoliennes-terrestres/
+- Parti communiste français — Défense et souveraineté (2025-11) — https://www.pcf.fr/non_defense_europeenne_oui_securite_europeenne
+- Journal Lutte ouvrière — Politique écologique (2025) (2025-07) — https://www.lutte-ouvriere.org/journal/article/politique-ecologique-consequente-cest-renverser-capitalisme-195948.html
+- Programme officiel Mélenchon 2027 — Droit à l'alimentation (novembre 2026) (2026-11) — https://melenchon2027.fr/actualites/communique/reponse-de-la-france-insoumise-au-manifeste-pour-garantir-le-droit-a-lalimentation/
+- Public Sénat — Loi Duplomb et agriculture (2025) (2025-06) — https://www.publicsenat.fr/actualites/environnement/agriculture-la-bataille-autour-de-la-loi-duplomb-nest-pas-terminee
+- Site officiel Place publique — Loi d'urgence agricole (21 juillet 2026) (2026-07-21) — https://place-publique.eu/posts/68jyTyNjDww1F2yvJ1c4St/reaction-de-raphael-glucksmann-suite-a-l-adoption-de-la-loi-d-urgence-agricole
+- Programme La France humaniste — Chapitre 22 (2026-11) — https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html
+- Public Sénat — Annonces agricoles de Gabriel Attal (2024) (2024-02) — https://www.publicsenat.fr/actualites/politique/agriculteurs-en-colere-egalim-souverainete-alimentaire-pesticidesles-nouvelles-annonces-de-gabriel-attal
+- Programme officiel Édouard Philippe 2027 — Adaptation climatique (2026-11) — https://www.edouardphilippe.fr/programme/adaptation-climatique
+- Livret officiel Nouvelle Énergie — Agriculture (juin 2026) (2026-06) — https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/AGRICULTURE.pdf
+- Livret thématique LR — Agriculture (mars 2026) (2026-03) — https://republicains.fr/wp-content/uploads/2026/03/LR_Agriculture.pdf
+- Communiqué Rassemblement National — Néonicotinoïdes (2023-02) — https://rassemblementnational.fr/communiques/interdiction-des-neonicotinoides-la-politique-pesera-quand-meme-sur-les-abeilles
+- Livret officiel Debout la France — Agriculture (janvier 2026) (2026-01) — https://www.debout-la-france.fr/wp-content/uploads/2026/01/Agriculture-2026_01-08_Livret.pdf
+- Journal Lutte ouvrière — Pollution et ZFE (2024) (2024-03) — https://www.lutte-ouvriere.org/journal/article/pollution-zfe-vrai-probleme-fausse-mesure-183156.html
+- Parti communiste français — Matériels de campagne (2025-05) — https://www.pcf.fr/materiels
+- Site officiel Nouvelle Énergie — Suppression des ZFE (mai 2026) (2026-05-21) — https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-zones-a-faibles-emissions-zfe/
+- Site officiel Debout la France — Contre les ZFE (2025-05) — https://www.debout-la-france.fr/actualite/victoire-contre-les-zones-a-fortes-exclusions/
+- Communiqué Rassemblement National — Radars et ZFE (2025-05) — https://rassemblementnational.fr/communiques/radars-zfe-les-automobilistes-ne-sont-pas-des-vaches-a-lait
+- Public Sénat — Éric Zemmour officialise sa candidature (novembre 2026) (2026-11) — https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027
+- Projet officiel Debout la France — Plan financier (novembre 2026) (2026-11) — https://www.debout-la-france.fr/notre-projet/
+- Portail Lutte ouvrière — Logement social (2025) (2025-04) — https://www.lutte-ouvriere.org/portail/breves/logement-social-diminution-programmee-191926.html
+- Programme officiel Mélenchon 2027 — Fonder la 6e République (2026-11) — https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3/
+- Site officiel Fabien Roussel 2027 — Logement (2026-09) — https://www.fabienroussel2027.fr/pages/3p7Axd7jSoaeJVDVY72OdW/remettre-1-million-de-logements-inoccupes-sur-le-marche-des-residences-principales-et-produire-2-millions-de-logements-en-5-ans
+- La France humaniste — Protection sociale et logement (2026-11) — https://lafrancehumaniste.fr/articles/protection-sociale.html
+- Programme officiel Édouard Philippe 2027 — Logement (2026-11) — https://www.edouardphilippe.fr/programme/logement
+- Site officiel Nouvelle Énergie — Crise du logement (2026-05) — https://www.unenouvelleenergie.fr/david-lisnard-face-a-la-crise-du-logement-il-est-temps-de-briser-cette-spirale-infernale/
+- Livret thématique LR — Logement (mai 2026) (2026-05) — https://republicains.fr/wp-content/uploads/2026/05/LR_Logement.pdf
+- Programme général Debout la France (2022-07) — https://www.debout-la-france.fr/wp-content/uploads/2022/07/Programme-general-1.pdf
+- Portail Lutte ouvrière — Encadrement des loyers (novembre 2026) (2026-11) — https://www.lutte-ouvriere.org/portail/breves/loyers-encadrement-rabais-209283.html
+- Site officiel Gabriel Attal 2027 — Logement (2026-10) — https://attalpresident.fr/actualites/gabriel-attal-sud-ouest-tous-proprietaires-banque-investissement-logement
+- Site officiel Bruno Retailleau — Logement : abroger le ZAN (2026-11) — https://www.avecretailleau.fr/projet/mesure/abroger-le-zan
+- LCP — Débats à l'Assemblée sur la suppression du ZAN (28 mai 2025) (2025-05-28) — https://lcp.fr/actualites/zero-artificialisation-nette-des-sols-fin-de-seance-houleuse-a-l-assemblee-avant-la-mise
+- Site officiel Bruno Retailleau — Lever les interdictions DPE (2026-11) — https://www.avecretailleau.fr/projet/mesure/lever-les-interdictions-de-louer-liees-au-dpe
+- Site officiel Bruno Retailleau — Logement (2026-11) — https://www.avecretailleau.fr/projet/theme/logement
+- Site officiel Bruno Retailleau — Faciliter l'achat de son logement (2026-11) — https://www.avecretailleau.fr/projet/mesure/faciliter-l-achat-de-son-logement
+- Programme officiel Mélenchon 2027 — VIe République (2026-11) — https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1/
+- Projet officiel Debout la France — Immigration et assimilation (2025-11) — https://www.debout-la-france.fr/projet/immigration-et-assimilation/
+- Rassemblement National — Droit du sol sur tout le territoire (2025-02) — https://rassemblementnational.fr/videos/il-faut-supprimer-le-droit-du-sol-sur-lensemble-du-territoire-francais
+- Portail Lutte ouvrière — Loi immigration (janvier 2024) (2024-01-21) — https://www.lutte-ouvriere.org/portail/mensuel/2024-01-21-la-loi-immigration-inspiree-par-lextreme-droite-contre-tous-les-travailleurs_728849.html
+- Programme officiel Mélenchon 2027 — Sécurité sociale et droits (2026-11) — https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/
+- Programme officiel Édouard Philippe 2027 — Immigration (2026-11) — https://www.edouardphilippe.fr/programme/immigration
+- Public Sénat — Programme commun de la gauche (2024) (2024-06) — https://www.publicsenat.fr/actualites/politique/legislatives-la-gauche-unie-derriere-un-programme-commun
+- Programme La France humaniste — Chapitre 6 (2026-11) — https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html
+- Programme officiel Nouvelle Énergie — Immigration (2026-06) — https://www.unenouvelleenergie.fr/notre-programme/immigration/
+- Journal Lutte ouvrière — Travailleurs immigrés (décembre 2023) (2023-12-13) — https://www.lutte-ouvriere.org/journal/article/2023-12-13-travailleurs-immigres-la-societe-repose-sur-eux_728195.html
+- Public Sénat — Proposition de Fabien Roussel (2023) (2023-03) — https://www.publicsenat.fr/actualites/politique/immigration-fabien-roussel-propose-la-regularisation-de-tous-les-travailleurs-sans
+- Site officiel Place publique — Immigration (2025-11) — https://place-publique.eu/posts/1PnqqJt9E3HINlmytLrCdh/immigration-cessons-de-mentir-aux-francais
+- Programme La France humaniste — Institutions (2026-11) — https://lafrancehumaniste.fr/programme/institutions.html
+- Programme officiel Gabriel Attal 2027 — Frontières (2026-11) — https://attalpresident.fr/programme/frontieres
+- Public Sénat — Loi immigration et Bruno Retailleau (2024) (2024-01) — https://www.publicsenat.fr/actualites/politique/immigration-on-aura-totalement-transforme-le-texte-initial-se-felicite-bruno-retailleau
+- Public Sénat — Rentrée politique et programme RN (2026) (2026-09) — https://www.publicsenat.fr/actualites/politique/pour-marine-le-pen-lenjeu-dune-rentree-politique-a-pas-de-velours
+- Plan Abolir la pauvreté Mélenchon 2027 (novembre 2026) (2026-11) — https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ABOLIR-LA-PAUVRETE.pdf
+- Public Sénat — Dossier programme Rassemblement National (2025-11) — https://www.publicsenat.fr/dossier/jordan-bardella
+- Programme La France humaniste — Chapitre 3 (2026-11) — https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html
+- Public Sénat — Texte de Gabriel Attal sur la justice des mineurs (mars 2025) (2025-03) — https://www.publicsenat.fr/actualites/parlementaire/justice-des-mineurs-le-senat-adopte-le-texte-de-gabriel-attal-et-retablit-les-mesures-les-plus-polemiques-0
+- Programme officiel Édouard Philippe 2027 — Justice (2026-11) — https://www.edouardphilippe.fr/programme/justice
+- Site officiel Nouvelle Énergie — Propositions sécurité (2026-06) — https://www.unenouvelleenergie.fr/questions/quelles-sont-les-propositions-de-david-lisnard-sur-la-securite/
+- Projet officiel Debout la France — Justice (2025-11) — https://www.debout-la-france.fr/projet/justice/
+- Public Sénat — Proposition de loi peines planchers du RN (décembre 2026) (2026-12) — https://www.publicsenat.fr/actualites/parlementaire/peines-planchers-le-senat-rejette-largement-le-texte-du-groupe-rn-et-reaffirme-le-cordon-sanitaire-avec-lextreme-droite
+- Programme officiel Mélenchon 2027 — Fonder la 6e République (chapitre 2) (2026-11) — https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2/
+- Parti communiste français — Beauvau de la sécurité (2025-11) — https://www.pcf.fr/actualite_beauvau_de_la_s_curit_pour_une_politique_progressiste_au_service_de_la_tranquillit_publique
+- Journal Lutte ouvrière n° 3042 (novembre 2026) (2026-11) — https://www.lutte-ouvriere.org/medias/journalnumero/fichiers/2026/11/3042-web.pdf
+- Site officiel Édouard Philippe 2027 — Autorité de l'État (2026-10) — https://www.edouardphilippe.fr/actualites/dans-le-point-edouard-philippe-lie-autorite-de-l-etat-et-avenir-de-la-jeunesse
+- Public Sénat — Courtes peines de prison (2025) (2025-05) — https://www.publicsenat.fr/actualites/politique/bruno-retailleau-favorable-aux-courtes-peines-de-prison-ce-nest-pas-une-solution-magique
+- Projet officiel Debout la France — Sécurité (2025-11) — https://www.debout-la-france.fr/projet/securite/
+- Discours Rassemblement National — Soutien à la police (2023-07) — https://rassemblementnational.fr/discours/je-soutiens-la-police
+- Parti communiste français — 10 propositions pour la France (2025-11) — https://www.pcf.fr/actualite_fabien_roussel_pr_sente_les_10_propositions_du_pcf_pour_france
+- Programme officiel Gabriel Attal 2027 — Journée référendaire (2026-11) — https://attalpresident.fr/programme/mesures/journee-referendaire-annuelle
+- Site officiel Nouvelle Énergie — Référendum sur l'immigration (2026-06) — https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-un-referendum-sur-l-immigration/
+- Projet officiel Debout la France — Démocratie (2025-11) — https://www.debout-la-france.fr/projet/refonder-et-moraliser-notre-democratie/
+- LCP — Consultations parlementaires sur la proportionnelle (30 avril 2025) (2025-04-30) — https://lcp.fr/actualites/proportionnelle-aux-legislatives-francois-bayrou-consulte-les-avis-divergent-sur-le
+- Public Sénat — Bruno Retailleau contre la proportionnelle (3 juin 2025) (2025-06-03) — https://www.publicsenat.fr/actualites/politique/en-agitant-la-menace-de-sa-demission-bruno-retailleau-met-une-pression-tres-forte-sur-le-premier-ministre-pour-avoir-la-peau-de-la-proportionnelle
+- Public Sénat — Marine Le Pen et la proportionnelle (30 avril 2025) (2025-04-30) — https://www.publicsenat.fr/actualites/politique/legislatives-marine-le-pen-prete-a-defendre-le-retour-la-proportionnelle-integrale-de-1986-0
+- Site officiel Bruno Retailleau — Institutions (2026-11) — https://www.avecretailleau.fr/projet/theme/institutions
+- Programme La France humaniste — Chapitre 10 (2026-11) — https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html
+- Programme officiel Gabriel Attal 2027 — États-Unis d'Europe (2026-11) — https://attalpresident.fr/programme/france-puissante/les-etats-unis-d-europe
+- Site officiel Les Républicains (1er mars 2026) (2026-03-01) — https://republicains.fr/actualites/2026/03/01/la-dissuasion-nucleaire-francaise-ne-se-partage-pas/
+- Traité alternatif Debout la France (2023-06) — https://www.debout-la-france.fr/sites/default/files/traite_alternatif_version_finale.pdf
+- Public Sénat — Projet Europe des nations de Marine Le Pen (2025-11) — https://www.publicsenat.fr/actualites/politique/avec-son-projet-d-europe-des-nations-marine-le-pen-veut-relancer-l-alliance-entre
+- Site officiel Édouard Philippe 2027 — Maires et Europe (2026-10) — https://www.edouardphilippe.fr/actualites/la-grande-soiree-des-maires-et-des-elus-locaux-plus-de-1-000-maires-et-elus-reunis-autour-dedouard-philippe
+- Communiqué Rassemblement National (2 mars 2026) (2026-03-02) — https://rassemblementnational.fr/communiques/la-dissuasion-engage-la-nation-elle-ne-se-delegue-pas
+- Discours de Nathalie Arthaud (26 septembre 2026) (2026-09-26) — https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html
+- Public Sénat — Attal, Le Pen et Mélenchon (2026) (2026-11) — https://www.publicsenat.fr/actualites/politique/presidentielle-2027-attal-le-pen-et-melenchon-trois-manieres-de-parler-a-un-pays-exaspere
+- Site officiel Fabien Roussel 2027 — Sortie de l'OTAN (2026-09) — https://www.fabienroussel2027.fr/pages/2nTpOs6CpWv9pXJo8U5Wg4/sortie-de-l-otan-et-arret-de-l-alignement-sur-les-etats-unis
+- La France humaniste — Europe souveraine (2026-11) — https://lafrancehumaniste.fr/articles/moment-europeen-europe-souveraine.html
+- Programme officiel Édouard Philippe 2027 — Défense (2026-11) — https://www.edouardphilippe.fr/programme/defense
+- Site officiel Nouvelle Énergie — Entretien stratégie mondiale (2026-06) — https://www.unenouvelleenergie.fr/le-grand-entretien-avec-david-lisnard-quelle-strategie-pour-la-france-dans-le-nouveau-desordre-mondial/
+- Site officiel Les Républicains (14 juillet 2026) (2026-07-14) — https://republicains.fr/actualites/2026/07/14/lunite-nationale-premiere-de-nos-armes/
+- Public Sénat — Soutien à l'Ukraine (Nicolas Dupont-Aignan) (2024-03) — https://www.publicsenat.fr/actualites/politique/soutien-a-lukraine-on-entraine-la-france-dans-un-engrenage-terrible-juge-nicolas-dupont-aignan
+- Public Sénat — Aide à l'Ukraine (16 novembre 2026) (2026-11-16) — https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle
+- Programme officiel Mélenchon 2027 — Chapitre 2 Un monde ordonné (2026-11) — https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2/
+- Communiqué Rassemblement National — Ambassadeur d'Ukraine (novembre 2026) (2026-11-19) — https://rassemblementnational.fr/communiques/rencontre-avec-lambassadeur-dukraine-en-france

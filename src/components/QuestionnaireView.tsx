@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react';
+import { isValidScore } from '../engine/scoring';
+import { shouldSwapProCon } from '../engine/session';
 import type {
   NullableScore,
   Question,
   QuestionImportance,
   QuestionWeights,
+  QuizMode,
   ScoreValue,
   Theme,
   UserAnswers,
@@ -12,13 +16,18 @@ import { SCORE_LABELS } from '../types/election';
 interface QuestionnaireViewProps {
   themes: Theme[];
   questions: Question[];
+  quizMode: QuizMode;
+  complementaryCount: number;
+  sessionSeed: number;
   currentIndex: number;
   answers: UserAnswers;
   questionWeights: QuestionWeights;
   onSelectAnswer: (questionId: string, score: NullableScore) => void;
   onSetImportance: (questionId: string, importance: QuestionImportance) => void;
   onChangeIndex: (index: number) => void;
+  onExtendToFull: () => void;
   onFinishToPriorities: () => void;
+  onViewResults: () => void;
   onReset: () => void;
 }
 
@@ -42,15 +51,30 @@ function formatScoreCode(value: ScoreValue): string {
 export function QuestionnaireView({
   themes,
   questions,
+  quizMode,
+  complementaryCount,
+  sessionSeed,
   currentIndex,
   answers,
   questionWeights,
   onSelectAnswer,
   onSetImportance,
   onChangeIndex,
+  onExtendToFull,
   onFinishToPriorities,
+  onViewResults,
   onReset,
 }: QuestionnaireViewProps) {
+  const [dismissedMilestones, setDismissedMilestones] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    setDismissedMilestones({});
+  }, [sessionSeed]);
+
+  if (questions.length === 0) {
+    return null;
+  }
+
   const currentQuestion = questions[currentIndex];
   const currentTheme = themes.find((t) => t.id === currentQuestion.themeId);
   const currentThemeIndex = themes.findIndex((t) => t.id === currentQuestion.themeId);
@@ -58,13 +82,21 @@ export function QuestionnaireView({
   const currentImportance: QuestionImportance =
     questionWeights[currentQuestion.id] ?? 'normal';
 
-  const answeredCount = questions.filter((q) => {
-    const v = answers[q.id];
-    return v !== undefined && v !== null;
-  }).length;
+  const answeredCount = questions.filter((q) => isValidScore(answers[q.id] ?? null)).length;
+  const hasAnySessionInput =
+    Object.keys(answers).length > 0 || Object.keys(questionWeights).length > 0;
 
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === questions.length - 1;
+  const swapProCon = shouldSwapProCon(sessionSeed, currentQuestion.id);
+  const contextSources = currentQuestion.help.contextSources ?? [];
+  const codingRubric = currentQuestion.codingRubric;
+
+  const isMilestoneStep =
+    quizMode === 'full' &&
+    questions.length >= 75 &&
+    (currentIndex === 25 || currentIndex === 50 || currentIndex === 75) &&
+    !dismissedMilestones[currentIndex];
 
   const handleJumpTheme = (themeId: string) => {
     const firstIdx = questions.findIndex((q) => q.themeId === themeId);
@@ -82,17 +114,35 @@ export function QuestionnaireView({
     }
   };
 
+  const proBlock = (
+    <div key="pro" className="help-disclosure__arg">
+      <h3>Arguments favorables</h3>
+      <p>{currentQuestion.help.pro}</p>
+    </div>
+  );
+
+  const conBlock = (
+    <div key="con" className="help-disclosure__arg">
+      <h3>Arguments opposés</h3>
+      <p>{currentQuestion.help.con}</p>
+    </div>
+  );
+
   return (
     <section className="quiz-shell">
       <div className="container">
-        <h1 className="quiz-page-title">Questionnaire — Présidentielle 2027</h1>
+        <h1 className="quiz-page-title">
+          Questionnaire ({quizMode === 'express' ? 'Mode Express' : 'Mode Approfondi'}) —
+          Présidentielle 2027
+        </h1>
 
         <div className="quiz-progress-box">
           <div className="quiz-progress-header">
             <span className="quiz-progress-header__step">
               <strong>
-                {currentQuestion.number} / {questions.length}
+                Question {currentIndex + 1} / {questions.length}
               </strong>
+              <span className="quiz-progress-header__ref">Réf. P{currentQuestion.number}</span>
               <span className="quiz-progress-header__theme">{currentTheme?.shortLabel}</span>
             </span>
             <span className="quiz-progress-header__count">
@@ -111,7 +161,7 @@ export function QuestionnaireView({
 
           <details className="quiz-jump-drawer">
             <summary className="quiz-jump-drawer__summary">
-              Accès rapide · Axes &amp; questions (1–{questions.length})
+              Accès rapide · Axes &amp; questions (1–{questions.length}, ordre randomisé)
             </summary>
             <div className="quiz-jump-drawer__body">
               <div className="theme-stepper" role="group" aria-label="Accès rapide par axe">
@@ -136,13 +186,18 @@ export function QuestionnaireView({
               <div
                 className="question-dots"
                 role="group"
-                aria-label="Navigation directe par numéro de question"
+                aria-label="Navigation directe par étape du questionnaire"
               >
                 {questions.map((q, idx) => {
-                  const isAnswered = answers[q.id] !== undefined && answers[q.id] !== null;
+                  const isAnswered = isValidScore(answers[q.id] ?? null);
+                  const isSkipped = answers[q.id] === null;
                   const isCurrent = idx === currentIndex;
                   const imp = questionWeights[q.id];
-                  const statusLabel = isAnswered ? 'répondue' : 'non répondue';
+                  const statusLabel = isAnswered
+                    ? 'répondue'
+                    : isSkipped
+                      ? 'passée'
+                      : 'non répondue';
                   const impLabel =
                     imp === 'redline'
                       ? ', ligne rouge'
@@ -154,13 +209,16 @@ export function QuestionnaireView({
                       key={q.id}
                       type="button"
                       className={`question-dot ${isAnswered ? 'question-dot--answered' : ''} ${
-                        isCurrent ? 'question-dot--current' : ''
-                      } ${imp === 'redline' ? 'question-dot--redline' : ''}`}
-                      aria-label={`Proposition ${q.number} (${statusLabel}${impLabel})`}
+                        isSkipped ? 'question-dot--skipped' : ''
+                      } ${isCurrent ? 'question-dot--current' : ''} ${
+                        imp === 'redline' ? 'question-dot--redline' : ''
+                      }`}
+                      title={`Étape ${idx + 1} · Proposition P${q.number}`}
+                      aria-label={`Étape ${idx + 1}, Proposition ${q.number} (${statusLabel}${impLabel})`}
                       aria-current={isCurrent ? 'true' : undefined}
                       onClick={() => onChangeIndex(idx)}
                     >
-                      {q.number}
+                      {idx + 1}
                     </button>
                   );
                 })}
@@ -169,30 +227,128 @@ export function QuestionnaireView({
           </details>
         </div>
 
+        {isMilestoneStep && (
+          <div className="milestone-banner" role="region" aria-label="Jalon de progression">
+            <div className="milestone-banner__body">
+              <p className="milestone-banner__title">
+                Palier {currentIndex}/{questions.length} atteint
+              </p>
+              <p className="milestone-banner__text">
+                Prenez une courte pause ou consultez déjà vos résultats partiels sans perdre votre
+                avancement.
+              </p>
+            </div>
+            <div className="milestone-banner__actions">
+              <button
+                type="button"
+                className="btn btn--secondary btn--small"
+                onClick={onViewResults}
+                disabled={answeredCount === 0}
+              >
+                Résultats partiels ({answeredCount})
+              </button>
+              <button
+                type="button"
+                className="btn btn--primary btn--small"
+                onClick={() =>
+                  setDismissedMilestones((prev) => ({ ...prev, [currentIndex]: true }))
+                }
+              >
+                Poursuivre
+              </button>
+            </div>
+          </div>
+        )}
+
         <article className="question-card" aria-labelledby="question-heading">
-          <span className="question-card__theme">
-            Axe {currentThemeIndex + 1} · {currentTheme?.shortLabel}
-          </span>
+          <div className="question-card__meta-top">
+            <span className="question-card__theme">
+              Axe {currentThemeIndex + 1} · {currentTheme?.shortLabel}
+            </span>
+            <span className="question-card__num-pill">Proposition P{currentQuestion.number}</span>
+          </div>
+
           <h2 id="question-heading" className="question-card__statement">
-            {currentQuestion.number}. {currentQuestion.statement}
+            {currentQuestion.statement}
           </h2>
 
-          <details key={currentQuestion.id} className="help-disclosure">
-            <summary className="help-disclosure__summary">Comprendre cette mesure</summary>
+          <div className="context-box" aria-label="Contexte factuel">
+            <p className="context-box__text">{currentQuestion.help.context}</p>
+            {contextSources.length > 0 && (
+              <div className="context-box__sources">
+                <span className="context-box__sources-label">Sources contextuelles :</span>
+                <ul className="context-box__sources-list">
+                  {contextSources.map((src, idx) => (
+                    <li key={`${src.url}-${idx}`}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        referrerPolicy="no-referrer"
+                      >
+                        {src.label} ({src.date}) ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <span className="context-box__ext-hint">
+                  Liens externes (<code>no-referrer</code>) : les sites cibles peuvent journaliser la
+                  visite.
+                </span>
+              </div>
+            )}
+          </div>
+
+          <details key={`${currentQuestion.id}-args`} className="help-disclosure">
+            <summary className="help-disclosure__summary">
+              Arguments favorables &amp; opposés (ordre alterné)
+            </summary>
             <div className="help-disclosure__body">
-              <p className="help-disclosure__context">{currentQuestion.help.context}</p>
               <div className="help-disclosure__args">
-                <div className="help-disclosure__arg">
-                  <h3>Arguments des partisans</h3>
-                  <p>{currentQuestion.help.pro}</p>
-                </div>
-                <div className="help-disclosure__arg">
-                  <h3>Arguments des opposants</h3>
-                  <p>{currentQuestion.help.con}</p>
-                </div>
+                {swapProCon ? (
+                  <>
+                    {conBlock}
+                    {proBlock}
+                  </>
+                ) : (
+                  <>
+                    {proBlock}
+                    {conBlock}
+                  </>
+                )}
               </div>
             </div>
           </details>
+
+          {codingRubric && (
+            <details key={`${currentQuestion.id}-rubric`} className="rubric-disclosure">
+              <summary className="rubric-disclosure__summary">
+                Repères de codage de l&apos;échelle (-2 à +2)
+              </summary>
+              <dl className="rubric-list">
+                <div className="rubric-list__row">
+                  <dt>-2</dt>
+                  <dd>{codingRubric.scaleMinus2}</dd>
+                </div>
+                <div className="rubric-list__row">
+                  <dt>-1</dt>
+                  <dd>{codingRubric.scaleMinus1}</dd>
+                </div>
+                <div className="rubric-list__row">
+                  <dt>0</dt>
+                  <dd>{codingRubric.scale0}</dd>
+                </div>
+                <div className="rubric-list__row">
+                  <dt>+1</dt>
+                  <dd>{codingRubric.scalePlus1}</dd>
+                </div>
+                <div className="rubric-list__row">
+                  <dt>+2</dt>
+                  <dd>{codingRubric.scalePlus2}</dd>
+                </div>
+              </dl>
+            </details>
+          )}
 
           <fieldset className="scale-fieldset">
             <legend className="scale-legend">Votre position (-2 à +2)</legend>
@@ -220,8 +376,8 @@ export function QuestionnaireView({
               })}
             </div>
             <p className="scale-note">
-              <strong>0 (Nuancé)</strong> compte dans le score · utilisez{' '}
-              <strong>« Passer »</strong> pour exclure cette mesure.
+              <strong>0 (Position intermédiaire / Nuancée)</strong> compte dans le score · utilisez{' '}
+              <strong>« Passer / Sans avis »</strong> pour ne pas répondre à cette mesure.
             </p>
           </fieldset>
 
@@ -255,6 +411,24 @@ export function QuestionnaireView({
             </div>
           </fieldset>
 
+          {quizMode === 'express' && isLast && complementaryCount > 0 && (
+            <div className="callout express-extend-callout">
+              <p className="callout__title">
+                Vous avez terminé les {questions.length} questions du Mode Express
+              </p>
+              <p>
+                Vous pouvez consulter vos résultats dès maintenant ou prolonger sans perdre aucune
+                réponse ni pondération déjà saisie.
+              </p>
+              <div className="express-extend-callout__actions">
+                <button type="button" className="btn btn--secondary" onClick={onExtendToFull}>
+                  Affiner avec les {complementaryCount} questions complémentaires (Mode{' '}
+                  {questions.length + complementaryCount} questions)
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="quiz-controls">
             <div className="quiz-controls__nav">
               <button
@@ -280,7 +454,7 @@ export function QuestionnaireView({
                   className="btn btn--primary"
                   onClick={onFinishToPriorities}
                 >
-                  Priorités →
+                  Priorités &amp; résultats →
                 </button>
               )}
             </div>
@@ -299,14 +473,14 @@ export function QuestionnaireView({
                   className="btn btn--secondary btn--small"
                   onClick={onFinishToPriorities}
                 >
-                  Résultats ({answeredCount}/{questions.length})
+                  Priorités &amp; résultats ({answeredCount}/{questions.length})
                 </button>
               )}
               <button
                 type="button"
                 className="btn-link"
                 onClick={onReset}
-                disabled={answeredCount === 0 && Object.keys(questionWeights).length === 0}
+                disabled={!hasAnySessionInput}
               >
                 Effacer tout
               </button>

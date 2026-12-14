@@ -1,8 +1,10 @@
 node_modules
 dist
 .git
+.audits/
 .env
 .env.*
+.env.local
 Programmes Élection Présidentielle 2027.txt
 Positions Programmatiques Présidentielle Française 2027.txt
 *.log

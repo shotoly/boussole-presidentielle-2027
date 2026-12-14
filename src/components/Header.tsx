@@ -1,19 +1,28 @@
 import { useEffect, useState } from 'react';
+import type { QuizMode } from '../types/election';
 
 export type AppView = 'home' | 'quiz' | 'priorities' | 'results' | 'methodology';
 
 interface HeaderProps {
   currentView: AppView;
+  quizMode: QuizMode;
   answeredCount: number;
   totalQuestions: number;
+  persistOptIn: boolean;
+  hasUserData: boolean;
   onNavigate: (view: AppView) => void;
+  onClearSession: () => void;
 }
 
 export function Header({
   currentView,
+  quizMode,
   answeredCount,
   totalQuestions,
+  persistOptIn,
+  hasUserData,
   onNavigate,
+  onClearSession,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -32,6 +41,16 @@ export function Header({
     setMenuOpen(false);
     onNavigate(view);
   };
+
+  const handleClear = () => {
+    setMenuOpen(false);
+    onClearSession();
+  };
+
+  const modeLabel = quizMode === 'express' ? 'Express' : 'Complet';
+  const privacyLabel = persistOptIn
+    ? 'Sauvegarde 24 h (opt-in)'
+    : 'Mémoire vive (0 octet stocké)';
 
   return (
     <header className="site-header">
@@ -61,7 +80,27 @@ export function Header({
         </button>
 
         <div className="header-meta">
-          <span className="header-meta__pill">Données au 13 déc. 2026</span>
+          <span
+            className={`header-meta__privacy ${
+              persistOptIn ? 'header-meta__privacy--optin' : ''
+            }`}
+            title={
+              persistOptIn
+                ? 'Session sauvegardée temporairement (non chiffrée) dans votre navigateur pour 24 h maximum'
+                : 'Aucune donnée enregistrée dans le navigateur (RAM uniquement)'
+            }
+          >
+            {privacyLabel}
+          </span>
+          <span className="header-meta__pill">Corpus au 13 déc. 2026</span>
+          <button
+            type="button"
+            className="btn btn--tertiary btn--small header-purge-btn"
+            onClick={handleClear}
+            disabled={!hasUserData}
+          >
+            Effacer mes réponses maintenant
+          </button>
         </div>
 
         <button
@@ -124,7 +163,7 @@ export function Header({
                 }
                 onClick={() => handleNavClick('quiz')}
               >
-                <span>Questionnaire</span>
+                <span>Questionnaire ({modeLabel})</span>
                 <span className="site-nav__count">
                   {answeredCount}/{totalQuestions}
                 </span>
@@ -153,7 +192,15 @@ export function Header({
             </li>
           </ul>
           <div className="site-nav__mobile-meta">
-            <span>État des programmes au 13 décembre 2026</span>
+            <span className="site-nav__mobile-privacy">{privacyLabel}</span>
+            <button
+              type="button"
+              className="btn btn--tertiary btn--small site-nav__mobile-purge"
+              onClick={handleClear}
+              disabled={!hasUserData}
+            >
+              Effacer mes réponses maintenant
+            </button>
           </div>
         </div>
       </nav>

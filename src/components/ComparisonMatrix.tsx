@@ -3,14 +3,17 @@ import {
   buildPositionMap,
   getAgreementKind,
   getAgreementLabel,
+  isHistoricalPre2025,
   isRedlineViolation as checkRedlineViolation,
   isValidScore,
 } from '../engine/scoring';
 import type {
   Candidate,
   CandidatePosition,
+  PositionType,
   Question,
   QuestionWeights,
+  SourceTier,
   Theme,
   UserAnswers,
 } from '../types/election';
@@ -24,10 +27,31 @@ interface ComparisonMatrixProps {
   positions: CandidatePosition[];
   userAnswers: UserAnswers;
   questionWeights: QuestionWeights;
+  excludeHistoricalPre2025: boolean;
   selectedCandidateId: string;
   selectedThemeId: string;
   onSelectCandidate: (candidateId: string) => void;
   onSelectTheme: (themeId: string) => void;
+}
+
+const SOURCE_TIER_LABELS: Record<SourceTier, string> = {
+  primary_campaign_2027: 'Programme campagne 2027',
+  primary_official_speech_or_bill: 'Discours officiel / texte parlementaire',
+  party_platform_or_history: 'Plateforme du parti',
+  historical_2022_2024: 'Archive 2022–2024',
+  secondary_parliamentary_media: 'Source parlementaire / média de référence',
+};
+
+const POSITION_TYPE_LABELS: Record<Exclude<PositionType, 'standard'>, string> = {
+  conditional_or_local: 'Conditionnelle / locale (0 plafonné à 50 %)',
+  radical_supersede: 'Dépassement radical',
+};
+
+function formatHistoricalYear(sourceDate: string | null | undefined): string {
+  if (typeof sourceDate === 'string' && /^\d{4}/.test(sourceDate.trim())) {
+    return sourceDate.trim().slice(0, 4);
+  }
+  return '2022–2024';
 }
 
 export function ComparisonMatrix({
@@ -37,6 +61,7 @@ export function ComparisonMatrix({
   positions,
   userAnswers,
   questionWeights,
+  excludeHistoricalPre2025,
   selectedCandidateId,
   selectedThemeId,
   onSelectCandidate,
@@ -54,6 +79,11 @@ export function ComparisonMatrix({
 
   return (
     <div>
+      <p className="external-link-notice">
+        Les liens vers les sources documentaires ouvrent des sites externes (<code>no-referrer</code>
+        ) susceptibles de journaliser votre consultation ou de déposer leurs propres traceurs.
+      </p>
+
       <div className="filters-bar" role="region" aria-label="Filtres du comparatif détaillé">
         <div className="filter-field">
           <label htmlFor="filter-candidate">Filtrer par candidat</label>
@@ -62,7 +92,7 @@ export function ComparisonMatrix({
             value={selectedCandidateId}
             onChange={(e) => onSelectCandidate(e.target.value)}
           >
-            <option value="all">Tous les candidats ({candidates.length})</option>
+            <option value="all">Tous les candidats affichés ({candidates.length})</option>
             {candidates.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} — {c.party}
@@ -91,6 +121,7 @@ export function ComparisonMatrix({
       <div className="accordion-group">
         {visibleThemes.map((theme, idx) => {
           const themeQuestions = questions.filter((q) => q.themeId === theme.id);
+          if (themeQuestions.length === 0) return null;
           const defaultOpen = idx === 0 || selectedThemeId !== 'all' || selectedCandidateId !== 'all';
 
           return (
@@ -111,7 +142,7 @@ export function ComparisonMatrix({
                     <div key={question.id} className="question-comparison">
                       <div className="question-comparison__header">
                         <h3 className="question-comparison__title">
-                          {question.number}. {question.statement}
+                          P{question.number}. {question.statement}
                         </h3>
                         {imp === 'priority' && (
                           <span className="badge badge--info">Prioritaire ×2</span>
@@ -133,16 +164,33 @@ export function ComparisonMatrix({
                       <ul className="positions-list">
                         {visibleCandidates.map((candidate) => {
                           const pos = positionMap.get(`${candidate.id}::${question.id}`);
-                          const score = pos?.score ?? null;
-                          const agreement = getAgreementKind(userScore, score);
-                          const agreementText = getAgreementLabel(agreement);
+                          const rawScore = pos?.score ?? null;
+                          const isPre2025 = isValidScore(rawScore) && isHistoricalPre2025(pos);
+                          const isExcludedPre2025 = excludeHistoricalPre2025 && isPre2025;
+                          const effectiveScore = isExcludedPre2025 ? null : rawScore;
+
+                          const sourceTier = pos?.sourceTier ?? null;
+                          const positionType = pos?.positionType ?? 'standard';
+                          const showNonStandardType =
+                            isValidScore(rawScore) && positionType !== 'standard';
+                          const isCappedZeroMatch =
+                            userScore === 0 &&
+                            effectiveScore === 0 &&
+                            positionType !== 'standard';
+
+                          const rawAgreement = getAgreementKind(userScore, effectiveScore);
+                          const agreement = isCappedZeroMatch ? 'nuance' : rawAgreement;
+                          const agreementText = isCappedZeroMatch
+                            ? 'Accord plafonné (50 %)'
+                            : getAgreementLabel(rawAgreement);
+
                           const isRedlineViolation =
                             imp === 'redline' &&
-                            checkRedlineViolation(userScore, score);
+                            checkRedlineViolation(userScore, effectiveScore);
                           const isRedlineUndocumented =
                             imp === 'redline' &&
                             isValidScore(userScore) &&
-                            !isValidScore(score);
+                            !isValidScore(effectiveScore);
 
                           return (
                             <li
@@ -157,11 +205,46 @@ export function ComparisonMatrix({
                                   <span className="position-card__candidate">{candidate.name}</span>
                                 </span>
                                 <span className={`badge badge--${agreement}`}>
-                                  {isValidScore(score)
-                                    ? `${SHORT_SCORE_LABELS[score]} (${score > 0 ? `+${score}` : score}) · ${agreementText}`
-                                    : 'Non documenté (exclu)'}
+                                  {isValidScore(rawScore)
+                                    ? `${SHORT_SCORE_LABELS[rawScore]} (${rawScore > 0 ? `+${rawScore}` : rawScore}) · ${isExcludedPre2025 ? 'Exclue du calcul' : agreementText}`
+                                    : 'Non documenté (prior 35 %)'}
                                 </span>
                               </div>
+
+                              {(sourceTier ||
+                                pos?.sourceDate ||
+                                isPre2025 ||
+                                isExcludedPre2025 ||
+                                showNonStandardType) && (
+                                <div className="position-card__meta-badges">
+                                  {sourceTier && (
+                                    <span className="badge badge--tier">
+                                      {SOURCE_TIER_LABELS[sourceTier]}
+                                    </span>
+                                  )}
+                                  {pos?.sourceDate && (
+                                    <span className="badge badge--date">
+                                      Date : {pos.sourceDate}
+                                    </span>
+                                  )}
+                                  {pos?.sourceTier === 'historical_2022_2024' && (
+                                    <span className="badge badge--warning">
+                                      Position antérieure ({formatHistoricalYear(pos.sourceDate)})
+                                      non réactualisée
+                                    </span>
+                                  )}
+                                  {isExcludedPre2025 && (
+                                    <span className="badge badge--relegated">
+                                      Exclue du calcul (&lt; 2025)
+                                    </span>
+                                  )}
+                                  {showNonStandardType && (
+                                    <span className="badge badge--nuance">
+                                      {POSITION_TYPE_LABELS[positionType]}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
 
                               {isRedlineViolation && (
                                 <p className="position-card__redline-flag">
@@ -171,14 +254,26 @@ export function ComparisonMatrix({
 
                               {isRedlineUndocumented && (
                                 <p className="position-card__redline-undoc">
-                                  Position non documentée sur cette ligne rouge
+                                  Ligne rouge non garantie — silence ou position exclue
                                 </p>
                               )}
 
                               <p className="position-card__summary">
                                 {pos?.summary ??
-                                  'Non documenté dans les sources primaires au 13 décembre 2026.'}
+                                  'Non documenté dans les sources vérifiées au 13 décembre 2026.'}
                               </p>
+
+                              {pos?.verbatimQuote && (
+                                <blockquote className="position-card__quote">
+                                  « {pos.verbatimQuote} »
+                                </blockquote>
+                              )}
+
+                              {pos?.codingRationale && (
+                                <p className="position-card__rationale">
+                                  <strong>Justification du codage :</strong> {pos.codingRationale}
+                                </p>
+                              )}
 
                               <div className="position-card__source">
                                 {pos?.sourceUrl && pos?.sourceLabel ? (
@@ -186,14 +281,15 @@ export function ComparisonMatrix({
                                     href={pos.sourceUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    referrerPolicy="no-referrer"
                                     className="position-card__source-link"
                                   >
-                                    Source primaire : {pos.sourceLabel} ↗
+                                    Source documentée : {pos.sourceLabel} ↗
                                   </a>
                                 ) : (
                                   <span className="position-card__empty-source">
-                                    Aucune source primaire documentée au 13/12/2026 — exclue du
-                                    calcul.
+                                    Aucune source vérifiée au 13/12/2026 — intégrée via prior
+                                    prudent (35 %) et bornée dans [0–100 %].
                                   </span>
                                 )}
                               </div>

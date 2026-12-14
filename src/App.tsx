@@ -4,6 +4,14 @@ import questionsData from './data/questions.json';
 import candidatesData from './data/candidates.json';
 import positionsData from './data/positions.json';
 import { calculateResults, isValidScore } from './engine/scoring';
+import {
+  buildQuestionQueue,
+  clearOptInSession,
+  createSessionSeed,
+  loadOptInSession,
+  saveOptInSession,
+  seededShuffle,
+} from './engine/session';
 import type {
   Candidate,
   CandidatePosition,
@@ -11,8 +19,11 @@ import type {
   Question,
   QuestionImportance,
   QuestionWeights,
+  QuizMode,
+  RedlineStrictMode,
   Theme,
   UserAnswers,
+  WeightingMode,
 } from './types/election';
 import { DisclaimerBanner } from './components/DisclaimerBanner';
 import { Header } from './components/Header';
@@ -24,46 +35,16 @@ import { PrioritiesView } from './components/PrioritiesView';
 import { ResultsView } from './components/ResultsView';
 import { MethodologyView } from './components/MethodologyView';
 
-const STORAGE_KEY = 'boussole-2027-state-v2.1';
-
 const themes = themesData as Theme[];
 const questions = questionsData as Question[];
 const candidates = candidatesData as Candidate[];
 const positions = positionsData as CandidatePosition[];
 
-interface PersistedState {
-  answers: UserAnswers;
-  questionWeights: QuestionWeights;
-}
-
-function isImportance(value: unknown): value is QuestionImportance {
-  return value === 'normal' || value === 'priority' || value === 'redline';
-}
-
-function loadPersistedState(): PersistedState {
+function getSafeLocalStorage(): Storage | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { answers: {}, questionWeights: {} };
-    const parsed = JSON.parse(raw) as Partial<PersistedState>;
-    const validAnswers: UserAnswers = {};
-    if (parsed.answers && typeof parsed.answers === 'object') {
-      for (const [k, v] of Object.entries(parsed.answers)) {
-        if (v === null || isValidScore(v)) {
-          validAnswers[k] = v;
-        }
-      }
-    }
-    const validWeights: QuestionWeights = {};
-    if (parsed.questionWeights && typeof parsed.questionWeights === 'object') {
-      for (const [k, v] of Object.entries(parsed.questionWeights)) {
-        if (isImportance(v) && v !== 'normal') {
-          validWeights[k] = v;
-        }
-      }
-    }
-    return { answers: validAnswers, questionWeights: validWeights };
+    return typeof window !== 'undefined' ? window.localStorage : null;
   } catch {
-    return { answers: {}, questionWeights: {} };
+    return null;
   }
 }
 
@@ -76,34 +57,103 @@ const VIEW_TITLES: Record<AppView, string> = {
 };
 
 export function App() {
-  const initial = useMemo(() => loadPersistedState(), []);
+  const restoredSession = useMemo(() => loadOptInSession(getSafeLocalStorage()), []);
+
   const [view, setView] = useState<AppView>('home');
+  const [quizMode, setQuizMode] = useState<QuizMode>(restoredSession?.quizMode ?? 'express');
+  const [extendedFromExpress, setExtendedFromExpress] = useState<boolean>(
+    restoredSession?.extendedFromExpress ?? false,
+  );
+  const [sessionSeed, setSessionSeed] = useState<number>(
+    () => restoredSession?.sessionSeed ?? createSessionSeed(),
+  );
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [answers, setAnswers] = useState<UserAnswers>(initial.answers);
-  const [questionWeights, setQuestionWeights] = useState<QuestionWeights>(initial.questionWeights);
+  const [answers, setAnswers] = useState<UserAnswers>(restoredSession?.answers ?? {});
+  const [questionWeights, setQuestionWeights] = useState<QuestionWeights>(
+    restoredSession?.questionWeights ?? {},
+  );
+  const [excludeHistoricalPre2025, setExcludeHistoricalPre2025] = useState<boolean>(
+    restoredSession?.excludeHistoricalPre2025 ?? false,
+  );
+  const [redlineStrictMode, setRedlineStrictMode] = useState<RedlineStrictMode>(
+    restoredSession?.redlineStrictMode ?? 'strict',
+  );
+  const [weightingMode, setWeightingMode] = useState<WeightingMode>(
+    restoredSession?.weightingMode ?? 'theme-equal',
+  );
+  const [persistOptIn, setPersistOptIn] = useState<boolean>(restoredSession !== null);
 
   useEffect(() => {
     document.title = VIEW_TITLES[view];
   }, [view]);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({ answers, questionWeights }),
-      );
-    } catch {
-      // Ignorer si stockage local indisponible (navigation privée stricte)
-    }
-  }, [answers, questionWeights]);
+    if (!persistOptIn) return;
+    saveOptInSession(getSafeLocalStorage(), {
+      quizMode,
+      extendedFromExpress,
+      sessionSeed,
+      answers,
+      questionWeights,
+      excludeHistoricalPre2025,
+      redlineStrictMode,
+      weightingMode,
+    });
+  }, [
+    persistOptIn,
+    quizMode,
+    extendedFromExpress,
+    sessionSeed,
+    answers,
+    questionWeights,
+    excludeHistoricalPre2025,
+    redlineStrictMode,
+    weightingMode,
+  ]);
 
-  const answeredCount = useMemo(
+  const hasExpressMetadata = useMemo(
+    () => questions.some((q) => q.inExpressMode === true),
+    [],
+  );
+
+  const expressQuestions = useMemo(
+    () => (hasExpressMetadata ? questions.filter((q) => q.inExpressMode === true) : questions),
+    [hasExpressMetadata],
+  );
+
+  const expressCount = expressQuestions.length;
+  const complementaryCount = hasExpressMetadata
+    ? Math.max(0, questions.length - expressCount)
+    : 0;
+
+  const activeQuestions = useMemo(
+    () => (quizMode === 'express' ? expressQuestions : questions),
+    [quizMode, expressQuestions],
+  );
+
+  const questionQueue = useMemo(() => {
+    if (quizMode === 'express' && !hasExpressMetadata) {
+      return seededShuffle(questions, sessionSeed);
+    }
+    return buildQuestionQueue(questions, quizMode, sessionSeed, extendedFromExpress);
+  }, [quizMode, hasExpressMetadata, sessionSeed, extendedFromExpress]);
+
+  const safeCurrentIndex = Math.min(
+    currentIndex,
+    Math.max(0, questionQueue.length - 1),
+  );
+
+  const answeredInActiveMode = useMemo(
+    () => activeQuestions.filter((q) => isValidScore(answers[q.id] ?? null)).length,
+    [activeQuestions, answers],
+  );
+
+  const hasAnyUserData = useMemo(
     () =>
-      questions.filter((q) => {
-        const val = answers[q.id];
-        return val !== undefined && val !== null;
-      }).length,
-    [answers],
+      persistOptIn ||
+      Object.keys(answers).length > 0 ||
+      Object.keys(questionWeights).length > 0,
+    [persistOptIn, answers, questionWeights],
   );
 
   const results = useMemo(
@@ -111,12 +161,24 @@ export function App() {
       calculateResults(
         candidates,
         themes,
-        questions,
+        activeQuestions,
         positions,
         answers,
         questionWeights,
+        {
+          redlineStrictMode,
+          weightingMode,
+          excludeHistoricalPre2025,
+        },
       ),
-    [answers, questionWeights],
+    [
+      activeQuestions,
+      answers,
+      questionWeights,
+      redlineStrictMode,
+      weightingMode,
+      excludeHistoricalPre2025,
+    ],
   );
 
   const navigate = (nextView: AppView) => {
@@ -143,11 +205,57 @@ export function App() {
     });
   };
 
-  const handleReset = () => {
+  const handleTogglePersistOptIn = (checked: boolean) => {
+    setPersistOptIn(checked);
+    const storage = getSafeLocalStorage();
+    if (!checked) {
+      clearOptInSession(storage);
+    } else {
+      saveOptInSession(storage, {
+        quizMode,
+        extendedFromExpress,
+        sessionSeed,
+        answers,
+        questionWeights,
+        excludeHistoricalPre2025,
+        redlineStrictMode,
+        weightingMode,
+      });
+    }
+  };
+
+  const handleSelectQuizMode = (nextMode: QuizMode) => {
+    if (nextMode === quizMode) return;
+    setQuizMode(nextMode);
+    setExtendedFromExpress(false);
+    setCurrentIndex(0);
+  };
+
+  const handleExtendToFull = () => {
+    if (quizMode === 'full' || !hasExpressMetadata || complementaryCount === 0) {
+      navigate('quiz');
+      return;
+    }
+    setExtendedFromExpress(true);
+    setQuizMode('full');
+    setCurrentIndex(expressCount);
+    navigate('quiz');
+  };
+
+  const handleClearAllSession = () => {
+    clearOptInSession(getSafeLocalStorage());
+    setPersistOptIn(false);
     setAnswers({});
     setQuestionWeights({});
     setCurrentIndex(0);
-    navigate('quiz');
+    setExtendedFromExpress(false);
+    setExcludeHistoricalPre2025(false);
+    setRedlineStrictMode('strict');
+    setWeightingMode('theme-equal');
+    setSessionSeed(createSessionSeed());
+    if (view === 'results' || view === 'priorities') {
+      navigate('home');
+    }
   };
 
   return (
@@ -155,9 +263,13 @@ export function App() {
       <DisclaimerBanner />
       <Header
         currentView={view}
-        answeredCount={answeredCount}
-        totalQuestions={questions.length}
+        quizMode={quizMode}
+        answeredCount={answeredInActiveMode}
+        totalQuestions={activeQuestions.length}
+        persistOptIn={persistOptIn}
+        hasUserData={hasAnyUserData}
         onNavigate={navigate}
+        onClearSession={handleClearAllSession}
       />
 
       <main id="main-content" tabIndex={-1}>
@@ -166,8 +278,14 @@ export function App() {
             themes={themes}
             questions={questions}
             candidates={candidates}
-            answeredCount={answeredCount}
-            totalQuestions={questions.length}
+            positions={positions}
+            quizMode={quizMode}
+            expressCount={expressCount}
+            answeredCount={answeredInActiveMode}
+            totalActiveQuestions={activeQuestions.length}
+            persistOptIn={persistOptIn}
+            onSelectQuizMode={handleSelectQuizMode}
+            onTogglePersistOptIn={handleTogglePersistOptIn}
             onStartQuiz={() => navigate('quiz')}
             onViewResults={() => navigate('results')}
             onOpenMethodology={() => navigate('methodology')}
@@ -177,26 +295,32 @@ export function App() {
         {view === 'quiz' && (
           <QuestionnaireView
             themes={themes}
-            questions={questions}
-            currentIndex={currentIndex}
+            questions={questionQueue}
+            quizMode={quizMode}
+            complementaryCount={complementaryCount}
+            sessionSeed={sessionSeed}
+            currentIndex={safeCurrentIndex}
             answers={answers}
             questionWeights={questionWeights}
             onSelectAnswer={handleSelectAnswer}
             onSetImportance={handleSetQuestionImportance}
             onChangeIndex={setCurrentIndex}
+            onExtendToFull={handleExtendToFull}
             onFinishToPriorities={() => navigate('priorities')}
-            onReset={handleReset}
+            onViewResults={() => navigate('results')}
+            onReset={handleClearAllSession}
           />
         )}
 
         {view === 'priorities' && (
           <PrioritiesView
             themes={themes}
-            questions={questions}
+            questions={activeQuestions}
             answers={answers}
             questionWeights={questionWeights}
-            answeredCount={answeredCount}
-            totalQuestions={questions.length}
+            answeredCount={answeredInActiveMode}
+            totalQuestions={activeQuestions.length}
+            onSelectAnswer={handleSelectAnswer}
             onSetImportance={handleSetQuestionImportance}
             onBackToQuiz={() => navigate('quiz')}
             onShowResults={() => navigate('results')}
@@ -207,20 +331,35 @@ export function App() {
           <ResultsView
             results={results}
             themes={themes}
-            questions={questions}
+            questions={activeQuestions}
             candidates={candidates}
             positions={positions}
             userAnswers={answers}
             questionWeights={questionWeights}
+            quizMode={quizMode}
+            complementaryCount={complementaryCount}
+            redlineStrictMode={redlineStrictMode}
+            weightingMode={weightingMode}
+            excludeHistoricalPre2025={excludeHistoricalPre2025}
+            persistOptIn={persistOptIn}
+            onChangeRedlineStrictMode={setRedlineStrictMode}
+            onChangeWeightingMode={setWeightingMode}
+            onToggleExcludeHistoricalPre2025={setExcludeHistoricalPre2025}
+            onTogglePersistOptIn={handleTogglePersistOptIn}
+            onExtendToFull={handleExtendToFull}
             onEditPriorities={() => navigate('priorities')}
             onEditAnswers={() => navigate('quiz')}
-            onReset={handleReset}
+            onReset={handleClearAllSession}
           />
         )}
 
         {view === 'methodology' && (
           <MethodologyView
+            themes={themes}
+            questions={questions}
             candidates={candidates}
+            positions={positions}
+            expressCount={expressCount}
             onStartQuiz={() => navigate('quiz')}
           />
         )}

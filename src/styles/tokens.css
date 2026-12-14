@@ -35,6 +35,7 @@
   --color-disagree-strong-bg: #fee9e9;
   --color-info: #0063cb;
   --color-info-bg: #e8edff;
+  --color-band-range: #b9c8ff;
 
   /* Typographie géométrique ouverte (Public Sans, sans utiliser la police Marianne de l'État) */
   --font-sans: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

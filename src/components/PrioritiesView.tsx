@@ -1,12 +1,15 @@
+import { useMemo, useState } from 'react';
 import { isValidScore } from '../engine/scoring';
 import type {
+  NullableScore,
   Question,
   QuestionImportance,
   QuestionWeights,
+  ScoreValue,
   Theme,
   UserAnswers,
 } from '../types/election';
-import { SHORT_SCORE_LABELS } from '../types/election';
+import { SCORE_LABELS, SHORT_SCORE_LABELS } from '../types/election';
 
 interface PrioritiesViewProps {
   themes: Theme[];
@@ -15,14 +18,19 @@ interface PrioritiesViewProps {
   questionWeights: QuestionWeights;
   answeredCount: number;
   totalQuestions: number;
+  onSelectAnswer: (questionId: string, score: NullableScore) => void;
   onSetImportance: (questionId: string, importance: QuestionImportance) => void;
   onBackToQuiz: () => void;
   onShowResults: () => void;
 }
 
+type StatusFilter = 'all' | 'answered' | 'skipped' | 'weighted';
+
+const SCORE_CHOICES: ScoreValue[] = [-2, -1, 0, 1, 2];
+
 const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string }> = [
-  { value: 'normal', label: 'Standard' },
-  { value: 'priority', label: 'Priorité ×2' },
+  { value: 'normal', label: 'Standard ×1' },
+  { value: 'priority', label: 'Prioritaire ×2' },
   { value: 'redline', label: 'Ligne rouge' },
 ];
 
@@ -33,21 +41,67 @@ export function PrioritiesView({
   questionWeights,
   answeredCount,
   totalQuestions,
+  onSelectAnswer,
   onSetImportance,
   onBackToQuiz,
   onShowResults,
 }: PrioritiesViewProps) {
+  const [selectedThemeId, setSelectedThemeId] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
   const priorityCount = questions.filter((q) => questionWeights[q.id] === 'priority').length;
   const redlineCount = questions.filter((q) => questionWeights[q.id] === 'redline').length;
+
+  const filteredQuestions = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    return questions.filter((q) => {
+      if (selectedThemeId !== 'all' && q.themeId !== selectedThemeId) {
+        return false;
+      }
+
+      const userScore = answers[q.id] ?? null;
+      const isAnswered = isValidScore(userScore);
+      const importance: QuestionImportance = questionWeights[q.id] ?? 'normal';
+
+      if (statusFilter === 'answered' && !isAnswered) return false;
+      if (statusFilter === 'skipped' && isAnswered) return false;
+      if (statusFilter === 'weighted' && importance === 'normal') return false;
+
+      if (normalizedQuery !== '') {
+        const numberText = `p${q.number}`;
+        const matchesStatement = q.statement.toLowerCase().includes(normalizedQuery);
+        const matchesNumber =
+          String(q.number).includes(normalizedQuery) || numberText.includes(normalizedQuery);
+        if (!matchesStatement && !matchesNumber) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [questions, selectedThemeId, statusFilter, searchQuery, answers, questionWeights]);
+
+  const visibleThemes = useMemo(() => {
+    const base =
+      selectedThemeId === 'all' ? themes : themes.filter((t) => t.id === selectedThemeId);
+    return base.filter((t) => filteredQuestions.some((q) => q.themeId === t.id));
+  }, [themes, selectedThemeId, filteredQuestions]);
+
+  const hasActiveFilters =
+    selectedThemeId !== 'all' || statusFilter !== 'all' || searchQuery.trim() !== '';
 
   return (
     <section className="section">
       <div className="container">
-        <span className="hero__eyebrow">Pondération · {answeredCount}/{totalQuestions} réponses</span>
+        <span className="hero__eyebrow">
+          Révision &amp; Pondération · {answeredCount}/{totalQuestions} réponses
+        </span>
         <h1>Priorités &amp; Lignes rouges</h1>
         <p className="hero__lead">
-          Doublez le poids de vos mesures clés (<strong>×2</strong>) ou posez une{' '}
-          <strong>ligne rouge</strong> (alerte et relégation en cas de désaccord).
+          Modifiez directement n&apos;importe quelle réponse (<code>-2</code> à <code>+2</code> ou{' '}
+          <em>Passer</em>), doublez le poids de vos mesures clés (<strong>×2</strong>) ou posez une{' '}
+          <strong>ligne rouge</strong>.
         </p>
 
         <div className="priorities-summary" role="status">
@@ -57,78 +111,190 @@ export function PrioritiesView({
           <span className="badge badge--desaccord-fort">
             {redlineCount} ligne{redlineCount > 1 ? 's' : ''} rouge{redlineCount > 1 ? 's' : ''}
           </span>
+          <span className="badge badge--non-documente">
+            {filteredQuestions.length} / {questions.length} affichée
+            {filteredQuestions.length > 1 ? 's' : ''}
+          </span>
         </div>
 
-        <div className="priorities-axes">
-          {themes.map((theme, idx) => {
-            const themeQuestions = questions.filter((q) => q.themeId === theme.id);
-            return (
-              <section
-                key={theme.id}
-                className="priority-axis-block"
-                aria-labelledby={`axis-heading-${theme.id}`}
-              >
-                <h2 id={`axis-heading-${theme.id}`} className="priority-axis-block__title">
+        <div className="filters-bar priorities-filters" role="region" aria-label="Filtrer les propositions">
+          <div className="filter-field">
+            <label htmlFor="priorities-theme-filter">Axe thématique</label>
+            <select
+              id="priorities-theme-filter"
+              value={selectedThemeId}
+              onChange={(e) => setSelectedThemeId(e.target.value)}
+            >
+              <option value="all">Tous les axes ({themes.length})</option>
+              {themes.map((theme, idx) => (
+                <option key={theme.id} value={theme.id}>
                   Axe {idx + 1} · {theme.shortLabel}
-                </h2>
+                </option>
+              ))}
+            </select>
+          </div>
 
-                <ul className="priority-question-list">
-                  {themeQuestions.map((q) => {
-                    const userScore = answers[q.id] ?? null;
-                    const importance: QuestionImportance = questionWeights[q.id] ?? 'normal';
-                    const answerLabel = isValidScore(userScore)
-                      ? `${SHORT_SCORE_LABELS[userScore]} (${userScore > 0 ? `+${userScore}` : userScore})`
-                      : 'Passée';
+          <div className="filter-field">
+            <label htmlFor="priorities-status-filter">Statut</label>
+            <select
+              id="priorities-status-filter"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+            >
+              <option value="all">Toutes ({questions.length})</option>
+              <option value="answered">Répondues ({answeredCount})</option>
+              <option value="skipped">
+                Passées / Sans avis ({questions.length - answeredCount})
+              </option>
+              <option value="weighted">
+                Prioritaires &amp; Lignes rouges ({priorityCount + redlineCount})
+              </option>
+            </select>
+          </div>
 
-                    return (
-                      <li
-                        key={q.id}
-                        className={`priority-question-row priority-question-row--${importance}`}
-                      >
-                        <div className="priority-question-row__info">
-                          <span className="priority-question-row__statement">
-                            <strong>{q.number}.</strong> {q.statement}
-                          </span>
-                          <span className="priority-question-row__answer">
-                            Votre avis : <strong>{answerLabel}</strong>
-                          </span>
-                        </div>
+          <div className="filter-field filter-field--search">
+            <label htmlFor="priorities-search">Recherche rapide</label>
+            <input
+              id="priorities-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Mot-clé ou n° (ex. SMIC, 12)..."
+            />
+          </div>
 
-                        <div
-                          className="priority-segmented"
-                          role="radiogroup"
-                          aria-label={`Importance de la proposition ${q.number}`}
-                        >
-                          {IMPORTANCE_CHOICES.map((choice) => {
-                            const active = importance === choice.value;
-                            return (
-                              <button
-                                key={choice.value}
-                                type="button"
-                                role="radio"
-                                aria-checked={active}
-                                className={`priority-seg-btn priority-seg-btn--${choice.value} ${
-                                  active ? 'priority-seg-btn--active' : ''
-                                }`}
-                                onClick={() => onSetImportance(q.id, choice.value)}
-                              >
-                                {choice.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className="btn btn--tertiary btn--small"
+              onClick={() => {
+                setSelectedThemeId('all');
+                setStatusFilter('all');
+                setSearchQuery('');
+              }}
+            >
+              Réinitialiser filtres
+            </button>
+          )}
         </div>
+
+        {filteredQuestions.length === 0 ? (
+          <div className="callout">
+            <p className="callout__title">Aucune proposition ne correspond à ces filtres</p>
+            <p>Élargissez le filtre par axe, statut ou mot-clé pour afficher les questions.</p>
+          </div>
+        ) : (
+          <div className="priorities-axes">
+            {visibleThemes.map((theme) => {
+              const axisIndex = themes.findIndex((t) => t.id === theme.id);
+              const themeQuestions = filteredQuestions.filter((q) => q.themeId === theme.id);
+              return (
+                <section
+                  key={theme.id}
+                  className="priority-axis-block"
+                  aria-labelledby={`axis-heading-${theme.id}`}
+                >
+                  <h2 id={`axis-heading-${theme.id}`} className="priority-axis-block__title">
+                    Axe {axisIndex + 1} · {theme.shortLabel} ({themeQuestions.length})
+                  </h2>
+
+                  <ul className="priority-question-list">
+                    {themeQuestions.map((q) => {
+                      const userScore = answers[q.id] ?? null;
+                      const isAnswered = isValidScore(userScore);
+                      const importance: QuestionImportance = questionWeights[q.id] ?? 'normal';
+                      const answerLabel = isAnswered
+                        ? `${SHORT_SCORE_LABELS[userScore]} (${userScore > 0 ? `+${userScore}` : userScore})`
+                        : 'Passée / Sans avis';
+
+                      return (
+                        <li
+                          key={q.id}
+                          className={`priority-question-row priority-question-row--${importance}`}
+                        >
+                          <div className="priority-question-row__info">
+                            <span className="priority-question-row__statement">
+                              <strong>P{q.number}.</strong> {q.statement}
+                            </span>
+                            <span className="priority-question-row__answer">
+                              Position actuelle : <strong>{answerLabel}</strong>
+                            </span>
+                          </div>
+
+                          <div className="priority-question-row__controls">
+                            <div
+                              className="inline-scale-group"
+                              role="group"
+                              aria-label={`Réponse directe pour la proposition ${q.number}`}
+                            >
+                              {SCORE_CHOICES.map((scoreVal) => {
+                                const active = userScore === scoreVal;
+                                return (
+                                  <button
+                                    key={scoreVal}
+                                    type="button"
+                                    aria-pressed={active}
+                                    aria-label={`Proposition ${q.number} : ${SCORE_LABELS[scoreVal]}`}
+                                    title={SCORE_LABELS[scoreVal]}
+                                    className={`inline-scale-btn ${
+                                      active ? 'inline-scale-btn--active' : ''
+                                    }`}
+                                    onClick={() => onSelectAnswer(q.id, scoreVal)}
+                                  >
+                                    {scoreVal > 0 ? `+${scoreVal}` : scoreVal}
+                                  </button>
+                                );
+                              })}
+                              <button
+                                type="button"
+                                aria-pressed={!isAnswered}
+                                aria-label={`Proposition ${q.number} : Passer / Sans avis`}
+                                className={`inline-scale-btn inline-scale-btn--skip ${
+                                  !isAnswered ? 'inline-scale-btn--skip-active' : ''
+                                }`}
+                                onClick={() => onSelectAnswer(q.id, null)}
+                              >
+                                Passer
+                              </button>
+                            </div>
+
+                            <div
+                              className="priority-segmented"
+                              role="radiogroup"
+                              aria-label={`Importance de la proposition ${q.number}`}
+                            >
+                              {IMPORTANCE_CHOICES.map((choice) => {
+                                const active = importance === choice.value;
+                                return (
+                                  <button
+                                    key={choice.value}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={active}
+                                    className={`priority-seg-btn priority-seg-btn--${choice.value} ${
+                                      active ? 'priority-seg-btn--active' : ''
+                                    }`}
+                                    onClick={() => onSetImportance(q.id, choice.value)}
+                                  >
+                                    {choice.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        )}
 
         <div className="quiz-controls__nav priorities-footer-nav">
           <button type="button" className="btn btn--secondary" onClick={onBackToQuiz}>
-            ← Questions
+            ← Retour au questionnaire
           </button>
           <button
             type="button"

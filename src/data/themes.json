@@ -1,50 +1,62 @@
 [
   {
-    "id": "salaires-fiscalite-finances",
-    "label": "Salaires, fiscalité et finances publiques",
-    "shortLabel": "Salaires & Finances",
-    "description": "Revalorisation du SMIC, fiscalité des très hauts patrimoines, trajectoire de la dépense publique et impôts de production."
+    "id": "salaires-travail-emploi",
+    "label": "Salaires, travail & emploi",
+    "shortLabel": "Salaires & Emploi",
+    "description": "Revalorisation du SMIC, baisse de cotisations salariales, durée du travail, assurance chômage, Code du travail et gouvernance d'entreprise."
   },
   {
-    "id": "retraites-solidarites-sante",
-    "label": "Retraites, solidarités et système de santé",
-    "shortLabel": "Retraites & Santé",
-    "description": "Âge de départ à la retraite, pilier de capitalisation, contreparties du RSA, installation des médecins et financement hospitalier."
+    "id": "fiscalite-budget-entreprises",
+    "label": "Fiscalité, budget & entreprises",
+    "shortLabel": "Fiscalité & Budget",
+    "description": "Impôt sur la fortune, taxe sur les très hauts patrimoines, trajectoire budgétaire, effectifs publics, impôts de production et droits de succession."
   },
   {
-    "id": "ecole-education",
-    "label": "École et politiques éducatives",
-    "shortLabel": "École",
-    "description": "Uniforme obligatoire dans le public, carte scolaire et dispositifs de choix scolaire."
+    "id": "retraites-solidarites",
+    "label": "Retraites & solidarités",
+    "shortLabel": "Retraites & Solidarités",
+    "description": "Âge légal de départ à la retraite, pilier de capitalisation, minimum vieillesse, contreparties du RSA, autonomie des jeunes et aides sociales."
   },
   {
-    "id": "energie-agriculture-ecologie",
-    "label": "Énergie, agriculture et transition écologique",
-    "shortLabel": "Énergie & Écologie",
-    "description": "Construction de nouveaux réacteurs nucléaires, soutien aux énergies renouvelables, pesticides et Zones à Faibles Émissions (ZFE)."
+    "id": "sante-bioethique-societal",
+    "label": "Santé, bioéthique & droits sociétaux",
+    "shortLabel": "Santé & Sociétal",
+    "description": "Installation des médecins, moyens de l'hôpital public, tarification à l'activité (T2A), aide active à mourir, bioéthique, cannabis et protection des mineurs."
   },
   {
-    "id": "logement",
-    "label": "Logement",
-    "shortLabel": "Logement",
-    "description": "Quotas de logements sociaux (loi SRU) et encadrement des loyers dans les zones tendues."
+    "id": "ecole-superieur-recherche",
+    "label": "École, enseignement supérieur & recherche",
+    "shortLabel": "École & Supérieur",
+    "description": "Recrutement et salaires des enseignants, tenue unique, carte scolaire, chèque-éducation, enseignement privé sous contrat, Parcoursup et université."
   },
   {
-    "id": "immigration-nationalite",
-    "label": "Nationalité et politiques migratoires",
-    "shortLabel": "Immigration",
-    "description": "Droit du sol, régularisation des travailleurs dans les métiers en tension et accès aux aides sociales."
+    "id": "energie-climat-agriculture",
+    "label": "Énergie, climat & agriculture",
+    "shortLabel": "Énergie & Climat",
+    "description": "Nouveaux réacteurs nucléaires, énergies renouvelables, marché européen de l'électricité, pesticides, conditionnalité PAC et Zones à Faibles Émissions (ZFE)."
   },
   {
-    "id": "justice-police-institutions",
-    "label": "Justice pénale, police et institutions démocratiques",
+    "id": "logement-transports-amenagement",
+    "label": "Logement, transports & aménagement / Outre-mer",
+    "shortLabel": "Logement & Territoires",
+    "description": "Quotas SRU, encadrement des loyers, Zéro Artificialisation Nette (ZAN), DPE, construction publique, autoroutes, ferroviaire et statuts des Outre-mer."
+  },
+  {
+    "id": "immigration-nationalite-laicite",
+    "label": "Immigration, nationalité & laïcité",
+    "shortLabel": "Immigration & Laïcité",
+    "description": "Droit du sol, régularisation par le travail, priorité nationale, délai de carence, Aide Médicale d'État (AME), regroupement familial et loi de 1905."
+  },
+  {
+    "id": "justice-securite-institutions",
+    "label": "Justice, sécurité & institutions démocratiques",
     "shortLabel": "Justice & Institutions",
-    "description": "Peines planchers automatiques, contrôle et moyens du maintien de l'ordre (IGPN, LBD) et Référendum d'Initiative Citoyenne (RIC)."
+    "description": "Peines planchers, justice des mineurs, places de prison, contrôle indépendant des forces de l'ordre, LBD, RIC, proportionnelle et réforme constitutionnelle."
   },
   {
-    "id": "europe-otan-ukraine",
-    "label": "Intégration européenne, OTAN et guerre en Ukraine",
-    "shortLabel": "Europe & Défense",
-    "description": "Approfondissement de l'intégration européenne, maintien dans le commandement intégré de l'OTAN et soutien militaire à l'Ukraine."
+    "id": "europe-defense-diplomatie",
+    "label": "Union européenne, défense & diplomatie internationale",
+    "shortLabel": "Europe & Diplomatie",
+    "description": "Fédéralisme et emprunt commun européens, défense européenne, OTAN, soutien à l'Ukraine, budget militaire, Proche-Orient et clauses commerciales."
   }
 ]

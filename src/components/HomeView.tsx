@@ -1,12 +1,25 @@
-import type { Candidate, Question, Theme } from '../types/election';
+import { isValidScore } from '../engine/scoring';
+import type {
+  Candidate,
+  CandidatePosition,
+  Question,
+  QuizMode,
+  Theme,
+} from '../types/election';
 import { CandidateAvatar } from './CandidateAvatar';
 
 interface HomeViewProps {
   themes: Theme[];
   questions: Question[];
   candidates: Candidate[];
+  positions: CandidatePosition[];
+  quizMode: QuizMode;
+  expressCount: number;
   answeredCount: number;
-  totalQuestions: number;
+  totalActiveQuestions: number;
+  persistOptIn: boolean;
+  onSelectQuizMode: (mode: QuizMode) => void;
+  onTogglePersistOptIn: (checked: boolean) => void;
   onStartQuiz: () => void;
   onViewResults: () => void;
   onOpenMethodology: () => void;
@@ -16,66 +29,158 @@ export function HomeView({
   themes,
   questions,
   candidates,
+  positions,
+  quizMode,
+  expressCount,
   answeredCount,
-  totalQuestions,
+  totalActiveQuestions,
+  persistOptIn,
+  onSelectQuizMode,
+  onTogglePersistOptIn,
   onStartQuiz,
   onViewResults,
   onOpenMethodology,
 }: HomeViewProps) {
+  const documentedPositionsCount = positions.filter((p) => isValidScore(p.score)).length;
+  const fullCount = questions.length;
+  const hasSeparateExpress = expressCount > 0 && expressCount < fullCount;
+
   return (
     <>
       <section className="hero">
         <div className="container">
-          <span className="hero__eyebrow">Présidentielle 2027 · Données au 13 déc. 2026</span>
+          <span className="hero__eyebrow">Présidentielle 2027 · Corpus arrêté au 13 déc. 2026</span>
           <h1>Comparez vos convictions aux programmes 2027</h1>
           <p className="hero__lead">
-            <strong>24 propositions</strong> sourcées, <strong>{candidates.length} candidats</strong>
-            , priorités (×2) et lignes rouges. Calcul 100 % local dans votre navigateur.
+            <strong>{fullCount} propositions atomiques</strong> réparties sur{' '}
+            <strong>{themes.length} axes</strong>,{' '}
+            <strong>{candidates.length} candidatures</strong> documentées, priorités (×2) et lignes
+            rouges. Traitement 100 % local en mémoire vive dans votre navigateur.
           </p>
+
+          <fieldset className="mode-selector">
+            <legend className="mode-selector__legend">Choisissez votre parcours</legend>
+            <div className="mode-selector__grid">
+              <label
+                className={`mode-card ${quizMode === 'express' ? 'mode-card--selected' : ''}`}
+                htmlFor="mode-express"
+              >
+                <input
+                  id="mode-express"
+                  type="radio"
+                  name="quiz-mode"
+                  value="express"
+                  checked={quizMode === 'express'}
+                  onChange={() => onSelectQuizMode('express')}
+                  className="mode-card__input"
+                />
+                <span className="mode-card__body">
+                  <span className="mode-card__title">
+                    Mode Express ({expressCount} questions — ~5 min)
+                  </span>
+                  <span className="mode-card__desc">
+                    {hasSeparateExpress
+                      ? `Sélection équilibrée de ${expressCount} propositions clés sur ${themes.length} axes, prolongeable ensuite vers les ${fullCount} questions sans perdre vos réponses.`
+                      : `Parcours complet sur ${expressCount} propositions, avec ordre randomisé à chaque session.`}
+                  </span>
+                </span>
+              </label>
+
+              <label
+                className={`mode-card ${quizMode === 'full' ? 'mode-card--selected' : ''}`}
+                htmlFor="mode-full"
+              >
+                <input
+                  id="mode-full"
+                  type="radio"
+                  name="quiz-mode"
+                  value="full"
+                  checked={quizMode === 'full'}
+                  onChange={() => onSelectQuizMode('full')}
+                  className="mode-card__input"
+                />
+                <span className="mode-card__body">
+                  <span className="mode-card__title">
+                    Mode Approfondi ({fullCount} questions — ~15–20 min)
+                  </span>
+                  <span className="mode-card__desc">
+                    Couverture intégrale des {themes.length} axes thématiques, jalons de pause
+                    toutes les 25 questions et précision maximale sur la fourchette de concordance.
+                  </span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
 
           <div className="hero__actions">
             <button type="button" className="btn btn--primary" onClick={onStartQuiz}>
               {answeredCount > 0
-                ? `Reprendre (${answeredCount}/${totalQuestions})`
-                : 'Commencer le questionnaire'}
+                ? `Reprendre (${answeredCount}/${totalActiveQuestions})`
+                : `Commencer le mode ${quizMode === 'express' ? `Express (${expressCount})` : `Approfondi (${fullCount})`}`}
             </button>
             <div className="hero__actions-secondary">
               {answeredCount > 0 && (
                 <button type="button" className="btn btn--secondary" onClick={onViewResults}>
-                  Mes résultats
+                  Mes résultats ({answeredCount}/{totalActiveQuestions})
                 </button>
               )}
               <button type="button" className="btn btn--tertiary" onClick={onOpenMethodology}>
-                Méthodologie
+                Méthodologie &amp; Sources
               </button>
             </div>
           </div>
 
-          <div className="hero__stats" aria-label="Chiffres clés de la boussole">
+          <div className="privacy-optin-box" role="region" aria-label="Confidentialité de votre session">
+            <p className="privacy-optin-box__status">
+              <strong>Confidentialité par défaut :</strong> vos réponses et lignes rouges restent
+              exclusivement en mémoire vive (RAM) et disparaissent à la fermeture de l&apos;onglet (
+              <code>0</code> octet stocké sur disque, aucun cookie, aucune requête serveur).
+            </p>
+            <label className="privacy-optin-box__label" htmlFor="home-optin-storage">
+              <input
+                id="home-optin-storage"
+                type="checkbox"
+                checked={persistOptIn}
+                onChange={(e) => onTogglePersistOptIn(e.target.checked)}
+              />
+              <span>
+                Sauvegarder temporairement ma session sur cet appareil (24 h max — déconseillé sur
+                poste partagé)
+              </span>
+            </label>
+          </div>
+
+          <div className="hero__stats" aria-label="Chiffres clés du corpus">
             <div className="stat-card">
-              <span className="stat-card__value">24</span>
-              <span className="stat-card__label">Propositions ({themes.length} axes)</span>
+              <span className="stat-card__value">{fullCount}</span>
+              <span className="stat-card__label">
+                Propositions ({themes.length} axes · {expressCount} en Express)
+              </span>
             </div>
             <div className="stat-card">
-              <span className="stat-card__value">253</span>
-              <span className="stat-card__label">Sources primaires</span>
+              <span className="stat-card__value">{documentedPositionsCount}</span>
+              <span className="stat-card__label">Positions documentées</span>
             </div>
             <div className="stat-card">
               <span className="stat-card__value">{candidates.length}</span>
-              <span className="stat-card__label">Candidatures</span>
+              <span className="stat-card__label">Candidatures suivies</span>
             </div>
             <div className="stat-card">
-              <span className="stat-card__value">0</span>
-              <span className="stat-card__label">Donnée collectée</span>
+              <span className="stat-card__value">{persistOptIn ? '24 h' : '0 octet'}</span>
+              <span className="stat-card__label">
+                {persistOptIn ? 'Opt-in temporaire actif' : 'Stocké par défaut (RAM)'}
+              </span>
             </div>
           </div>
 
           <div className="callout callout--alert callout--compact">
-            <p className="callout__title">Sources primaires &amp; cadre électoral</p>
+            <p className="callout__title">Sources vérifiables &amp; cadre électoral</p>
             <p>
-              Sources primaires arrêtées au <strong>13 décembre 2026</strong> (hors comparateurs
-              tiers). Liste officielle arrêtée par le Conseil constitutionnel en{' '}
-              <strong>mars 2027</strong>. Les positions absentes (<code>null</code>) sont exclues.
+              Sources officielles et parlementaires vérifiables, classées par niveau de preuve,
+              arrêtées au <strong>13 décembre 2026</strong> (hors comparateurs tiers). La liste
+              officielle des candidatures sera arrêtée par le Conseil constitutionnel en{' '}
+              <strong>mars 2027</strong>. Les positions non documentées (<code>null</code>) sont
+              prises en compte de manière transparente via une fourchette d&apos;incertitude.
             </p>
           </div>
         </div>
@@ -86,18 +191,23 @@ export function HomeView({
           <div className="section-head">
             <h2>Les {themes.length} axes du questionnaire</h2>
             <p className="section-head__sub">
-              Fiche pédagogique neutre et pondération individuelle sur chaque proposition.
+              Contexte factuel daté, arguments symétriques en ordre randomisé et pondération
+              individuelle sur chaque proposition.
             </p>
           </div>
           <ul className="themes-grid">
             {themes.map((theme, index) => {
               const count = questions.filter((q) => q.themeId === theme.id).length;
+              const expCount = questions.filter(
+                (q) => q.themeId === theme.id && q.inExpressMode === true,
+              ).length;
               return (
                 <li key={theme.id} className="theme-tile">
                   <div className="theme-tile__head">
                     <span className="theme-tile__meta">Axe {index + 1}</span>
                     <span className="theme-tile__count">
                       {count} mesure{count > 1 ? 's' : ''}
+                      {expCount > 0 ? ` (${expCount} Express)` : ''}
                     </span>
                   </div>
                   <h3>{theme.label}</h3>
@@ -112,11 +222,19 @@ export function HomeView({
       <section className="section section--alt">
         <div className="container">
           <div className="section-head">
-            <h2>{candidates.length} candidatures incluses</h2>
+            <h2>{candidates.length} candidatures incluses au 13 décembre 2026</h2>
             <p className="section-head__sub">
-              Classées de gauche à droite, selon les programmes publiés au 13 décembre 2026.
+              Panel établi selon un protocole d&apos;inclusion public (sans seuil de sondage a
+              posteriori), en attente de la liste officielle du Conseil constitutionnel en mars 2027.
             </p>
           </div>
+
+          <p className="external-link-notice">
+            Les liens externes ci-dessous quittent Boussole 2027 (<code>no-referrer</code>) : les
+            sites cibles des campagnes peuvent journaliser votre visite ou déposer leurs propres
+            traceurs.
+          </p>
+
           <ul className="candidates-grid">
             {candidates.map((candidate) => (
               <li key={candidate.id} className="candidate-overview-card">
@@ -125,6 +243,7 @@ export function HomeView({
                   <div className="candidate-overview-card__titles">
                     <h3 className="candidate-overview-card__name">{candidate.name}</h3>
                     <span className="candidate-overview-card__party">{candidate.party}</span>
+                    <span className="candidate-overview-card__family">{candidate.family}</span>
                   </div>
                 </div>
                 <span className="candidate-overview-card__status">{candidate.programStatus}</span>
@@ -135,6 +254,7 @@ export function HomeView({
                   href={candidate.mainSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
                   className="position-card__source-link candidate-overview-card__source"
                 >
                   {candidate.mainSourceLabel} ↗

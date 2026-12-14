@@ -8,242 +8,203 @@
 
 [![En ligne](https://img.shields.io/badge/En%20ligne-boussole2027.robinjallade.com-000091?style=for-the-badge&logo=googlechrome&logoColor=white)](https://boussole2027.robinjallade.com)
 [![Statut](https://img.shields.io/badge/Initiative-Non%20officielle-E1000F?style=for-the-badge)](#avertissement-et-indépendance)
-[![Données](https://img.shields.io/badge/Sources%20primaires-13%20d%C3%A9c.%202026-18753C?style=for-the-badge)](#panel-des-12-candidatures--sources-primaires)
+[![Corpus](https://img.shields.io/badge/Corpus%20vérifiable-13%20déc.%202026-18753C?style=for-the-badge)](#panel-des-12-candidatures--hiérarchie-des-sources)
 
 ![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Vitest](https://img.shields.io/badge/Tests-13%2F13%20Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Confidentialité](https://img.shields.io/badge/Vie%20priv%C3%A9e-100%25%20local%20%C2%B7%200%20traceur-0063CB?style=flat-square)
-![Accessibilité](https://img.shields.io/badge/Accessibilit%C3%A9-RGAA%20AA%2B-000091?style=flat-square)
+![Vitest](https://img.shields.io/badge/Tests-25%2F25%20Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Confidentialité](https://img.shields.io/badge/Vie%20privée-RAM%20par%20défaut%20·%200%20traceur-0063CB?style=flat-square)
+![Accessibilité](https://img.shields.io/badge/Accessibilité-RGAA%20AA%2B-000091?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-ARM64%20%2F%20x86__64-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-[Accéder à l'application](https://boussole2027.robinjallade.com) · [Méthodologie complète](#méthodologie-de-calcul) · [Les 24 propositions](#structure-du-questionnaire-8-axes--24-propositions) · [Sources primaires](#panel-des-12-candidatures--sources-primaires) · [Signaler une erreur](https://github.com/shotoly/boussole-presidentielle-2027/issues)
+[Accéder à l'application](https://boussole2027.robinjallade.com) · [Méthodologie de calcul](#méthodologie-de-calcul) · [10 axes & 100 propositions](#structure-du-questionnaire-10-axes--100-propositions) · [Sources & hiérarchie de preuve](#panel-des-12-candidatures--hiérarchie-des-sources) · [Gouvernance & rectification](CONTRIBUTING.md)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Avertissement et indépendance** — **Initiative citoyenne indépendante** : ce projet n'est affilié ni au Gouvernement français ni au Ministère de l'Intérieur. Il s'inspire de la sobriété et de l'accessibilité du design institutionnel sans utiliser aucun bloc-marque, police Marianne ni symbole officiel de l'État.
+> **Avertissement et indépendance** — **Initiative citoyenne indépendante** : ce projet n'est affilié ni au Gouvernement français, ni au Ministère de l'Intérieur, ni au Conseil constitutionnel. Il s'inspire de la sobriété et de l'accessibilité du design institutionnel sans utiliser aucun bloc-marque, police Marianne ni symbole officiel de l'État.
 >
-> Les positions reflètent exclusivement des **sources primaires arrêtées au 13 décembre 2026**. La liste officielle des candidats à l'élection présidentielle ne sera arrêtée par le Conseil constitutionnel qu'en **mars 2027** (au plus tard le 26 mars 2027, après clôture du recueil des 500 parrainages le 12 mars 2027).
+> Les positions s'appuient sur des **sources officielles et parlementaires vérifiables, classées par niveau de preuve**, arrêtées au **13 décembre 2026** (avec un plancher temporel dur à janvier 2022). La liste officielle des candidats à l'élection présidentielle ne sera arrêtée par le Conseil constitutionnel qu'en **mars 2027** (après clôture du recueil des 500 parrainages).
 
 ---
 
 ## Sommaire
 
-1. [Aperçu visuel (Desktop & Mobile)](#aperçu-visuel-desktop--mobile)
-2. [Chiffres clés](#chiffres-clés)
+1. [Chiffres clés du corpus](#chiffres-clés-du-corpus)
+2. [Parcours utilisateur & dispositifs anti-biais](#parcours-utilisateur--dispositifs-anti-biais)
 3. [Méthodologie de calcul](#méthodologie-de-calcul)
-   - [Échelle ordinale et distinction `0` vs `null`](#1-échelle-ordinale-et-distinction-stricte-0-vs-null)
-   - [Matrice d'accord symétrique 5×5](#2-matrice-daccord-symétrique-55)
-   - [Formule de score pondéré](#3-formule-de-score-pondéré)
-   - [Pondération individuelle et Veto Ligne rouge](#4-pondération-individuelle-2-et-veto-ligne-rouge)
-   - [Couverture dynamique & protection contre le *null-shielding*](#5-couverture-dynamique--protection-contre-le-null-shielding)
-   - [Pipeline de calcul](#6-pipeline-de-calcul)
-4. [Structure du questionnaire (8 axes · 24 propositions)](#structure-du-questionnaire-8-axes--24-propositions)
-5. [Panel des 12 candidatures & sources primaires](#panel-des-12-candidatures--sources-primaires)
-6. [Intégrité documentaire, limites & vie privée](#intégrité-documentaire-limites--vie-privée)
+   - [Échelle ordinale, `positionType` et désambiguïsation du `0`](#1-échelle-ordinale-positiontype-et-désambiguïsation-du-0)
+   - [Matrice d'accord 5×5 & métriques parallèles de sensibilité](#2-matrice-daccord-55--métriques-parallèles-de-sensibilité)
+   - [Estimateur prudent `adjustedProximity`, fourchette `[min, max]` & anti-null-shielding](#3-estimateur-prudent-adjustedproximity-fourchette-min-max--anti-null-shielding)
+   - [Équipondération des 10 axes, priorités (`×2`) et tri 3 strates des Lignes rouges](#4-équipondération-des-10-axes-priorités-2-et-tri-3-strates-des-lignes-rouges)
+   - [Paliers d'ex-æquo ancrés (`±5 pts`) & seuil de précision (`< 15` réponses)](#5-paliers-dex-æquo-ancrés-5-pts--seuil-de-précision--15-réponses)
+4. [Structure du questionnaire (10 axes · 100 propositions)](#structure-du-questionnaire-10-axes--100-propositions)
+5. [Panel des 12 candidatures & hiérarchie des sources](#panel-des-12-candidatures--hiérarchie-des-sources)
+6. [Confidentialité (RGPD / LIL), sécurité Nginx, LCEN & gouvernance](#confidentialité-rgpd--lil-sécurité-nginx-lcen--gouvernance)
 7. [Architecture, tests & déploiement](#architecture-tests--déploiement)
 
 ---
 
-## Aperçu visuel (Desktop & Mobile)
-
-### Interface Desktop (`1280×800`)
-
-| Accueil & chiffres clés | Classement & scores pondérés |
-| :---: | :---: |
-| ![Accueil Desktop Boussole 2027](docs/screenshots/desktop-accueil.png) | ![Résultats Desktop Boussole 2027](docs/screenshots/desktop-resultats.png) |
-
-### Interface Mobile minimaliste (`360×800` avec menu burger)
-
-| Menu burger | Questionnaire | Priorités & Lignes rouges | Résultats & détail par axe |
-| :---: | :---: | :---: | :---: |
-| ![Menu burger mobile](docs/screenshots/mobile-menu.png) | ![Questionnaire mobile](docs/screenshots/mobile-questionnaire.png) | ![Priorités et lignes rouges mobile](docs/screenshots/mobile-priorites.png) | ![Résultats mobile](docs/screenshots/mobile-resultats.png) |
-
----
-
-## Chiffres clés
+## Chiffres clés du corpus
 
 | Indicateur | Valeur | Détail |
 | :--- | :---: | :--- |
-| **Propositions atomiques** | **24** | Réparties sur **8 axes thématiques** distincts (Logement séparé d'Immigration) |
-| **Candidatures analysées** | **12** | Principales candidatures déclarées au **13 décembre 2026**, classées de gauche à droite |
-| **Positions primaires sourcées** | **253 / 288** | **87,8 %** de la matrice documentée ; **35** positions absentes codées `null` (exclues) |
-| **Fiches pédagogiques neutres** | **24 / 24** | Contexte factuel + arguments *Pour* / *Contre* symétriques (±15 % de longueur) |
-| **Données personnelles collectées** | **0** | Application 100 % statique, calcul local dans le navigateur (`localStorage`), zéro traceur |
-| **Tests automatisés** | **13 / 13** | Vérification mathématique (matrice 5×5, vétos, couverture) et intégrité des 253 URLs |
+| **Propositions atomiques** | **100** | Réparties équitablement sur **10 axes thématiques** (`10 × 10`), parité stricte des polarités (`43` / `43` / `14`) |
+| **Mode Express** | **30** | **3 propositions par axe** (`13` / `13` / `4`), documentées chez au moins `8/12` candidats et couvrant `>= 60 %` (`18/30` à `30/30`) de chaque candidat |
+| **Candidatures analysées** | **12** | Panel établi au **13 décembre 2026** selon un critère objectif public (bascule Conseil constitutionnel prévue en mars 2027) |
+| **Matrice des positions** | **701 / 1 200** | **701 positions documentées** (**58,4 %**) et **499 positions non documentées (`null`)** |
+| **Plancher temporel** | **`>= 2022-01`** | Zéro source antérieure à janvier 2022 ; distinction explicite `historical_2022_2024` avec option d'exclusion `< 2025` |
+| **Fiches pédagogiques neutres** | **100 / 100** | Contexte factuel visible + sources contextuelles datées + arguments *Pour* / *Contre* symétriques (`<= 15 %` d'écart) |
+| **Données collectées par défaut** | **0 octet** | État en **mémoire vive React (RAM)** uniquement ; zéro traceur, `access_log off;`, opt-in local explicite (24 h max) |
+| **Tests automatisés** | **25 / 25** | `17` tests moteur mathématique ([`scoring.test.ts`](src/engine/scoring.test.ts)) + `8` tests d'intégrité documentaire ([`corpus.test.ts`](src/engine/corpus.test.ts)) |
+
+---
+
+## Parcours utilisateur & dispositifs anti-biais
+
+- **Deux modes sans perte de données** :
+  - **Mode Express (30 questions — ~5 min)** : 3 mesures représentatives par axe, toutes documentées sur une large majorité du panel.
+  - **Mode Approfondi (100 questions — ~15–20 min)** : couverture intégrale des 10 axes.
+  - **Prolongation Express → 100 sans perte** : en fin de Mode Express ou depuis les résultats, l'utilisateur peut affiner son profil en enchaînant directement avec les **70 questions complémentaires** tout en conservant 100 % de ses réponses et pondérations existantes.
+- **Anti-biais cognitifs dans `QuestionnaireView`** :
+  - **Randomisation déterministe par `sessionSeed`** (générateur Mulberry32 + Fisher-Yates) évitant tout biais d'ordre thématique ou d'ancrage.
+  - **Jalons de respiration** toutes les **25 questions** en mode 100 (`25/100`, `50/100`, `75/100`) avec accès immédiat aux résultats partiels.
+  - **Contexte factuel directement visible** sous chaque énoncé avec références officielles datées (`help.contextSources`).
+  - **Alternance pseudo-aléatoire des encadrés *Pour* / *Contre*** par `(sessionSeed, question.id)`.
+- **Édition directe & filtres dans `PrioritiesView`** :
+  - Modification immédiate sur place de la réponse (`-2`..`+2` ou `Passer / Sans avis`) et du niveau d'importance (`Standard ×1`, `Prioritaire ×2`, `Ligne rouge`), avec filtres par axe thématique, par statut (*Répondues*, *Passées*, *Prioritaires & Lignes rouges*) et recherche textuelle.
+- **Comparateur transparent dans `ResultsView` & `ComparisonMatrix`** :
+  - Présentation sous forme d'**Indice de concordance déclarative** (sans podium exclusif sur 1–2 points), affichage du **profil comparatif sur les 10 axes**, filtre visuel des candidats (sans altérer les scores ni l'alerte de sensibilité du panel), et affichage complet dans la matrice des extraits `verbatimQuote`, justifications `codingRationale`, niveaux de preuve `sourceTier`, dates `sourceDate` et badges `< 2025`.
 
 ---
 
 ## Méthodologie de calcul
 
-Le moteur de calcul ([`src/engine/scoring.ts`](src/engine/scoring.ts)) a été conçu pour corriger les biais psychométriques classiques des boussoles électorales naïves (plancher artificiel des réponses neutres, absence de pénalité de franchissement de clivage, biais d'omission ou *null-shielding*).
+Le moteur de calcul ([`src/engine/scoring.ts`](src/engine/scoring.ts)) repose sur un modèle transparent conçu pour neutraliser les biais classiques des boussoles électorales (prime au silence ou *null-shielding*, ambiguïté des positions médianes dilatoires, écrasement des thèmes minoritaires).
 
-### 1. Échelle ordinale et distinction stricte `0` vs `null`
+### 1. Échelle ordinale, `positionType` et désambiguïsation du `0`
 
-Chaque proposition est évaluée sur une échelle ordinale à **5 modalités** + une option d'exclusion explicite :
+Chaque proposition est évaluée sur une échelle à **5 modalités** (`-2`, `-1`, `0`, `+1`, `+2`) plus l'exclusion explicite `null` (*Passer / Sans avis* ou position non documentée chez un candidat).
 
-| Code | Intitulé | Traitement dans le calcul |
-| :---: | :--- | :--- |
-| **`-2`** | Tout à fait opposé(e) | Inclus dans la matrice 5×5 |
-| **`-1`** | Plutôt opposé(e) | Inclus dans la matrice 5×5 |
-| **`0`** | Position intermédiaire / Nuancée | **Inclus** dans la matrice 5×5 (`100 %` d'accord avec `0`, `65 %` avec `±1`, `40 %` avec `±2`) |
-| **`+1`** | Plutôt favorable | Inclus dans la matrice 5×5 |
-| **`+2`** | Tout à fait favorable | Inclus dans la matrice 5×5 |
-| **`null`** | **Passer / Sans avis** *(ou mesure non documentée chez un candidat)* | **Exclu** du numérateur et du dénominateur (sans biais) |
+Chaque position documentée côté candidat porte en outre un attribut `positionType` :
+- **`standard`** : position programmatique ou vote explicite sur l'échelle `-2`..`+2`.
+- **`conditional_or_local`** : position dilatoire, conditionnée ou renvoyée à une expérimentation locale (`score: 0`).
+- **`radical_supersede`** : approbation directionnelle dépassée par une exigence plus radicale (obligatoirement codée au pôle directionnel `±2` afin de préserver la monotonie), ou rejet hors-système des **deux** pôles (`score: 0`).
 
-### 2. Matrice d'accord symétrique 5×5
+**Plafonnement du `0` ambigu** : lorsqu'un utilisateur répond `0` face à un candidat codé `0` avec `positionType === 'conditional_or_local'` ou `'radical_supersede'`, l'accord est plafonné à **`0.50`** au lieu de `1.00`, afin qu'une position dilatoire ou hors-système ne soit pas assimilée à un accord total avec un électeur modéré.
 
-Plutôt qu'une distance de Manhattan linéaire qui traite à égalité une nuance dans le même camp (`+1` vs `+2`) et un désaccord modéré, le moteur applique une **table de correspondance symétrique `AGREEMENT_MATRIX[u][s]`** qui pénalise franchement le franchissement de clivage (`u × s < 0`) tout en valorisant la proximité nuancée :
+### 2. Matrice d'accord 5×5 & métriques parallèles de sensibilité
 
 | Votre réponse \ Candidat | **`-2`** | **`-1`** | **`0`** | **`+1`** | **`+2`** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`-2`** *(Tout à fait opposé)* | **100 %** | 80 % | 40 % | 10 % | 0 % |
 | **`-1`** *(Plutôt opposé)* | 80 % | **100 %** | 65 % | 20 % | 10 % |
-| **`0`** *(Intermédiaire / Nuancé)* | 40 % | 65 % | **100 %** | 65 % | 40 % |
+| **`0`** *(Intermédiaire / Nuancé)* | 40 % | 65 % | **100 %*** | 65 % | 40 % |
 | **`+1`** *(Plutôt favorable)* | 10 % | 20 % | 65 % | **100 %** | 80 % |
 | **`+2`** *(Tout à fait favorable)* | 0 % | 10 % | 40 % | 80 % | **100 %** |
 
-**Propriétés clés de cette matrice :**
-- **Accord exact** (`u = s`, y compris `0` vs `0`) → **`100 %`** (`1.00`)
-- **Même camp à 1 cran** (`+2` vs `+1`, `-2` vs `-1`) → **`80 %`** (`0.80`)
-- **Modéré vs intermédiaire** (`±1` vs `0` ou `0` vs `±1`) → **`65 %`** (`0.65`) — évite une falaise artificielle contre les positions nuancées
-- **Tranché vs intermédiaire** (`±2` vs `0` ou `0` vs `±2`) → **`40 %`** (`0.40`)
-- **Franchissement de clivage léger** (`+1` vs `-1`) → **`20 %`** (`0.20`) — nettement inférieur à une nuance dans le même camp (`80 %`)
-- **Franchissement de clivage fort** (`±2` vs `∓1`) → **`10 %`** (`0.10`)
-- **Opposition frontale** (`+2` vs `-2`) → **`0 %`** (`0.00`)
+*\* Plafonné à **50 %** (`0.50`) si le `0` candidat est `conditional_or_local` ou `radical_supersede`.*
 
-### 3. Formule de score pondéré
+Pour détecter tout artefact lié au choix de la matrice 5×5, le moteur calcule simultanément deux métriques parallèles (`manhattanProximity` et `directionalProximity`) avec les mêmes pondérations et le même prior d'incertitude : si le candidat en tête ou la séquence du groupe de tête diverge entre ces trois métriques, un avertissement **`rankSensitivityWarning`** s'affiche automatiquement.
 
-Pour chaque candidat $c$, soit $Q_c = \{ q \mid u(q) \neq \text{null} \text{ et } s(c, q) \neq \text{null} \}$ l'ensemble des propositions effectivement comparables :
+### 3. Estimateur prudent `adjustedProximity`, fourchette `[min, max]` & anti-*null-shielding*
 
-$$\text{Score}(c) = 100 \times \frac{\sum_{q \in Q_c} w(q) \cdot \text{AGREEMENT\_MATRIX}[u(q)][s(c, q)]}{\sum_{q \in Q_c} w(q)}$$
+Un candidat peu documenté (`s === null` sur de nombreuses propositions) ne doit pas bénéficier d'un taux brut flatteur (*null-shielding*). Pour tout ensemble de questions $S$, soient $A(S)$ les questions répondues par l'utilisateur et $Q_c(S) \subseteq A(S)$ les questions documentées chez le candidat $c$, avec $\text{missingWeight}(S) = \text{answeredWeight}(S) - \text{comparedWeight}(S)$ :
 
-Où $w(q) \in \{1, 2\}$ est le poids choisi individuellement par l'utilisateur pour la proposition $q$. Le résultat est borné dans $[0\,\%, 100\,\%]$ et affiché arrondi à l'entier le plus proche.
+- **Indice brut (`rawProximity`)** : moyenne pondérée sur les seules positions documentées $Q_c(S)$.
+- **Indice prudent bayésien (`adjustedProximity`)** : applique un amortissement partiel **`MISSING_WEIGHT_PENALTY_FACTOR = 0.25`** du poids manquant $W_{\text{eff}} = 0{,}25 \times \text{missingWeight}(S)$ vers le prior **`PRIOR_UNDOCUMENTED = 0.35`** (`35 %`), plafonné à `rawProximity` (et borné par `proximityBand`, avec `c = weightedDynamicCoverageRate` et $W_{\text{eff}} = 0{,}25 \times (1 - c)$ sous pondération `theme-equal`) :
 
-### 4. Pondération individuelle (`×2`) et Veto Ligne rouge
+$$\text{adjustedProximity}(S) = \min\!\left(\text{rawProximity}(S),\; 100 \times \frac{\text{comparedWeight}(S) \cdot \frac{\text{rawProximity}(S)}{100} + 0{,}35 \times W_{\text{eff}}}{\text{comparedWeight}(S) + W_{\text{eff}}}\right)$$
 
-L'utilisateur peut attribuer à chaque proposition un niveau d'importance indépendant :
+- **Fourchette exacte (`proximityBand = [min %, max %]`)** : bornes exactes obtenues en supposant un accord de `0.0` (pire cas) ou `1.0` (meilleur cas) sur chaque position non documentée.
+- **Seuils de couverture pondérée (`weightedDynamicCoverageRate`)** :
+  - **`< 50 %`** de couverture dynamique pondérée (sauf si `≥ 25` mesures communes **et** `≥ 30 %` de couverture dynamique pondérée en parcours étendu, toujours soumis au prior `0.35`) **OU `< 5` mesures communes** → candidat isolé dans *« Données insuffisantes »*.
+  - **`< 75 %`** de couverture dynamique pondérée ou de couverture du corpus → avertissement visuel **`Couverture < 75 %`**.
 
-| Niveau | Poids `w(q)` | Comportement sur les résultats |
-| :--- | :---: | :--- |
-| **Standard** | `×1` | Pondération unitaire par défaut |
-| **Prioritaire** | `×2` | Double le poids de la mesure dans la moyenne pondérée |
-| **Ligne rouge** | `×2` | Déclenche une **alerte explicite** et (par défaut) **relègue le candidat** en bas du classement principal si une violation est détectée |
+### 4. Équipondération des 10 axes, priorités (`×2`) et tri 3 strates des Lignes rouges
 
-**Règles exactes du Veto Ligne rouge :**
-- **Violation déclenchée** si `u × s < 0` *(signes strictement opposés)* **OU** si `|u| === 2 && s === 0` *(conviction tranchée face à une position médiane)*.
-- **Position non documentée (`s === null`)** sur une ligne rouge : aucune pénalité inventée ; un badge neutre **`Ligne rouge non documentée`** informe explicitement l'utilisateur.
-- **Interrupteur réversible** : sur l'écran Résultats, une case à cocher activée par défaut (*« Reléguer les candidats enfreignant une ligne rouge »*) permet de basculer instantanément entre le classement avec veto et le classement brut par score.
+- **Agrégation par défaut (`theme-equal`)** : moyenne arithmétique sur tous les axes actifs (contenant au moins 1 réponse utilisateur). Un axe actif sans aucune position documentée chez un candidat y contribue à `35 %` (`100 × PRIOR_UNDOCUMENTED`, fourchette `[0 %, 100 %]`). Une bascule permet d'opter pour la moyenne directe par question (`question-weighted`).
+- **Pondération par question** : `Standard` (`×1`), `Prioritaire` (`×2`), `Ligne rouge` (`×2`).
+- **Tri en 3 strates des Lignes rouges** (`redlineStrictMode`) :
+  - **Mode `'strict'` (défaut)** : Strate `0` (aucune violation et toutes lignes rouges documentées) → Strate `1` (aucune violation connue mais au moins une ligne rouge non documentée : *« Ligne rouge non garantie — silence du candidat »*) → Strate `2` (au moins une violation explicite : $u \cdot s < 0$ ou $|u| = 2 \land s = 0$).
+  - **Mode `'documented-only'`** : seules les violations documentées relèguent le candidat.
+  - **Mode `'off'`** : désactive la relégation tout en conservant le poids `×2` et l'alerte visuelle.
 
-### 5. Couverture dynamique & protection contre le *null-shielding*
+### 5. Paliers d'ex-æquo ancrés (`±5 pts`) & seuil de précision (`< 15` réponses)
 
-Pour empêcher qu'un candidat peu documenté obtienne un classement flatteur sur un échantillon trop restreint (*null-shielding*), deux taux sont calculés et affichés côte à côte :
-1. **Couverture dynamique** : $\frac{|Q_c|}{|\{q \mid u(q) \neq \text{null}\}|}$ *(mesures communes sur les questions effectivement répondues par l'utilisateur)*.
-2. **Couverture du corpus primaire** : $\frac{\text{mesures documentées}(c)}{24}$.
-
-**Seuils de transparence :**
-- **Exclusion du podium (`Données insuffisantes`)** : si la couverture dynamique est **`< 50 %`** **OU** si le nombre de mesures communes est **`< 5`**, le candidat est isolé dans une section séparée hors du classement principal.
-- **Avertissement visuel (`Couverture < 75 %`)** : affiché dès que la couverture dynamique ou la couverture sur le corpus primaire est inférieure à **`75 %`** (ex. Raphaël Glucksmann et Gabriel Attal à `16/24` au 13/12/2026).
-
-### 6. Pipeline de calcul
-
-```mermaid
-flowchart LR
-    A["24 Propositions<br/>u(q) ∈ {-2,-1,0,+1,+2,null}"] --> B["Filtre comparabilité<br/>u(q) ≠ null et s(c,q) ≠ null"]
-    W["Importance par mesure<br/>Standard ×1 · Priorité ×2 · Ligne rouge"] --> C
-    B --> C["Matrice 5×5 pondérée<br/>AGREEMENT_MATRIX[u][s] × w(q)"]
-    C --> D{"Couverture dynamique<br/>≥ 50 % et ≥ 5 mesures ?"}
-    D -- "Non" --> E["Section séparée :<br/>Données insuffisantes"]
-    D -- "Oui" --> F{"Ligne rouge violée ?<br/>(u·s < 0 ou |u|=2 & s=0)"}
-    F -- "Oui (relégation ON)" --> G["Alerte + Relégation<br/>en bas du classement"]
-    F -- "Non" --> H["Classement principal<br/>+ Comparatif sourcé"]
-```
+- Les candidats classables sont regroupés en **paliers d'ex-æquo ancrés** (`TIE_BAND_POINTS = 5` points d'écart maximal par rapport au leader du palier, sans chaînage glissant), strictement partitionnés par strate de ligne rouge.
+- En deçà de **15 questions répondues**, un bandeau non masquable avertit l'utilisateur de la faible précision statistique de l'échantillon.
 
 ---
 
-## Structure du questionnaire (8 axes · 24 propositions)
+## Structure du questionnaire (10 axes · 100 propositions)
 
-Chaque proposition est **atomique** (un seul levier d'action clair par question) et accompagnée d'un accordéon natif **`Comprendre cette mesure`** (fermé par défaut) contenant :
-- un **contexte factuel** sur l'état du droit en France fin 2026 ;
-- un argument **Pour** et un argument **Contre**, rédigés sur un ton neutre (*« Ses partisans estiment… »* / *« Ses opposants soulignent… »*) avec une **longueur symétrique (±15 %)**.
+Chaque proposition est **atomique** (un seul levier opérationnel par question) et comporte un barème de codage explicite (`codingRubric`), un contexte factuel sourcé (`help.context`, `help.contextSources`) et deux arguments symétriques (`help.pro`, `help.con`).
 
-| # | Axe thématique | Mesures | Thèmes couverts |
-| :---: | :--- | :---: | :--- |
-| **1** | **Salaires, fiscalité et finances publiques** | 4 | SMIC à 1 600 € nets, impôt sur les très hauts patrimoines, baisse de 100 Md€ de dépense publique / fonctionnaires, impôts de production (CVAE/C3S/CFE) |
-| **2** | **Retraites, solidarités et système de santé** | 5 | Abrogation réforme retraites 2023, pilier de capitalisation, contreparties du RSA, régulation de l'installation des médecins, hôpital public & fin de la T2A |
-| **3** | **École et politiques éducatives** | 2 | Uniforme obligatoire dans le public, suppression de la carte scolaire / chèque-éducation |
-| **4** | **Énergie, agriculture et transition écologique** | 4 | Nouveaux réacteurs nucléaires (EPR2/SMR), soutien public aux énergies renouvelables (éolien/solaire), interdiction pesticides & conditionnalité aides, suppression des ZFE |
-| **5** | **Logement** | 1 | Quotas de logements sociaux (loi SRU) et encadrement des loyers en zones tendues |
-| **6** | **Nationalité et politiques migratoires** | 3 | Droit du sol automatique, régularisation des travailleurs en métiers en tension, délai de carence / aides sociales non contributives |
-| **7** | **Justice pénale, police et institutions démocratiques** | 3 | Peines planchers automatiques, remplacement IGPN/IGGN & interdiction des LBD, Référendum d'Initiative Citoyenne (RIC) |
-| **8** | **Intégration européenne, OTAN et guerre en Ukraine** | 2 | Approfondissement de l'intégration européenne, maintien dans le commandement intégré de l'OTAN & soutien militaire à l'Ukraine |
-
-<details>
-<summary><strong>Afficher la liste complète des 24 propositions</strong></summary>
-
-1. Porter le SMIC à au moins 1 600 € nets par mois.
-2. Instaurer un impôt sur les très hauts patrimoines (type ISF ou taxe > 100 M€) — hors droits de succession.
-3. Réduire la dépense publique d'au moins 100 milliards d'euros sur le quinquennat en baissant le nombre de fonctionnaires.
-4. Supprimer ou réduire massivement les impôts de production des entreprises (CVAE, C3S, CFE).
-5. Abroger la réforme des retraites de 2023 pour revenir à un départ à 60 ou 62 ans.
-6. Introduire un pilier obligatoire ou incitatif de retraite par capitalisation.
-7. Conditionner le versement du RSA à des heures d'activité obligatoire.
-8. Réguler l'installation des médecins pour lutter contre les déserts médicaux.
-9. Augmenter massivement les moyens de l'hôpital public et sortir de la tarification à l'activité (T2A).
-10. Rendre l'uniforme obligatoire dans les écoles et collèges publics.
-11. Supprimer la carte scolaire ou instaurer un chèque-éducation.
-12. Construire de nouveaux réacteurs nucléaires (EPR2 / SMR) pour assurer l'avenir énergétique.
-13. Poursuivre le développement et le soutien public aux énergies renouvelables (éolien et solaire).
-14. Interdire immédiatement les pesticides les plus dangereux (glyphosate, néonicotinoïdes) et conditionner les aides agricoles à la transition écologique.
-15. Supprimer les Zones à Faibles Émissions (ZFE) dans les agglomérations.
-16. Imposer un quota de logements sociaux (loi SRU) et encadrer les loyers dans les zones tendues.
-17. Supprimer le droit du sol automatique pour l'acquisition de la nationalité française.
-18. Régulariser les travailleurs sans papiers exerçant dans les métiers en tension.
-19. Réserver les aides sociales non contributives aux Français ou imposer un délai de carence de 5 ans aux étrangers.
-20. Rétablir des peines planchers automatiques pour les délits et crimes.
-21. Remplacer l'IGPN/IGGN par une autorité indépendante et interdire les LBD en maintien de l'ordre.
-22. Instauration du Référendum d'Initiative Citoyenne (RIC) en toutes matières (législative ou constituante).
-23. Approfondir l'intégration européenne (fédéralisme, emprunt commun européen ou défense européenne intégrée).
-24. Maintenir la France dans le commandement intégré de l'OTAN et poursuivre le soutien militaire à l'Ukraine.
-
-</details>
+| # | Axe thématique | Total | Mode Express | Périmètre couvert |
+| :---: | :--- | :---: | :---: | :--- |
+| **1** | **Salaires, travail & emploi** | 10 | 3 | SMIC, cotisations salariales, temps de travail, assurance chômage, partage de la valeur, gouvernance d'entreprise |
+| **2** | **Fiscalité, budget & entreprises** | 10 | 3 | Impôt sur la fortune / très hauts patrimoines, dépense publique, fonctionnaires, impôts de production, droits de succession |
+| **3** | **Retraites & solidarités** | 10 | 3 | Âge de départ, réforme 2023, capitalisation, minimum vieillesse, contreparties du RSA, autonomie des jeunes |
+| **4** | **Santé, bioéthique & droits sociétaux** | 10 | 3 | Déserts médicaux, hôpital public & T2A, aide active à mourir, bioéthique, égalité F/H, cannabis, protection des mineurs |
+| **5** | **École, enseignement supérieur & recherche** | 10 | 3 | Revalorisation/recrutement enseignants, tenue unique, carte scolaire, chèque-éducation, privé sous contrat, Parcoursup, recherche |
+| **6** | **Énergie, climat & agriculture** | 10 | 3 | EPR2/SMR, ENR, marché européen de l'électricité, pesticides/néonicotinoïdes, conditionnalité PAC, ZFE, souveraineté alimentaire |
+| **7** | **Logement, transports & aménagement / Outre-mer** | 10 | 3 | Quotas SRU, encadrement des loyers, ZAN, DPE/rénovation, ferroviaire, autoroutes, Outre-mer |
+| **8** | **Immigration, nationalité & laïcité** | 10 | 3 | Droit du sol, régularisation métiers en tension, délai de carence, priorité nationale, AME, regroupement familial, loi de 1905 |
+| **9** | **Justice, sécurité & institutions démocratiques** | 10 | 3 | Peines planchers, justice des mineurs, places de prison, contrôle indépendant IGPN/IGGN, LBD, RIC, proportionnelle, institutions, IA |
+| **10** | **Union européenne, défense & diplomatie internationale** | 10 | 3 | Fédéralisme UE, emprunt commun, défense européenne, OTAN, Ukraine, budget défense, Proche-Orient, traités commerciaux |
 
 ---
 
-## Panel des 12 candidatures & sources primaires
+## Panel des 12 candidatures & hiérarchie des sources
 
-Toutes les positions, synthèses et URLs sont issues exclusivement du corpus primaire de référence [`docs/programmes-2027-primaires.md`](docs/programmes-2027-primaires.md) (programmes officiels de campagne, livrets PDF des partis et comptes rendus parlementaires Public Sénat / LCP), **sans aucun recours à des quiz ou comparateurs électoraux tiers**.
+Les positions proviennent exclusivement de **sources officielles et parlementaires vérifiables, classées par niveau de preuve (`SourceTier`)** :
 
-| Candidat(e) | Mouvement / Parti | Couverture primaire | Source primaire principale |
-| :--- | :--- | :---: | :--- |
-| **Nathalie Arthaud** | Lutte ouvrière (LO) | `24/24` (100 %) | [Brochure de campagne Lutte ouvrière (mai 2026)](https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf) |
-| **Jean-Luc Mélenchon** | La France insoumise (coalition Les Écologistes) | `24/24` (100 %) | [Programme officiel Mélenchon 2027 — Accords de coalition](https://melenchon2027.fr/programme/les-accords-de-coalition/) |
-| **Fabien Roussel** | Parti communiste français (PCF) | `22/24` (92 %) | [Site officiel Fabien Roussel 2027 — Nos propositions](https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions) |
-| **Raphaël Glucksmann** | Place publique (Primaire social-démocrate) | `16/24` (67 %) ⚠️ | [Projet Place publique — Acte 1 (PDF)](https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf) |
-| **Dominique de Villepin** | La France humaniste | `18/24` (75 %) | [La France humaniste — Réussir à nouveau](https://lafrancehumaniste.fr/programme/reussir-a-nouveau/) |
-| **Gabriel Attal** | Renaissance | `16/24` (67 %) ⚠️ | [Programme officiel Gabriel Attal 2027](https://attalpresident.fr/programme/publics) |
-| **Édouard Philippe** | Horizons | `22/24` (92 %) | [Avec Édouard 2027 — Le programme](https://www.edouardphilippe.fr/programme) |
-| **David Lisnard** | Nouvelle Énergie | `22/24` (92 %) | [Nouvelle Énergie — Le programme pour 2027](https://www.unenouvelleenergie.fr/notre-programme/) |
-| **Bruno Retailleau** | Les Républicains (LR) | `23/24` (96 %) | [Site officiel Les Républicains — Bruno Retailleau](https://republicains.fr/actualites/2026/05/31/ma-candidature-ira-jusquau-bout/) |
-| **Nicolas Dupont-Aignan** | Debout la France (DLF) | `24/24` (100 %) | [Projet officiel Debout la France — Économie et Travail](https://www.debout-la-france.fr/projet/economie-travail/) |
-| **Marine Le Pen** | Rassemblement national (RN) | `20/24` (83 %) | [Rassemblement National — Livret Entreprise](https://rassemblementnational.fr/documents/WEB-GRN-LIVRET-ENTREPRISE.pdf) |
-| **Éric Zemmour** | Reconquête (REC) | `22/24` (92 %) | [Site officiel Reconquête](https://www.parti-reconquete.fr/) |
+1. `primary_campaign_2027` — Programme officiel publié pour la présidentielle 2027, site officiel de campagne, accord de coalition ou livret thématique 2025–2026.
+2. `primary_official_speech_or_bill` — Discours officiel daté, tribune signée, proposition de loi ou amendement déposé (2025–2026).
+3. `party_platform_or_history` — Programme national de référence du parti du candidat non démenti par la candidature 2027.
+4. `historical_2022_2024` — Programme ou vote parlementaire `2022-01` à `2024-12` non démenti depuis (signalé par un badge daté et excluable d'un clic dans les résultats).
+5. `secondary_parliamentary_media` — Compte rendu ou média parlementaire institutionnel (Public Sénat, LCP, Assemblée nationale, Sénat) daté `>= 2025-01`.
 
-> ⚠️ Les candidatures sous le seuil de `75 %` de couverture primaire affichent automatiquement un badge **`Couverture < 75 %`** dans l'interface.
-> Les portraits des 12 candidats sont hébergés localement dans [`public/candidates/`](public/candidates/) (zéro appel réseau tiers) sous licences libres Wikimedia Commons ; les crédits détaillés et liens vers chaque fiche sont listés dans [`src/data/candidates.json`](src/data/candidates.json) et dans la vue *Méthodologie & Sources*.
+Sont **strictement exclues** et rejetées automatiquement par les tests : toute source antérieure à `2022-01`, toute fédération locale (`fedeXX.*`), toute pétition militante isolée (`/petition/`), et tout quiz ou comparateur électoral tiers.
+
+| Candidat(e) | Mouvement / Parti | Famille | Couverture (100) | Express (30) | Source principale |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **Nathalie Arthaud** | Lutte ouvrière (LO) | Extrême gauche | `63/100` (63 %) ⚠️ | `25/30` | [Brochure de campagne Lutte ouvrière (mai 2026)](https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf) |
+| **Jean-Luc Mélenchon** | La France insoumise (coalition Les Écologistes) | Gauche radicale & écologiste | `81/100` (81 %) | `29/30` | [Programme officiel Mélenchon 2027 — Accords de coalition](https://melenchon2027.fr/programme/les-accords-de-coalition/) |
+| **Fabien Roussel** | Parti communiste français (PCF) | Gauche communiste | `61/100` (61 %) ⚠️ | `26/30` | [Site officiel Fabien Roussel 2027 — Nos propositions](https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions) |
+| **Raphaël Glucksmann** | Place publique (Primaire social-démocrate) | Gauche sociale-démocrate | `54/100` (54 %) ⚠️ | `21/30` | [Projet Place publique — Acte 1 (PDF)](https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf) |
+| **Dominique de Villepin** | La France humaniste | Centre humaniste | `43/100` (43 %) ⚠️ | `22/30` | [La France humaniste — Réussir à nouveau](https://lafrancehumaniste.fr/programme/reussir-a-nouveau/) |
+| **Gabriel Attal** | Renaissance | Centre libéral | `52/100` (52 %) ⚠️ | `21/30` | [Programme officiel Gabriel Attal 2027](https://attalpresident.fr/programme/publics) |
+| **Édouard Philippe** | Horizons | Centre droit | `58/100` (58 %) ⚠️ | `28/30` | [Avec Édouard 2027 — Le programme](https://www.edouardphilippe.fr/programme) |
+| **David Lisnard** | Nouvelle Énergie | Droite libérale | `70/100` (70 %) ⚠️ | `28/30` | [Nouvelle Énergie — Le programme pour 2027](https://www.unenouvelleenergie.fr/notre-programme/) |
+| **Bruno Retailleau** | Les Républicains (LR) | Droite républicaine | `71/100` (71 %) ⚠️ | `30/30` | [Site officiel Les Républicains — Bruno Retailleau](https://republicains.fr/actualites/2026/05/31/ma-candidature-ira-jusquau-bout/) |
+| **Nicolas Dupont-Aignan** | Debout la France (DLF) | Droite souverainiste | `53/100` (53 %) ⚠️ | `23/30` | [Projet officiel Debout la France — Économie et Travail](https://www.debout-la-france.fr/projet/economie-travail/) |
+| **Marine Le Pen** | Rassemblement national (RN) | Droite nationale | `55/100` (55 %) ⚠️ | `21/30` | [Rassemblement National — Livret Entreprise](https://rassemblementnational.fr/documents/WEB-GRN-LIVRET-ENTREPRISE.pdf) |
+| **Éric Zemmour** | Reconquête (REC) | Droite identitaire | `40/100` (40 %) ⚠️ | `18/30` | [Site officiel Reconquête](https://www.parti-reconquete.fr/) |
+
+> ⚠️ Toute candidature dont la couverture pondérée ou la couverture du corpus actif est inférieure à `75 %` affiche automatiquement un avertissement **`Couverture < 75 %`** dans l'interface.
+> Les 12 portraits sont hébergés localement dans [`public/candidates/`](public/candidates/) sous licences libres Wikimedia Commons, avec mention de l'auteur et de l'année de prise de vue (`photoYear`).
 
 ---
 
-## Intégrité documentaire, limites & vie privée
+## Confidentialité (RGPD / LIL), sécurité Nginx, LCEN & gouvernance
 
-- **Limites d'un codage citoyen indépendant** : ce protocole s'inspire des approches académiques (CEVIPOF, Smartvote), mais le codage est réalisé de manière **indépendante** et **n'a pas été validé par les équipes de campagne**. Synthétiser une mesure sur une échelle à 5 niveaux implique un arbitrage documentaire (justifié par un extrait factuel et un lien cliquable sur chaque carte), et les programmes publiés fin 2026 peuvent évoluer d'ici mars 2027.
-- **Vérification automatisée des sources** : la suite de tests ([`src/engine/scoring.test.ts`](src/engine/scoring.test.ts)) vérifie à chaque build que **100 % des 253 `sourceUrl`** existent verbatim dans [`docs/programmes-2027-primaires.md`](docs/programmes-2027-primaires.md) et qu'**aucune URL** n'appartient à un comparateur ou quiz électoral tiers interdit.
-- **Vie privée & sobriété** : application 100 % statique, zéro base de données utilisateur, zéro cookie tiers, zéro outil d'analytics. Vos réponses, priorités et lignes rouges restent exclusivement dans le `localStorage` de votre navigateur et s'effacent en un clic.
-- **Signaler une erreur ou une mise à jour de programme** : [ouvrir une issue sur GitHub](https://github.com/shotoly/boussole-presidentielle-2027/issues) en joignant la source primaire correspondante.
+- **Mémoire vive (RAM) par défaut (RGPD art. 9 & LIL art. 82)** :
+  - Vos opinions politiques étant des données sensibles, **aucune donnée** n'est écrite dans `localStorage`, `sessionStorage`, `IndexedDB` ou `document.cookie` par défaut.
+  - Une option **opt-in explicite** (décochée par défaut) permet, si vous le souhaitez sur un appareil personnel, de sauvegarder temporairement la session pour **24 heures maximum** (`boussole-2027-optin-session-v3`, expiration automatique à l'ouverture).
+  - Un bouton permanent **« Effacer mes réponses maintenant »** dans l'en-tête (`Header`) purge immédiatement la mémoire vive et toute sauvegarde opt-in éventuelle.
+- **Durcissement serveur Nginx ([`nginx.conf`](nginx.conf))** :
+  - Journalisation HTTP désactivée (`access_log off;`) pour ne conserver aucune trace IP/horodatage des consultations.
+  - En-têtes de sécurité appliqués sur toutes les réponses (`server` et blocs `location`) : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, et `Content-Security-Policy` stricte (`default-src 'self'`, `script-src 'self'`, `connect-src 'none'`, `form-action 'none'`, `frame-ancestors 'none'`).
+  - Liens sortants vers les sites sources protégés par `rel="noopener noreferrer"` et `referrerPolicy="no-referrer"` avec avertissement de sortie vers un site tiers.
+- **Mentions légales LCEN ([`src/config/legal.ts`](src/config/legal.ts) & [`.env.example`](.env.example))** :
+  - Modale accessible *Mentions légales (LCEN) & Confidentialité (RGPD/LIL)* intégrée au pied de page, configurable au build via les variables `VITE_LEGAL_*` (avec support du régime éditeur personne physique non professionnelle de l'art. 6-III-2 LCEN).
+- **Signalement & droit de rectification ([`CONTRIBUTING.md`](CONTRIBUTING.md))** :
+  - Canal éditorial non nominatif par **e-mail** (`VITE_LEGAL_EDITORIAL_EMAIL`, sans compte GitHub requis) avec procédure contradictoire publique, délai d'examen défini et traçabilité dans [`docs/`](docs/).
 
 ---
 
@@ -253,20 +214,27 @@ Toutes les positions, synthèses et URLs sont issues exclusivement du corpus pri
 
 ```text
 ├── docs/
-│   ├── programmes-2027-primaires.md   # Source unique de vérité politique (au 13/12/2026)
-│   └── screenshots/                   # Captures Desktop & Mobile (V2.3)
+│   ├── programmes-2027-primaires.md   # Base source verbatim et URLs vérifiées (au 13/12/2026)
+│   ├── programmes-2027.md             # Synthèse documentaire complémentaire
+│   ├── protocole-methodologique.md    # Protocole d'inclusion des 12 candidatures & règles de codage
+│   └── screenshots/                   # Captures Desktop & Mobile
 ├── public/
 │   ├── favicon.svg                    # Icône boussole (sans symbole officiel de l'État)
 │   └── candidates/                    # 12 portraits Wikimedia Commons hébergés localement
 ├── src/
-│   ├── data/                          # themes.json, questions.json, candidates.json, positions.json
+│   ├── config/legal.ts                # Configuration LCEN & e-mail éditorial (VITE_LEGAL_*)
+│   ├── data/                          # themes.json (10), questions.json (100), candidates.json (12), positions.json (1 200)
 │   ├── engine/
-│   │   ├── scoring.ts                 # Matrice 5×5, couverture dynamique, veto ligne rouge
-│   │   └── scoring.test.ts            # 13 tests unitaires (mathématiques + intégrité documentaire)
-│   ├── components/                    # Header (burger mobile), Home, Questionnaire, Priorities, Results, Matrix, Methodology
+│   │   ├── scoring.ts                 # Matrice 5×5, PRIOR_UNDOCUMENTED=0.35, 3 strates, paliers ±5, sensibilité
+│   │   ├── scoring.test.ts            # 17 tests unitaires mathématiques
+│   │   └── corpus.test.ts             # 8 tests d'intégrité corpus, verbatimQuote, polarités et anti-biais
+│   ├── components/                    # Header, HomeView, QuestionnaireView, PrioritiesView, ResultsView, ComparisonMatrix, MethodologyView, Footer, DisclaimerBanner, CandidateAvatar
+│   ├── types/election.ts              # Contrats TypeScript stricts
 │   └── styles/                        # tokens.css & app.css (CSS natif, zéro framework CSS)
+├── .env.example                       # Modèle des variables VITE_LEGAL_* (LCEN)
+├── CONTRIBUTING.md                    # Gouvernance éditoriale, hiérarchie des sources & droit de rectification
 ├── Dockerfile                         # Build multi-stage ARM64/x86_64 (node:22-alpine → nginx:alpine)
-└── nginx.conf                         # Fallback SPA + endpoint de santé /healthz
+└── nginx.conf                         # access_log off, en-têtes sécurité/CSP, fallback SPA, /healthz
 ```
 
 ### Développement local & tests
@@ -275,7 +243,7 @@ Toutes les positions, synthèses et URLs sont issues exclusivement du corpus pri
 # Installer les dépendances
 npm install
 
-# Lancer les 13 tests unitaires (scoring 5×5, lignes rouges, couverture, 100 % des URLs primaires)
+# Lancer les 25 tests unitaires et d'intégrité documentaire
 npm test
 
 # Vérifier TypeScript et générer le build de production
@@ -287,7 +255,7 @@ npm run preview
 
 ### Déploiement Docker / Coolify
 
-Le dépôt fournit un [`Dockerfile`](Dockerfile) multi-stage (`node:22-alpine` → `nginx:alpine`) compatible **ARM64** et **x86_64**, prêt pour Coolify ou tout orchestrateur Docker :
+Le dépôt fournit un [`Dockerfile`](Dockerfile) multi-stage (`node:22-alpine` → `nginx:alpine`) compatible **ARM64** et **x86_64** :
 - Expose le port `80` avec fallback SPA (`try_files $uri $uri/ /index.html`).
-- Expose le healthcheck HTTP `GET /healthz` (`200 OK`).
-- Aucun secret ni variable d'environnement requis au runtime.
+- Expose le healthcheck HTTP `GET /healthz` (`200 ok`).
+- Accepte les arguments de build optionnels `VITE_LEGAL_*` (voir [`.env.example`](.env.example)) pour personnaliser la modale LCEN et l'e-mail éditorial sans exposer de secrets au runtime.
