@@ -8,37 +8,34 @@ export function Footer({ onOpenMethodology }: FooterProps) {
       <div className="container">
         <div className="site-footer__grid">
           <div className="site-footer__col">
-            <h3>Boussole 2027 — Initiative citoyenne indépendante</h3>
+            <h3>Boussole 2027</h3>
             <p>
               <strong>Initiative citoyenne indépendante</strong> — Ce site n&apos;est pas affilié au
-              Gouvernement français ni au Ministère de l&apos;Intérieur. Il ne collecte aucune donnée
-              personnelle : vos réponses restent uniquement dans votre navigateur.
+              Gouvernement français ni au Ministère de l&apos;Intérieur. Calcul 100 % local, aucune
+              donnée collectée.
             </p>
           </div>
           <div className="site-footer__col">
-            <h3>Cadre électoral et date des données</h3>
+            <h3>Calendrier &amp; données</h3>
             <p>
-              État des programmes arrêtés au <strong>13 décembre 2026</strong>. La liste officielle
-              des candidats à l&apos;élection présidentielle ne sera arrêtée par le Conseil
-              constitutionnel qu&apos;en <strong>mars 2027</strong> (au plus tard le 26 mars 2027,
-              après clôture du recueil des 500 parrainages le 12 mars 2027).
+              Programmes arrêtés au <strong>13 décembre 2026</strong>. Liste officielle arrêtée par
+              le Conseil constitutionnel en <strong>mars 2027</strong>.
             </p>
           </div>
           <div className="site-footer__col">
-            <h3>Transparence et code source ouvert</h3>
+            <h3>Sources &amp; code ouvert</h3>
             <p>
-              Chaque position chiffrée s&apos;appuie exclusivement sur des sources primaires au 13
-              décembre 2026. Les positions absentes sont exclues (<code>null</code>) avec affichage
-              du taux de couverture.
+              Positions issues de sources primaires uniquement. Positions manquantes exclues (
+              <code>null</code>).
             </p>
-            <p className="site-footer__actions">
+            <div className="site-footer__actions">
               <button
                 type="button"
                 className="btn btn--secondary btn--small"
                 onClick={onOpenMethodology}
               >
-                Consulter la méthodologie
-              </button>{' '}
+                Méthodologie
+              </button>
               <a
                 href="https://github.com/shotoly/boussole-presidentielle-2027/issues"
                 target="_blank"
@@ -51,14 +48,14 @@ export function Footer({ onOpenMethodology }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Dépôt GitHub public
+                GitHub
               </a>
-            </p>
+            </div>
           </div>
         </div>
         <div className="site-footer__bottom">
-          <span>Boussole 2027 — Code &amp; données publics (état au 13/12/2026)</span>
-          <span>Scrutin présidentiel : 1er tour le 18 avril 2027 · 2nd tour le 2 mai 2027</span>
+          <span>Boussole 2027 · Données au 13/12/2026</span>
+          <span>1er tour : 18 avril 2027 · 2nd tour : 2 mai 2027</span>
         </div>
       </div>
     </footer>

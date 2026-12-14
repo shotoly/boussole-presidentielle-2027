@@ -21,8 +21,8 @@ interface PrioritiesViewProps {
 }
 
 const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string }> = [
-  { value: 'normal', label: 'Standard ×1' },
-  { value: 'priority', label: 'Prioritaire ×2' },
+  { value: 'normal', label: 'Standard' },
+  { value: 'priority', label: 'Priorité ×2' },
   { value: 'redline', label: 'Ligne rouge' },
 ];
 
@@ -43,24 +43,20 @@ export function PrioritiesView({
   return (
     <section className="section">
       <div className="container">
-        <span className="hero__eyebrow">Pondération mesure par mesure · Priorités &amp; Lignes rouges</span>
-        <h1>Ajustez l&apos;importance de chaque proposition</h1>
+        <span className="hero__eyebrow">Pondération · {answeredCount}/{totalQuestions} réponses</span>
+        <h1>Priorités &amp; Lignes rouges</h1>
         <p className="hero__lead">
-          Vous avez répondu à <strong>{answeredCount}</strong> proposition
-          {answeredCount > 1 ? 's' : ''} sur {totalQuestions}. Pour chaque mesure, vous pouvez
-          laisser le poids <strong>Standard (×1)</strong>, la marquer comme{' '}
-          <strong>Prioritaire (×2)</strong> pour doubler son poids dans le calcul, ou la définir
-          comme <strong>Ligne rouge</strong> (poids ×2 et alerte explicite sur tout candidat en
-          opposition de signe).
+          Doublez le poids de vos mesures clés (<strong>×2</strong>) ou posez une{' '}
+          <strong>ligne rouge</strong> (alerte et relégation en cas de désaccord).
         </p>
 
-        <div className="callout" role="status">
-          <p className="callout__compact">
-            Sélection actuelle : <strong>{priorityCount}</strong> mesure
-            {priorityCount > 1 ? 's' : ''} prioritaire{priorityCount > 1 ? 's' : ''} (×2) ·{' '}
-            <strong>{redlineCount}</strong> ligne{redlineCount > 1 ? 's' : ''} rouge
-            {redlineCount > 1 ? 's' : ''}.
-          </p>
+        <div className="priorities-summary" role="status">
+          <span className="badge badge--info">
+            {priorityCount} prioritaire{priorityCount > 1 ? 's' : ''} (×2)
+          </span>
+          <span className="badge badge--desaccord-fort">
+            {redlineCount} ligne{redlineCount > 1 ? 's' : ''} rouge{redlineCount > 1 ? 's' : ''}
+          </span>
         </div>
 
         <div className="priorities-axes">
@@ -73,7 +69,7 @@ export function PrioritiesView({
                 aria-labelledby={`axis-heading-${theme.id}`}
               >
                 <h2 id={`axis-heading-${theme.id}`} className="priority-axis-block__title">
-                  Axe {idx + 1} · {theme.label}
+                  Axe {idx + 1} · {theme.shortLabel}
                 </h2>
 
                 <ul className="priority-question-list">
@@ -82,7 +78,7 @@ export function PrioritiesView({
                     const importance: QuestionImportance = questionWeights[q.id] ?? 'normal';
                     const answerLabel = isValidScore(userScore)
                       ? `${SHORT_SCORE_LABELS[userScore]} (${userScore > 0 ? `+${userScore}` : userScore})`
-                      : 'Non répondue / Passée';
+                      : 'Passée';
 
                     return (
                       <li
@@ -94,7 +90,7 @@ export function PrioritiesView({
                             <strong>{q.number}.</strong> {q.statement}
                           </span>
                           <span className="priority-question-row__answer">
-                            Votre réponse : <strong>{answerLabel}</strong>
+                            Votre avis : <strong>{answerLabel}</strong>
                           </span>
                         </div>
 
@@ -130,9 +126,9 @@ export function PrioritiesView({
           })}
         </div>
 
-        <div className="quiz-controls">
+        <div className="quiz-controls__nav priorities-footer-nav">
           <button type="button" className="btn btn--secondary" onClick={onBackToQuiz}>
-            ← Retour aux questions
+            ← Questions
           </button>
           <button
             type="button"
@@ -140,10 +136,7 @@ export function PrioritiesView({
             onClick={onShowResults}
             disabled={answeredCount === 0}
           >
-            Afficher mes résultats
-            {priorityCount + redlineCount > 0
-              ? ` (${priorityCount} ×2 · ${redlineCount} ligne${redlineCount > 1 ? 's' : ''} rouge)`
-              : ''} →
+            Voir résultats →
           </button>
         </div>
       </div>

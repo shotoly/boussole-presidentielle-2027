@@ -27,11 +27,12 @@ const SCALE_VALUES: ScoreValue[] = [-2, -1, 0, 1, 2];
 const IMPORTANCE_OPTIONS: Array<{
   value: QuestionImportance;
   label: string;
+  shortLabel: string;
   hint: string;
 }> = [
-  { value: 'normal', label: 'Standard (×1)', hint: 'Poids normal' },
-  { value: 'priority', label: 'Prioritaire (×2)', hint: 'Compte double' },
-  { value: 'redline', label: 'Ligne rouge', hint: 'Poids ×2 + alerte si opposition' },
+  { value: 'normal', label: 'Standard (×1)', shortLabel: 'Standard', hint: 'Poids normal' },
+  { value: 'priority', label: 'Prioritaire (×2)', shortLabel: 'Priorité ×2', hint: 'Compte double' },
+  { value: 'redline', label: 'Ligne rouge', shortLabel: 'Ligne rouge', hint: '×2 + alerte veto' },
 ];
 
 function formatScoreCode(value: ScoreValue): string {
@@ -52,6 +53,7 @@ export function QuestionnaireView({
 }: QuestionnaireViewProps) {
   const currentQuestion = questions[currentIndex];
   const currentTheme = themes.find((t) => t.id === currentQuestion.themeId);
+  const currentThemeIndex = themes.findIndex((t) => t.id === currentQuestion.themeId);
   const currentAnswer = answers[currentQuestion.id] ?? null;
   const currentImportance: QuestionImportance =
     questionWeights[currentQuestion.id] ?? 'normal';
@@ -83,19 +85,18 @@ export function QuestionnaireView({
   return (
     <section className="quiz-shell">
       <div className="container">
-        <h1>Questionnaire — Présidentielle 2027</h1>
+        <h1 className="quiz-page-title">Questionnaire — Présidentielle 2027</h1>
 
         <div className="quiz-progress-box">
           <div className="quiz-progress-header">
-            <span>
+            <span className="quiz-progress-header__step">
               <strong>
-                Proposition {currentQuestion.number} sur {questions.length}
-              </strong>{' '}
-              · {currentTheme?.label}
+                {currentQuestion.number} / {questions.length}
+              </strong>
+              <span className="quiz-progress-header__theme">{currentTheme?.shortLabel}</span>
             </span>
-            <span>
-              {answeredCount} réponse{answeredCount > 1 ? 's' : ''} enregistrée
-              {answeredCount > 1 ? 's' : ''} sur {questions.length}
+            <span className="quiz-progress-header__count">
+              {answeredCount}/{questions.length} rép.
             </span>
           </div>
           <label htmlFor="quiz-progress" className="visually-hidden">
@@ -108,28 +109,69 @@ export function QuestionnaireView({
             max={questions.length}
           />
 
-          <div className="theme-stepper" role="group" aria-label="Accès rapide par axe">
-            {themes.map((theme, idx) => {
-              const isActive = theme.id === currentQuestion.themeId;
-              return (
-                <button
-                  key={theme.id}
-                  type="button"
-                  className={`theme-stepper__btn ${isActive ? 'theme-stepper__btn--active' : ''}`}
-                  aria-current={isActive ? 'step' : undefined}
-                  onClick={() => handleJumpTheme(theme.id)}
-                >
-                  {idx + 1}. {theme.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+          <details className="quiz-jump-drawer">
+            <summary className="quiz-jump-drawer__summary">
+              Accès rapide · Axes &amp; questions (1–{questions.length})
+            </summary>
+            <div className="quiz-jump-drawer__body">
+              <div className="theme-stepper" role="group" aria-label="Accès rapide par axe">
+                {themes.map((theme, idx) => {
+                  const isActive = theme.id === currentQuestion.themeId;
+                  return (
+                    <button
+                      key={theme.id}
+                      type="button"
+                      className={`theme-stepper__btn ${
+                        isActive ? 'theme-stepper__btn--active' : ''
+                      }`}
+                      aria-current={isActive ? 'step' : undefined}
+                      onClick={() => handleJumpTheme(theme.id)}
+                    >
+                      {idx + 1}. {theme.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                className="question-dots"
+                role="group"
+                aria-label="Navigation directe par numéro de question"
+              >
+                {questions.map((q, idx) => {
+                  const isAnswered = answers[q.id] !== undefined && answers[q.id] !== null;
+                  const isCurrent = idx === currentIndex;
+                  const imp = questionWeights[q.id];
+                  const statusLabel = isAnswered ? 'répondue' : 'non répondue';
+                  const impLabel =
+                    imp === 'redline'
+                      ? ', ligne rouge'
+                      : imp === 'priority'
+                        ? ', prioritaire ×2'
+                        : '';
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      className={`question-dot ${isAnswered ? 'question-dot--answered' : ''} ${
+                        isCurrent ? 'question-dot--current' : ''
+                      } ${imp === 'redline' ? 'question-dot--redline' : ''}`}
+                      aria-label={`Proposition ${q.number} (${statusLabel}${impLabel})`}
+                      aria-current={isCurrent ? 'true' : undefined}
+                      onClick={() => onChangeIndex(idx)}
+                    >
+                      {q.number}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </details>
         </div>
 
         <article className="question-card" aria-labelledby="question-heading">
           <span className="question-card__theme">
-            Axe {themes.findIndex((t) => t.id === currentQuestion.themeId) + 1} ·{' '}
-            {currentTheme?.label}
+            Axe {currentThemeIndex + 1} · {currentTheme?.shortLabel}
           </span>
           <h2 id="question-heading" className="question-card__statement">
             {currentQuestion.number}. {currentQuestion.statement}
@@ -153,9 +195,7 @@ export function QuestionnaireView({
           </details>
 
           <fieldset className="scale-fieldset">
-            <legend className="scale-legend">
-              Quelle est votre position sur cette proposition ? (échelle de -2 à +2)
-            </legend>
+            <legend className="scale-legend">Votre position (-2 à +2)</legend>
             <div className="scale-options">
               {SCALE_VALUES.map((val) => {
                 const inputId = `q-${currentQuestion.id}-score-${val}`;
@@ -173,24 +213,20 @@ export function QuestionnaireView({
                     />
                     <label htmlFor={inputId} className="scale-option__label">
                       <span className="scale-option__code">{formatScoreCode(val)}</span>
-                      <span>{SCORE_LABELS[val]}</span>
+                      <span className="scale-option__text">{SCORE_LABELS[val]}</span>
                     </label>
                   </div>
                 );
               })}
             </div>
             <p className="scale-note">
-              <strong>0 (Position intermédiaire / Nuancée)</strong> est inclus dans le calcul via la
-              matrice 5×5 (100 % d&apos;accord avec une position intermédiaire, 65 % avec une
-              position modérée). Pour exclure cette question du calcul, cliquez sur{' '}
-              <strong>« Passer / Sans avis »</strong>.
+              <strong>0 (Nuancé)</strong> compte dans le score · utilisez{' '}
+              <strong>« Passer »</strong> pour exclure cette mesure.
             </p>
           </fieldset>
 
           <fieldset className="importance-fieldset">
-            <legend className="importance-legend">
-              Importance de cette mesure dans votre choix (facultatif) :
-            </legend>
+            <legend className="importance-legend">Importance (facultatif)</legend>
             <div className="importance-options">
               {IMPORTANCE_OPTIONS.map((opt) => {
                 const impId = `imp-${currentQuestion.id}-${opt.value}`;
@@ -210,8 +246,8 @@ export function QuestionnaireView({
                       htmlFor={impId}
                       className={`importance-option__label importance-option__label--${opt.value}`}
                     >
-                      <strong>{opt.label}</strong>
-                      <span>{opt.hint}</span>
+                      <strong className="importance-option__title">{opt.shortLabel}</strong>
+                      <span className="importance-option__hint">{opt.hint}</span>
                     </label>
                   </div>
                 );
@@ -220,7 +256,7 @@ export function QuestionnaireView({
           </fieldset>
 
           <div className="quiz-controls">
-            <div className="quiz-controls__group">
+            <div className="quiz-controls__nav">
               <button
                 type="button"
                 className="btn btn--secondary"
@@ -229,19 +265,14 @@ export function QuestionnaireView({
               >
                 ← Précédente
               </button>
-              <button type="button" className="btn btn--tertiary" onClick={handleSkip}>
-                Passer / Sans avis
-              </button>
-            </div>
 
-            <div className="quiz-controls__group">
               {!isLast ? (
                 <button
                   type="button"
                   className="btn btn--primary"
                   onClick={() => onChangeIndex(currentIndex + 1)}
                 >
-                  Question suivante →
+                  Suivante →
                 </button>
               ) : (
                 <button
@@ -249,61 +280,39 @@ export function QuestionnaireView({
                   className="btn btn--primary"
                   onClick={onFinishToPriorities}
                 >
-                  Vérifier mes priorités &amp; lignes rouges →
+                  Priorités →
                 </button>
               )}
             </div>
-          </div>
 
-          <div
-            className="question-dots"
-            role="group"
-            aria-label="Navigation directe par numéro de question"
-          >
-            {questions.map((q, idx) => {
-              const isAnswered = answers[q.id] !== undefined && answers[q.id] !== null;
-              const isCurrent = idx === currentIndex;
-              const imp = questionWeights[q.id];
-              const statusLabel = isAnswered ? 'répondue' : 'non répondue';
-              const impLabel =
-                imp === 'redline' ? ', ligne rouge' : imp === 'priority' ? ', prioritaire ×2' : '';
-              return (
+            <div className="quiz-controls__sub">
+              <button
+                type="button"
+                className="btn btn--tertiary btn--small"
+                onClick={handleSkip}
+              >
+                Passer / Sans avis
+              </button>
+              {answeredCount > 0 && !isLast && (
                 <button
-                  key={q.id}
                   type="button"
-                  className={`question-dot ${isAnswered ? 'question-dot--answered' : ''} ${
-                    isCurrent ? 'question-dot--current' : ''
-                  } ${imp === 'redline' ? 'question-dot--redline' : ''}`}
-                  aria-label={`Proposition ${q.number} (${statusLabel}${impLabel})`}
-                  aria-current={isCurrent ? 'true' : undefined}
-                  onClick={() => onChangeIndex(idx)}
+                  className="btn btn--secondary btn--small"
+                  onClick={onFinishToPriorities}
                 >
-                  {q.number}
+                  Résultats ({answeredCount}/{questions.length})
                 </button>
-              );
-            })}
+              )}
+              <button
+                type="button"
+                className="btn-link"
+                onClick={onReset}
+                disabled={answeredCount === 0 && Object.keys(questionWeights).length === 0}
+              >
+                Effacer tout
+              </button>
+            </div>
           </div>
         </article>
-
-        <div className="quiz-controls quiz-controls--secondary">
-          <button
-            type="button"
-            className="btn btn--tertiary btn--small"
-            onClick={onReset}
-            disabled={answeredCount === 0 && Object.keys(questionWeights).length === 0}
-          >
-            Effacer mes réponses
-          </button>
-          {answeredCount > 0 && !isLast && (
-            <button
-              type="button"
-              className="btn btn--secondary btn--small"
-              onClick={onFinishToPriorities}
-            >
-              Passer à la pondération et aux résultats ({answeredCount}/{questions.length})
-            </button>
-          )}
-        </div>
       </div>
     </section>
   );

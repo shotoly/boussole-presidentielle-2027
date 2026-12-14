@@ -107,9 +107,16 @@ export function ResultsView({
   const renderCandidateCard = (item: CandidateResult, rankNumber: number | null) => {
     const isRelegated = relegateRedlines && !item.insufficientData && item.redlineViolations.length > 0;
     const isTop = rankNumber !== null && rankNumber <= 3 && !isRelegated && item.displayProximity !== null;
-    const scoreText = item.displayProximity !== null ? `${item.displayProximity} %` : 'Indéterminé';
+    const scoreText = item.displayProximity !== null ? `${item.displayProximity} %` : '—';
     const dynamicPct = Math.round(item.dynamicCoverageRate * 100);
     const corpusPct = Math.round(item.corpusCoverageRate * 100);
+
+    const hasBadges =
+      item.insufficientData ||
+      item.lowCoverageWarning ||
+      isRelegated ||
+      item.redlineViolations.length > 0 ||
+      item.redlineUndocumented.length > 0;
 
     return (
       <li
@@ -128,48 +135,7 @@ export function ResultsView({
             <CandidateAvatar candidate={item.candidate} size="lg" highlight={isTop} />
             <div className="result-card__identity-col">
               <h2 className="result-card__name">{item.candidate.name}</h2>
-              <p className="result-card__party">
-                {item.candidate.party} · {item.candidate.family}
-              </p>
-              <div className="result-card__badges">
-                {item.insufficientData && (
-                  <span className="badge badge--warning">
-                    Données insuffisantes ({item.comparedCount}/{answeredCount} communes)
-                  </span>
-                )}
-                {item.lowCoverageWarning && (
-                  <span
-                    className="badge badge--warning"
-                    title="Moins de 75 % des mesures documentées dans les sources primaires"
-                  >
-                    Couverture partielle (&lt; 75 %)
-                  </span>
-                )}
-                {isRelegated && (
-                  <span className="badge badge--relegated">Relégué (ligne rouge)</span>
-                )}
-                {item.redlineViolations.length > 0 && (
-                  <span className="badge badge--desaccord-fort">
-                    {item.redlineViolations.length} ligne
-                    {item.redlineViolations.length > 1 ? 's' : ''} rouge
-                    {item.redlineViolations.length > 1 ? 's' : ''} franchie
-                    {item.redlineViolations.length > 1 ? 's' : ''}
-                  </span>
-                )}
-                {item.redlineUndocumented.length > 0 && (
-                  <span
-                    className="badge badge--passe"
-                    title={item.redlineUndocumented
-                      .map((u) => `P${u.questionNumber}. ${u.statement}`)
-                      .join(' · ')}
-                  >
-                    Position non documentée sur cette ligne rouge
-                    {item.redlineUndocumented.length > 1
-                      ? ` (${item.redlineUndocumented.length})`
-                      : ''}
-                  </span>
-                )}
-              </div>
+              <p className="result-card__party">{item.candidate.party}</p>
             </div>
           </div>
 
@@ -177,11 +143,8 @@ export function ResultsView({
             <span className="result-card__percent">{scoreText}</span>
             <span className="result-card__coverage">
               {answeredCount > 0
-                ? `basé sur ${item.comparedCount}/${answeredCount} mesures (${dynamicPct} %)`
-                : `${item.documentedCount}/${item.totalQuestions} mesures documentées (${corpusPct} %)`}
-            </span>
-            <span className="result-card__corpus-meta">
-              Corpus primaire : {item.documentedCount}/{item.totalQuestions} ({corpusPct} %)
+                ? `${item.comparedCount}/${answeredCount} mes. (${dynamicPct} %)`
+                : `${item.documentedCount}/${item.totalQuestions} doc.`}
             </span>
           </div>
         </div>
@@ -199,11 +162,57 @@ export function ResultsView({
           />
         </div>
 
+        <div className="result-card__meta-row">
+          <span className="result-card__corpus-meta">
+            Corpus primaire : {item.documentedCount}/{item.totalQuestions} ({corpusPct} %)
+          </span>
+          {hasBadges && (
+            <div className="result-card__badges">
+              {item.insufficientData && (
+                <span className="badge badge--warning">
+                  Données insuffisantes ({item.comparedCount}/{answeredCount})
+                </span>
+              )}
+              {item.lowCoverageWarning && (
+                <span
+                  className="badge badge--warning"
+                  title="Moins de 75 % des mesures documentées dans les sources primaires"
+                >
+                  Couverture &lt; 75 %
+                </span>
+              )}
+              {isRelegated && (
+                <span className="badge badge--relegated">Relégué</span>
+              )}
+              {item.redlineViolations.length > 0 && (
+                <span className="badge badge--desaccord-fort">
+                  {item.redlineViolations.length} ligne
+                  {item.redlineViolations.length > 1 ? 's' : ''} rouge
+                  {item.redlineViolations.length > 1 ? 's' : ''}
+                </span>
+              )}
+              {item.redlineUndocumented.length > 0 && (
+                <span
+                  className="badge badge--passe"
+                  title={item.redlineUndocumented
+                    .map((u) => `P${u.questionNumber}. ${u.statement}`)
+                    .join(' · ')}
+                >
+                  Ligne rouge non documentée
+                  {item.redlineUndocumented.length > 1
+                    ? ` (${item.redlineUndocumented.length})`
+                    : ''}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
         {item.redlineViolations.length > 0 && (
           <div className="redline-alert" role="alert">
             <p className="redline-alert__title">
-              Alerte Ligne rouge — Désaccord ou position médiane face à une ligne rouge (
-              {item.redlineViolations.length} mesure{item.redlineViolations.length > 1 ? 's' : ''}) :
+              Alerte Ligne rouge ({item.redlineViolations.length} mesure
+              {item.redlineViolations.length > 1 ? 's' : ''})
             </p>
             <ul className="redline-alert__list">
               {item.redlineViolations.map((v) => (
@@ -219,48 +228,47 @@ export function ResultsView({
           </div>
         )}
 
-        <div className="theme-breakdown">
-          {item.byTheme.map((themeItem) => {
-            const themeMeta = themes.find((t) => t.id === themeItem.themeId);
-            const pct =
-              themeItem.proximity !== null ? `${Math.round(themeItem.proximity)} %` : '—';
-            const hasPriorityOrRedline = questions.some(
-              (q) => q.themeId === themeItem.themeId && questionWeights[q.id],
-            );
-            return (
-              <div
-                key={themeItem.themeId}
-                className={`theme-pill ${hasPriorityOrRedline ? 'theme-pill--priority' : ''}`}
-              >
-                <div className="theme-pill__top">
-                  <span>{themeMeta?.shortLabel}</span>
-                  <span>{pct}</span>
+        <details className="axes-disclosure">
+          <summary className="axes-disclosure__summary">
+            Détail par axe ({item.byTheme.length})
+          </summary>
+          <div className="theme-breakdown">
+            {item.byTheme.map((themeItem) => {
+              const themeMeta = themes.find((t) => t.id === themeItem.themeId);
+              const pct =
+                themeItem.proximity !== null ? `${Math.round(themeItem.proximity)} %` : '—';
+              const hasPriorityOrRedline = questions.some(
+                (q) => q.themeId === themeItem.themeId && questionWeights[q.id],
+              );
+              return (
+                <div
+                  key={themeItem.themeId}
+                  className={`theme-pill ${hasPriorityOrRedline ? 'theme-pill--priority' : ''}`}
+                >
+                  <div className="theme-pill__top">
+                    <span>{themeMeta?.shortLabel}</span>
+                    <span>{pct}</span>
+                  </div>
+                  <div className="theme-pill__meta">
+                    {themeItem.comparedCount}/{themeItem.answeredInTheme} comp. ·{' '}
+                    {themeItem.documentedInTheme}/{themeItem.totalInTheme} doc.
+                  </div>
                 </div>
-                <div className="theme-pill__meta">
-                  {themeItem.comparedCount}/{themeItem.answeredInTheme} comp. ·{' '}
-                  {themeItem.documentedInTheme}/{themeItem.totalInTheme} doc.
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {item.candidate.note && (
-          <p className="candidate-overview-card__note result-card__note">
-            {item.candidate.note}
-          </p>
-        )}
+              );
+            })}
+          </div>
+        </details>
 
         <div className="result-card__footer">
           <a href={item.candidate.mainSourceUrl} target="_blank" rel="noopener noreferrer">
-            Source primaire : {item.candidate.mainSourceLabel} ↗
+            Source primaire ↗
           </a>
           <button
             type="button"
             className="btn btn--secondary btn--small"
             onClick={() => handleInspectCandidate(item.candidate.id)}
           >
-            Voir les positions sourcées de {item.candidate.name}
+            Voir les positions
           </button>
         </div>
       </li>
@@ -272,27 +280,27 @@ export function ResultsView({
       <section className="results-header">
         <div className="container">
           <span className="hero__eyebrow">
-            Résultats indicatifs · Matrice d&apos;accord 5×5 sur sources primaires · 13 décembre 2026
+            Matrice 5×5 · {answeredCount}/{questions.length} réponses · 13 déc. 2026
           </span>
-          <h1>Votre proximité avec les programmes 2027</h1>
+          <h1>Vos résultats 2027</h1>
           <p className="hero__lead">
-            Calcul établi à partir de <strong>{answeredCount}</strong> question
-            {answeredCount > 1 ? 's' : ''} répondue{answeredCount > 1 ? 's' : ''} sur{' '}
-            {questions.length} (y compris les positions intermédiaires <code>0</code>, hors
-            questions passées). Les candidats dont la couverture dynamique est inférieure à{' '}
-            <strong>50 %</strong> (ou moins de <strong>5 mesures communes</strong>) sont séparés du
-            podium.
+            Classement indicatif basé sur vos réponses (hors questions passées). Les candidatures à
+            moins de <strong>50 %</strong> de couverture commune sont séparées du podium.
           </p>
 
-          <div className="hero__actions">
-            <button type="button" className="btn btn--secondary" onClick={onEditAnswers}>
-              Modifier mes réponses ({answeredCount}/{questions.length})
+          <div className="results-actions">
+            <button type="button" className="btn btn--secondary btn--small" onClick={onEditAnswers}>
+              Réponses ({answeredCount}/{questions.length})
             </button>
-            <button type="button" className="btn btn--secondary" onClick={onEditPriorities}>
-              Priorités (×2 : {priorityCount}) &amp; Lignes rouges ({redlineCount})
+            <button
+              type="button"
+              className="btn btn--secondary btn--small"
+              onClick={onEditPriorities}
+            >
+              Priorités ({priorityCount + redlineCount})
             </button>
-            <button type="button" className="btn btn--tertiary" onClick={onReset}>
-              Recommencer à zéro
+            <button type="button" className="btn-link" onClick={onReset}>
+              Réinitialiser
             </button>
           </div>
 
@@ -304,7 +312,7 @@ export function ResultsView({
                 checked={relegateRedlines}
                 onChange={(e) => setRelegateRedlines(e.target.checked)}
               />
-              <span>Reléguer les candidats enfreignant une ligne rouge en bas de classement</span>
+              <span>Reléguer les candidats enfreignant une ligne rouge</span>
             </label>
           </div>
         </div>
@@ -328,7 +336,7 @@ export function ResultsView({
               tabIndex={activeTab === 'ranking' ? 0 : -1}
               onClick={() => setActiveTab('ranking')}
             >
-              Classement &amp; synthèse ({results.length} candidats)
+              Classement ({results.length})
             </button>
             <button
               ref={comparisonTabRef}
@@ -340,7 +348,7 @@ export function ResultsView({
               tabIndex={activeTab === 'comparison' ? 0 : -1}
               onClick={() => setActiveTab('comparison')}
             >
-              Comparatif détaillé &amp; sources
+              Comparatif &amp; sources
             </button>
           </div>
 
@@ -357,13 +365,11 @@ export function ResultsView({
                 aria-labelledby="insufficient-heading"
               >
                 <h2 id="insufficient-heading">
-                  Données insuffisantes pour un classement fiable ({insufficientResults.length})
+                  Données insuffisantes ({insufficientResults.length})
                 </h2>
                 <p>
-                  Les candidatures ci-dessous disposent de moins de <strong>50 %</strong> de
-                  couverture dynamique sur vos réponses ou de moins de{' '}
-                  <strong>5 mesures communes</strong>. Elles sont exclues du classement principal
-                  afin d&apos;éviter tout biais de faible échantillon.
+                  Moins de <strong>50 %</strong> de couverture dynamique ou moins de{' '}
+                  <strong>5 mesures communes</strong> : exclues du podium.
                 </p>
                 <ul className="results-list">
                   {insufficientResults.map((item) => renderCandidateCard(item, null))}
