@@ -184,7 +184,7 @@ export function QuestionnaireView({
 
           <details className="quiz-jump-drawer">
             <summary className="quiz-jump-drawer__summary">
-              Accès rapide · Axes &amp; questions (1–{questions.length}, ordre randomisé)
+              Accès rapide · Axes &amp; questions (1–{questions.length})
             </summary>
             <div className="quiz-jump-drawer__body">
               <div className="theme-stepper" role="group" aria-label="Accès rapide par axe">
@@ -315,8 +315,8 @@ export function QuestionnaireView({
                   ))}
                 </ul>
                 <span className="context-box__ext-hint">
-                  Liens externes (<code>no-referrer</code>) : les sites cibles peuvent journaliser la
-                  visite.
+                  Ces liens ouvrent des sites externes soumis à leur propre politique de
+                  confidentialité.
                 </span>
               </div>
             )}

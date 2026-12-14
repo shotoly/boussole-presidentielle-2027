@@ -69,8 +69,8 @@ export function Header({
 
   const modeLabel = quizMode === 'express' ? 'Express' : 'Complet';
   const privacyLabel = persistOptIn
-    ? 'Sauvegarde 24 h (opt-in)'
-    : 'Mémoire vive (0 octet stocké)';
+    ? 'Sauvegarde temporaire (24 h)'
+    : 'Session privée';
 
   return (
     <header className="site-header">
@@ -106,8 +106,8 @@ export function Header({
             }`}
             title={
               persistOptIn
-                ? 'Session sauvegardée temporairement (non chiffrée) dans votre navigateur pour 24 h maximum'
-                : 'Aucune donnée enregistrée dans le navigateur (RAM uniquement)'
+                ? 'Vos réponses sont conservées sur cet appareil pendant 24 h maximum'
+                : 'Aucune donnée conservée après la fermeture de la page'
             }
           >
             {privacyLabel}

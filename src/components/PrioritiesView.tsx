@@ -99,9 +99,8 @@ export function PrioritiesView({
         </span>
         <h1>Priorités &amp; Lignes rouges</h1>
         <p className="hero__lead">
-          Modifiez directement n&apos;importe quelle réponse (<code>-2</code> à <code>+2</code> ou{' '}
-          <em>Passer</em>), doublez le poids de vos mesures clés (<strong>×2</strong>) ou posez une{' '}
-          <strong>ligne rouge</strong>.
+          Modifiez directement n&apos;importe quelle réponse (-2 à +2 ou <em>Passer</em>), doublez le
+          poids de vos mesures clés (<strong>×2</strong>) ou posez une <strong>ligne rouge</strong>.
         </p>
 
         <div className="priorities-summary" role="status">

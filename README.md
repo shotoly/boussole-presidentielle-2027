@@ -8,17 +8,15 @@
 
 [![En ligne](https://img.shields.io/badge/En%20ligne-boussole2027.robinjallade.com-000091?style=for-the-badge&logo=googlechrome&logoColor=white)](https://boussole2027.robinjallade.com)
 [![Statut](https://img.shields.io/badge/Initiative-Non%20officielle-E1000F?style=for-the-badge)](#avertissement-et-indépendance)
-[![Corpus](https://img.shields.io/badge/Corpus%20vérifiable-13%20déc.%202026-18753C?style=for-the-badge)](#panel-des-12-candidatures--hiérarchie-des-sources)
+[![Corpus](https://img.shields.io/badge/Corpus%20v%C3%A9rifiable-13%20d%C3%A9c.%202026-18753C?style=for-the-badge)](#panel-des-12-candidatures--hiérarchie-des-sources)
 
-![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Vitest](https://img.shields.io/badge/Tests-25%2F25%20Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Confidentialité](https://img.shields.io/badge/Vie%20privée-RAM%20par%20défaut%20·%200%20traceur-0063CB?style=flat-square)
-![Accessibilité](https://img.shields.io/badge/Accessibilité-RGAA%20AA%2B-000091?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-ARM64%20%2F%20x86__64-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Propositions](https://img.shields.io/badge/Questionnaire-100%20propositions%20%C2%B7%2010%20axes-000091?style=flat-square)
+![Mode Express](https://img.shields.io/badge/Mode%20Express-30%20questions-18753C?style=flat-square)
+![Candidatures](https://img.shields.io/badge/Candidatures-12%20suivies-4A4A4A?style=flat-square)
+![Confidentialité](https://img.shields.io/badge/Vie%20priv%C3%A9e-100%25%20priv%C3%A9%20%C2%B7%200%20traceur-0063CB?style=flat-square)
+![Accessibilité](https://img.shields.io/badge/Accessibilit%C3%A9-RGAA%20AA%2B-000091?style=flat-square)
 
-[Accéder à l'application](https://boussole2027.robinjallade.com) · [Méthodologie de calcul](#méthodologie-de-calcul) · [10 axes & 100 propositions](#structure-du-questionnaire-10-axes--100-propositions) · [Sources & hiérarchie de preuve](#panel-des-12-candidatures--hiérarchie-des-sources) · [Gouvernance & rectification](CONTRIBUTING.md)
+[Accéder au comparateur](https://boussole2027.robinjallade.com) · [Méthodologie de calcul](#méthodologie-de-calcul) · [10 axes & 100 propositions](#structure-du-questionnaire-10-axes--100-propositions) · [Sources & hiérarchie de preuve](#panel-des-12-candidatures--hiérarchie-des-sources) · [Gouvernance & rectification](CONTRIBUTING.md)
 
 </div>
 
@@ -43,8 +41,7 @@
    - [Paliers d'ex-æquo ancrés (`±5 pts`) & seuil de précision (`< 15` réponses)](#5-paliers-dex-æquo-ancrés-5-pts--seuil-de-précision--15-réponses)
 4. [Structure du questionnaire (10 axes · 100 propositions)](#structure-du-questionnaire-10-axes--100-propositions)
 5. [Panel des 12 candidatures & hiérarchie des sources](#panel-des-12-candidatures--hiérarchie-des-sources)
-6. [Confidentialité (RGPD / LIL), sécurité Nginx, LCEN & gouvernance](#confidentialité-rgpd--lil-sécurité-nginx-lcen--gouvernance)
-7. [Architecture, tests & déploiement](#architecture-tests--déploiement)
+6. [Confidentialité, cadre légal & gouvernance](#confidentialité-cadre-légal--gouvernance)
 
 ---
 
@@ -55,29 +52,28 @@
 | **Propositions atomiques** | **100** | Réparties équitablement sur **10 axes thématiques** (`10 × 10`), parité stricte des polarités (`43` / `43` / `14`) |
 | **Mode Express** | **30** | **3 propositions par axe** (`13` / `13` / `4`), documentées chez au moins `8/12` candidats et couvrant `>= 60 %` (`18/30` à `30/30`) de chaque candidat |
 | **Candidatures analysées** | **12** | Panel établi au **13 décembre 2026** selon un critère objectif public (bascule Conseil constitutionnel prévue en mars 2027) |
-| **Matrice des positions** | **701 / 1 200** | **701 positions documentées** (**58,4 %**) et **499 positions non documentées (`null`)** |
-| **Plancher temporel** | **`>= 2022-01`** | Zéro source antérieure à janvier 2022 ; distinction explicite `historical_2022_2024` avec option d'exclusion `< 2025` |
+| **Matrice des positions** | **701 / 1 200** | **701 positions documentées** (**58,4 %**) et **499 positions non documentées** |
+| **Plancher temporel** | **`>= 2022-01`** | Zéro source antérieure à janvier 2022 ; distinction explicite des archives `2022–2024` avec option d'exclusion `< 2025` |
 | **Fiches pédagogiques neutres** | **100 / 100** | Contexte factuel visible + sources contextuelles datées + arguments *Pour* / *Contre* symétriques (`<= 15 %` d'écart) |
-| **Données collectées par défaut** | **0 octet** | État en **mémoire vive React (RAM)** uniquement ; zéro traceur, `access_log off;`, opt-in local explicite (24 h max) |
-| **Tests automatisés** | **25 / 25** | `17` tests moteur mathématique ([`scoring.test.ts`](src/engine/scoring.test.ts)) + `8` tests d'intégrité documentaire ([`corpus.test.ts`](src/engine/corpus.test.ts)) |
+| **Données personnelles collectées** | **0** | Vos réponses restent privées sur votre appareil, disparaissent à la fermeture de la page, sans compte ni suivi |
 
 ---
 
 ## Parcours utilisateur & dispositifs anti-biais
 
-- **Deux modes sans perte de données** :
-  - **Mode Express (30 questions — ~5 min)** : 3 mesures représentatives par axe, toutes documentées sur une large majorité du panel.
+- **Deux modes sans perte de réponses** :
+  - **Mode Express (30 questions — ~5 min)** : 3 mesures représentatives par axe, documentées sur une large majorité du panel.
   - **Mode Approfondi (100 questions — ~15–20 min)** : couverture intégrale des 10 axes.
-  - **Prolongation Express → 100 sans perte** : en fin de Mode Express ou depuis les résultats, l'utilisateur peut affiner son profil en enchaînant directement avec les **70 questions complémentaires** tout en conservant 100 % de ses réponses et pondérations existantes.
-- **Anti-biais cognitifs dans `QuestionnaireView`** :
-  - **Randomisation déterministe par `sessionSeed`** (générateur Mulberry32 + Fisher-Yates) évitant tout biais d'ordre thématique ou d'ancrage.
+  - **Prolongation Express → 100 sans perte** : en fin de Mode Express ou depuis les résultats, vous pouvez affiner votre profil en enchaînant avec les **70 questions complémentaires** tout en conservant l'intégralité de vos réponses et pondérations existantes.
+- **Dispositifs anti-biais dans le questionnaire** :
+  - **Ordre aléatoire des questions** à chaque session afin d'éviter tout biais d'ordre thématique ou d'ancrage.
   - **Jalons de respiration** toutes les **25 questions** en mode 100 (`25/100`, `50/100`, `75/100`) avec accès immédiat aux résultats partiels.
-  - **Contexte factuel directement visible** sous chaque énoncé avec références officielles datées (`help.contextSources`).
-  - **Alternance pseudo-aléatoire des encadrés *Pour* / *Contre*** par `(sessionSeed, question.id)`.
-- **Édition directe & filtres dans `PrioritiesView`** :
-  - Modification immédiate sur place de la réponse (`-2`..`+2` ou `Passer / Sans avis`) et du niveau d'importance (`Standard ×1`, `Prioritaire ×2`, `Ligne rouge`), avec filtres par axe thématique, par statut (*Répondues*, *Passées*, *Prioritaires & Lignes rouges*) et recherche textuelle.
-- **Comparateur transparent dans `ResultsView` & `ComparisonMatrix`** :
-  - Présentation sous forme d'**Indice de concordance déclarative** (sans podium exclusif sur 1–2 points), affichage du **profil comparatif sur les 10 axes**, filtre visuel des candidats (sans altérer les scores ni l'alerte de sensibilité du panel), et affichage complet dans la matrice des extraits `verbatimQuote`, justifications `codingRationale`, niveaux de preuve `sourceTier`, dates `sourceDate` et badges `< 2025`.
+  - **Contexte factuel directement visible** sous chaque énoncé avec références officielles datées.
+  - **Alternance aléatoire de l'ordre des arguments *Pour* / *Contre*** sur chaque proposition.
+- **Édition directe & filtres dans les priorités** :
+  - Modification immédiate sur place de n'importe quelle réponse (`-2` à `+2` ou *Passer / Sans avis*) et de son importance (*Standard ×1*, *Prioritaire ×2*, *Ligne rouge*), avec filtres par axe, par statut et recherche rapide.
+- **Comparateur transparent dans les résultats** :
+  - Présentation par **paliers de concordance** (sans podium exclusif sur 1 ou 2 points), affichage du **profil comparatif sur les 10 axes**, filtre visuel des candidats (sans altérer les scores du panel), et affichage complet dans la matrice des extraits verbatim, justifications du codage, niveaux de preuve, dates et badges `< 2025`.
 
 ---
 
@@ -142,7 +138,7 @@ $$\text{adjustedProximity}(S) = \min\!\left(\text{rawProximity}(S),\; 100 \times
 
 ## Structure du questionnaire (10 axes · 100 propositions)
 
-Chaque proposition est **atomique** (un seul levier opérationnel par question) et comporte un barème de codage explicite (`codingRubric`), un contexte factuel sourcé (`help.context`, `help.contextSources`) et deux arguments symétriques (`help.pro`, `help.con`).
+Chaque proposition est **atomique** (un seul levier opérationnel par question) et comporte un barème de codage explicite, un contexte factuel sourcé et deux arguments symétriques.
 
 | # | Axe thématique | Total | Mode Express | Périmètre couvert |
 | :---: | :--- | :---: | :---: | :--- |
@@ -161,15 +157,15 @@ Chaque proposition est **atomique** (un seul levier opérationnel par question) 
 
 ## Panel des 12 candidatures & hiérarchie des sources
 
-Les positions proviennent exclusivement de **sources officielles et parlementaires vérifiables, classées par niveau de preuve (`SourceTier`)** :
+Les positions proviennent exclusivement de **sources officielles et parlementaires vérifiables, classées par niveau de preuve** :
 
-1. `primary_campaign_2027` — Programme officiel publié pour la présidentielle 2027, site officiel de campagne, accord de coalition ou livret thématique 2025–2026.
-2. `primary_official_speech_or_bill` — Discours officiel daté, tribune signée, proposition de loi ou amendement déposé (2025–2026).
-3. `party_platform_or_history` — Programme national de référence du parti du candidat non démenti par la candidature 2027.
-4. `historical_2022_2024` — Programme ou vote parlementaire `2022-01` à `2024-12` non démenti depuis (signalé par un badge daté et excluable d'un clic dans les résultats).
-5. `secondary_parliamentary_media` — Compte rendu ou média parlementaire institutionnel (Public Sénat, LCP, Assemblée nationale, Sénat) daté `>= 2025-01`.
+1. **Programme campagne 2027** — Programme officiel publié pour la présidentielle 2027, site officiel de campagne, accord de coalition ou livret thématique 2025–2026.
+2. **Discours officiel / texte parlementaire** — Discours officiel daté, tribune signée, proposition de loi ou amendement déposé (2025–2026).
+3. **Plateforme du parti** — Programme national de référence du parti du candidat non démenti par la candidature 2027.
+4. **Archive 2022–2024** — Programme ou vote parlementaire `2022-01` à `2024-12` non démenti depuis (signalé par un badge daté et excluable d'un clic dans les résultats).
+5. **Source parlementaire / média de référence** — Compte rendu ou média parlementaire institutionnel (Public Sénat, LCP, Assemblée nationale, Sénat) daté `>= 2025-01`.
 
-Sont **strictement exclues** et rejetées automatiquement par les tests : toute source antérieure à `2022-01`, toute fédération locale (`fedeXX.*`), toute pétition militante isolée (`/petition/`), et tout quiz ou comparateur électoral tiers.
+Sont **strictement exclues** : toute source antérieure à janvier 2022, toute fédération locale, toute pétition militante isolée et tout quiz ou comparateur électoral tiers.
 
 | Candidat(e) | Mouvement / Parti | Famille | Couverture (100) | Express (30) | Source principale |
 | :--- | :--- | :--- | :---: | :---: | :--- |
@@ -187,75 +183,15 @@ Sont **strictement exclues** et rejetées automatiquement par les tests : toute 
 | **Éric Zemmour** | Reconquête (REC) | Droite identitaire | `40/100` (40 %) ⚠️ | `18/30` | [Site officiel Reconquête](https://www.parti-reconquete.fr/) |
 
 > ⚠️ Toute candidature dont la couverture pondérée ou la couverture du corpus actif est inférieure à `75 %` affiche automatiquement un avertissement **`Couverture < 75 %`** dans l'interface.
-> Les 12 portraits sont hébergés localement dans [`public/candidates/`](public/candidates/) sous licences libres Wikimedia Commons, avec mention de l'auteur et de l'année de prise de vue (`photoYear`).
+> Les 12 portraits sont sous licences libres Wikimedia Commons, avec mention de l'auteur et de l'année de prise de vue dans la vue *Méthodologie & Sources*.
 
 ---
 
-## Confidentialité (RGPD / LIL), sécurité Nginx, LCEN & gouvernance
+## Confidentialité, cadre légal & gouvernance
 
-- **Mémoire vive (RAM) par défaut (RGPD art. 9 & LIL art. 82)** :
-  - Vos opinions politiques étant des données sensibles, **aucune donnée** n'est écrite dans `localStorage`, `sessionStorage`, `IndexedDB` ou `document.cookie` par défaut.
-  - Une option **opt-in explicite** (décochée par défaut) permet, si vous le souhaitez sur un appareil personnel, de sauvegarder temporairement la session pour **24 heures maximum** (`boussole-2027-optin-session-v3`, expiration automatique à l'ouverture).
-  - Un bouton permanent **« Effacer mes réponses maintenant »** dans l'en-tête (`Header`) purge immédiatement la mémoire vive et toute sauvegarde opt-in éventuelle.
-- **Durcissement serveur Nginx ([`nginx.conf`](nginx.conf))** :
-  - Journalisation HTTP désactivée (`access_log off;`) pour ne conserver aucune trace IP/horodatage des consultations.
-  - En-têtes de sécurité appliqués sur toutes les réponses (`server` et blocs `location`) : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, et `Content-Security-Policy` stricte (`default-src 'self'`, `script-src 'self'`, `connect-src 'none'`, `form-action 'none'`, `frame-ancestors 'none'`).
-  - Liens sortants vers les sites sources protégés par `rel="noopener noreferrer"` et `referrerPolicy="no-referrer"` avec avertissement de sortie vers un site tiers.
-- **Mentions légales LCEN ([`src/config/legal.ts`](src/config/legal.ts) & [`.env.example`](.env.example))** :
-  - Modale accessible *Mentions légales (LCEN) & Confidentialité (RGPD/LIL)* intégrée au pied de page, configurable au build via les variables `VITE_LEGAL_*` (avec support du régime éditeur personne physique non professionnelle de l'art. 6-III-2 LCEN).
-- **Signalement & droit de rectification ([`CONTRIBUTING.md`](CONTRIBUTING.md))** :
-  - Canal éditorial non nominatif par **e-mail** (`VITE_LEGAL_EDITORIAL_EMAIL`, sans compte GitHub requis) avec procédure contradictoire publique, délai d'examen défini et traçabilité dans [`docs/`](docs/).
-
----
-
-## Architecture, tests & déploiement
-
-### Arborescence principale
-
-```text
-├── docs/
-│   ├── programmes-2027-primaires.md   # Base source verbatim et URLs vérifiées (au 13/12/2026)
-│   ├── programmes-2027.md             # Synthèse documentaire complémentaire
-│   ├── protocole-methodologique.md    # Protocole d'inclusion des 12 candidatures & règles de codage
-│   └── screenshots/                   # Captures Desktop & Mobile
-├── public/
-│   ├── favicon.svg                    # Icône boussole (sans symbole officiel de l'État)
-│   └── candidates/                    # 12 portraits Wikimedia Commons hébergés localement
-├── src/
-│   ├── config/legal.ts                # Configuration LCEN & e-mail éditorial (VITE_LEGAL_*)
-│   ├── data/                          # themes.json (10), questions.json (100), candidates.json (12), positions.json (1 200)
-│   ├── engine/
-│   │   ├── scoring.ts                 # Matrice 5×5, PRIOR_UNDOCUMENTED=0.35, 3 strates, paliers ±5, sensibilité
-│   │   ├── scoring.test.ts            # 17 tests unitaires mathématiques
-│   │   └── corpus.test.ts             # 8 tests d'intégrité corpus, verbatimQuote, polarités et anti-biais
-│   ├── components/                    # Header, HomeView, QuestionnaireView, PrioritiesView, ResultsView, ComparisonMatrix, MethodologyView, Footer, DisclaimerBanner, CandidateAvatar
-│   ├── types/election.ts              # Contrats TypeScript stricts
-│   └── styles/                        # tokens.css & app.css (CSS natif, zéro framework CSS)
-├── .env.example                       # Modèle des variables VITE_LEGAL_* (LCEN)
-├── CONTRIBUTING.md                    # Gouvernance éditoriale, hiérarchie des sources & droit de rectification
-├── Dockerfile                         # Build multi-stage ARM64/x86_64 (node:22-alpine → nginx:alpine)
-└── nginx.conf                         # access_log off, en-têtes sécurité/CSP, fallback SPA, /healthz
-```
-
-### Développement local & tests
-
-```bash
-# Installer les dépendances
-npm install
-
-# Lancer les 25 tests unitaires et d'intégrité documentaire
-npm test
-
-# Vérifier TypeScript et générer le build de production
-npm run build
-
-# Prévisualiser le build en local
-npm run preview
-```
-
-### Déploiement Docker / Coolify
-
-Le dépôt fournit un [`Dockerfile`](Dockerfile) multi-stage (`node:22-alpine` → `nginx:alpine`) compatible **ARM64** et **x86_64** :
-- Expose le port `80` avec fallback SPA (`try_files $uri $uri/ /index.html`).
-- Expose le healthcheck HTTP `GET /healthz` (`200 ok`).
-- Accepte les arguments de build optionnels `VITE_LEGAL_*` (voir [`.env.example`](.env.example)) pour personnaliser la modale LCEN et l'e-mail éditorial sans exposer de secrets au runtime.
+- **Confidentialité par défaut (RGPD art. 9 & loi Informatique et Libertés)** :
+  - Vos opinions politiques étant des données sensibles, **aucune réponse n'est envoyée sur un serveur** et **aucune donnée n'est enregistrée** de manière durable sur votre appareil par défaut : tout disparaît à la fermeture de la page, sans cookie ni outil de suivi.
+  - Une option volontaire (décochée par défaut) permet, sur un appareil personnel, de conserver temporairement votre session pendant **24 heures maximum**.
+  - Un bouton permanent **« Effacer mes réponses maintenant »** dans l'en-tête supprime immédiatement vos réponses.
+- **Mentions légales (LCEN)** : une fenêtre dédiée *Mentions légales & Confidentialité* est accessible depuis le pied de page.
+- **Signalement & droit de rectification ([`CONTRIBUTING.md`](CONTRIBUTING.md))** : toute erreur de codage ou source plus récente peut être signalée par e-mail (sans compte GitHub requis) selon une procédure contradictoire publique et transparente.

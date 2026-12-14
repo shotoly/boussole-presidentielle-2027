@@ -84,8 +84,8 @@ export function NetworkStatusBanner({
             Réseau lent
           </span>
           <p className="network-banner__text">
-            Connexion lente détectée — L&apos;application est déjà chargée : vos réponses et
-            résultats s&apos;affichent instantanément sans requête réseau.
+            Connexion lente détectée — La page est déjà chargée : vos réponses et résultats
+            s&apos;affichent instantanément.
           </p>
           <button
             type="button"

@@ -393,10 +393,9 @@ export function ResultsView({
           </span>
           <h1>Vos résultats 2027</h1>
           <p className="hero__lead">
-            Comparaison indicative fondée sur l&apos;<strong>indice de concordance déclarative</strong>{' '}
-            prudent (prior <code>35 %</code> sur les positions non documentées) et sa{' '}
-            <strong>fourchette d&apos;incertitude [min – max]</strong>. Les candidats dans une même
-            tranche de ±{TIE_BAND_POINTS} pts sont regroupés par palier d&apos;ex-æquo.
+            Comparaison indicative fondée sur l&apos;<strong>indice de concordance prudent</strong>{' '}
+            et sa <strong>fourchette d&apos;incertitude [min – max]</strong>. Les candidats dans une
+            même tranche de ±{TIE_BAND_POINTS} points sont regroupés par palier d&apos;ex-æquo.
           </p>
 
           <div className="results-actions">
@@ -446,10 +445,9 @@ export function ResultsView({
                 Sensibilité méthodologique détectée dans le groupe de tête
               </p>
               <p>
-                L&apos;ordre des premiers candidats varie selon la métrique utilisée (matrice 5×5,
-                distance linéaire de Manhattan ou accord directionnel strict). Consultez les
-                fourchettes <code>[min – max]</code> et le détail par axe avant d&apos;interpréter
-                un écart serré.
+                Les résultats en tête sont très proches et peuvent légèrement varier selon la
+                méthode de calcul. Consultez les fourchettes [min – max] et le détail par axe avant
+                d&apos;interpréter un écart serré.
               </p>
             </div>
           )}
@@ -599,8 +597,8 @@ export function ResultsView({
 
           <div role="tabpanel" aria-labelledby="tab-ranking" hidden={activeTab !== 'ranking'}>
             <p className="external-link-notice">
-              Les liens « Source documentée ↗ » quittent Boussole 2027 (<code>no-referrer</code>) :
-              les sites cibles peuvent journaliser votre visite ou déposer leurs propres traceurs.
+              Les liens « Source documentée ↗ » ouvrent des sites externes soumis à leur propre
+              politique de confidentialité.
             </p>
 
             {visibleRankedResults.length === 0 && visibleInsufficientResults.length === 0 && (

@@ -76,8 +76,8 @@ export function Footer({ onOpenMethodology }: FooterProps) {
             <h3>Boussole 2027</h3>
             <p>
               <strong>Initiative citoyenne indépendante</strong> — Site non affilié au Gouvernement
-              français ni au Ministère de l&apos;Intérieur. Traitement en mémoire vive par défaut,
-              aucune donnée collectée côté serveur.
+              français ni au Ministère de l&apos;Intérieur. Vos réponses restent privées sur votre
+              appareil, aucune donnée n&apos;est collectée.
             </p>
           </div>
           <div className="site-footer__col">
@@ -121,10 +121,7 @@ export function Footer({ onOpenMethodology }: FooterProps) {
           </div>
         </div>
         <div className="site-footer__bottom">
-          <span>
-            Boussole 2027 · Données au 13/12/2026 · Liens externes protégés (
-            <code>no-referrer</code>, traceurs tiers possibles)
-          </span>
+          <span>Boussole 2027 · Données au 13/12/2026 · Initiative citoyenne indépendante</span>
           <span>1er tour : 18 avril 2027 · 2nd tour : 2 mai 2027</span>
         </div>
       </div>
@@ -206,29 +203,24 @@ export function Footer({ onOpenMethodology }: FooterProps) {
               <h2>3. Confidentialité — Opinions politiques (RGPD art. 9 &amp; LIL art. 82)</h2>
               <p>
                 Vos réponses portent sur des opinions politiques (données sensibles au sens de
-                l&apos;article 9 du RGPD). Par défaut, l&apos;application fonctionne{' '}
-                <strong>exclusivement en mémoire vive (RAM)</strong> dans votre navigateur :{' '}
-                <code>0</code> octet n&apos;est transmis à un serveur, aucun journal d&apos;accès
-                nominatif n&apos;est conservé et aucune donnée n&apos;est écrite dans{' '}
-                <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code> ou{' '}
-                <code>document.cookie</code>.
+                l&apos;article 9 du RGPD). Par défaut, aucune donnée n&apos;est envoyée sur un
+                serveur et aucune information n&apos;est conservée sur votre appareil : vos réponses
+                disparaissent dès la fermeture de la page, sans aucun cookie ni suivi.
               </p>
               <p>
-                Seule l&apos;activation manuelle de la case opt-in enregistre temporairement votre
-                session dans votre navigateur pour une durée maximale de <strong>24 heures</strong>{' '}
-                (clé <code>boussole-2027-optin-session-v3</code>), effaçable immédiatement via le
-                bouton <em>« Effacer mes réponses maintenant »</em>.
+                Si vous cochez volontairement la case de sauvegarde temporaire, vos réponses sont
+                conservées uniquement sur cet appareil pour une durée maximale de{' '}
+                <strong>24 heures</strong>, et peuvent être effacées immédiatement via le bouton{' '}
+                <em>« Effacer mes réponses maintenant »</em>.
               </p>
             </section>
 
             <section className="legal-modal__section">
               <h2>4. Liens externes</h2>
               <p>
-                Les liens vers les sources documentaires, Wikimedia Commons ou GitHub quittent
-                Boussole 2027 avec l&apos;attribut <code>rel=&quot;noopener noreferrer&quot;</code>{' '}
-                et <code>referrerPolicy=&quot;no-referrer&quot;</code>. Les sites externes visités
-                restent susceptibles de journaliser votre requête ou de déposer leurs propres
-                traceurs.
+                Les liens vers les sources documentaires, Wikimedia Commons ou GitHub ouvrent des
+                sites externes sans transmettre d&apos;information sur votre visite précédente. Les
+                sites visités appliquent leur propre politique de confidentialité.
               </p>
             </section>
           </div>

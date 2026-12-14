@@ -52,10 +52,10 @@ export function HomeView({
           <span className="hero__eyebrow">Présidentielle 2027 · Corpus arrêté au 13 déc. 2026</span>
           <h1>Comparez vos convictions aux programmes 2027</h1>
           <p className="hero__lead">
-            <strong>{fullCount} propositions atomiques</strong> réparties sur{' '}
+            <strong>{fullCount} propositions</strong> réparties sur{' '}
             <strong>{themes.length} axes</strong>,{' '}
             <strong>{candidates.length} candidatures</strong> documentées, priorités (×2) et lignes
-            rouges. Traitement 100 % local en mémoire vive dans votre navigateur.
+            rouges. Vos réponses restent strictement privées sur votre appareil.
           </p>
 
           <fieldset className="mode-selector">
@@ -133,8 +133,8 @@ export function HomeView({
           <div className="privacy-optin-box" role="region" aria-label="Confidentialité de votre session">
             <p className="privacy-optin-box__status">
               <strong>Confidentialité par défaut :</strong> vos réponses et lignes rouges restent
-              exclusivement en mémoire vive (RAM) et disparaissent à la fermeture de l&apos;onglet (
-              <code>0</code> octet stocké sur disque, aucun cookie, aucune requête serveur).
+              strictement sur votre appareil et disparaissent dès la fermeture de la page (aucun
+              compte, aucun suivi, aucun envoi).
             </p>
             <label className="privacy-optin-box__label" htmlFor="home-optin-storage">
               <input
@@ -144,8 +144,8 @@ export function HomeView({
                 onChange={(e) => onTogglePersistOptIn(e.target.checked)}
               />
               <span>
-                Sauvegarder temporairement ma session sur cet appareil (24 h max — déconseillé sur
-                poste partagé)
+                Conserver temporairement mes réponses sur cet appareil (24 h max — déconseillé sur
+                un appareil partagé)
               </span>
             </label>
           </div>
@@ -166,9 +166,9 @@ export function HomeView({
               <span className="stat-card__label">Candidatures suivies</span>
             </div>
             <div className="stat-card">
-              <span className="stat-card__value">{persistOptIn ? '24 h' : '0 octet'}</span>
+              <span className="stat-card__value">{persistOptIn ? '24 h' : '0'}</span>
               <span className="stat-card__label">
-                {persistOptIn ? 'Opt-in temporaire actif' : 'Stocké par défaut (RAM)'}
+                {persistOptIn ? 'Sauvegarde temporaire active' : 'Donnée envoyée'}
               </span>
             </div>
           </div>
@@ -179,8 +179,8 @@ export function HomeView({
               Sources officielles et parlementaires vérifiables, classées par niveau de preuve,
               arrêtées au <strong>13 décembre 2026</strong> (hors comparateurs tiers). La liste
               officielle des candidatures sera arrêtée par le Conseil constitutionnel en{' '}
-              <strong>mars 2027</strong>. Les positions non documentées (<code>null</code>) sont
-              prises en compte de manière transparente via une fourchette d&apos;incertitude.
+              <strong>mars 2027</strong>. Les positions non documentées sont prises en compte de
+              manière transparente via une fourchette d&apos;incertitude.
             </p>
           </div>
         </div>
@@ -230,9 +230,8 @@ export function HomeView({
           </div>
 
           <p className="external-link-notice">
-            Les liens externes ci-dessous quittent Boussole 2027 (<code>no-referrer</code>) : les
-            sites cibles des campagnes peuvent journaliser votre visite ou déposer leurs propres
-            traceurs.
+            Les liens ci-dessous ouvrent des sites externes (campagnes, institutions) qui appliquent
+            leur propre politique de confidentialité.
           </p>
 
           <ul className="candidates-grid">

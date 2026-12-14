@@ -80,8 +80,8 @@ export function ComparisonMatrix({
   return (
     <div>
       <p className="external-link-notice">
-        Les liens vers les sources documentaires ouvrent des sites externes (<code>no-referrer</code>
-        ) susceptibles de journaliser votre consultation ou de déposer leurs propres traceurs.
+        Les liens vers les sources documentaires ouvrent des sites externes soumis à leur propre
+        politique de confidentialité.
       </p>
 
       <div className="filters-bar" role="region" aria-label="Filtres du comparatif détaillé">
@@ -207,7 +207,7 @@ export function ComparisonMatrix({
                                 <span className={`badge badge--${agreement}`}>
                                   {isValidScore(rawScore)
                                     ? `${SHORT_SCORE_LABELS[rawScore]} (${rawScore > 0 ? `+${rawScore}` : rawScore}) · ${isExcludedPre2025 ? 'Exclue du calcul' : agreementText}`
-                                    : 'Non documenté (prior 35 %)'}
+                                    : 'Non documenté'}
                                 </span>
                               </div>
 
@@ -288,8 +288,8 @@ export function ComparisonMatrix({
                                   </a>
                                 ) : (
                                   <span className="position-card__empty-source">
-                                    Aucune source vérifiée au 13/12/2026 — intégrée via prior
-                                    prudent (35 %) et bornée dans [0–100 %].
+                                    Aucune source vérifiée au 13/12/2026 — pris en compte avec
+                                    prudence dans la fourchette d&apos;incertitude.
                                   </span>
                                 )}
                               </div>
