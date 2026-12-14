@@ -8,6 +8,7 @@ import type {
   Question,
   QuestionImportance,
   QuestionWeights,
+  RedlineNuanced,
   RedlineStrictMode,
   RedlineUndocumented,
   RedlineViolation,
@@ -26,26 +27,27 @@ export const MIN_COMMON_MEASURES = 5;
 export const MIN_EXTENDED_COVERAGE = 0.3;
 export const MIN_EXTENDED_COMMON_MEASURES = 25;
 export const LOW_COVERAGE_THRESHOLD = 0.75;
-export const PRIOR_UNDOCUMENTED = 0.35;
-export const MISSING_WEIGHT_PENALTY_FACTOR = 0.25;
+export const PRIOR_UNDOCUMENTED = 0.25;
+export const MISSING_WEIGHT_PENALTY_FACTOR = 1.0;
+export const NON_STANDARD_ZERO_AGREEMENT = 0.75;
 export const TIE_BAND_POINTS = 5;
 
 /**
  * Symmetric 5x5 agreement matrix between user score u and candidate score s.
  * - u === s (including 0 vs 0 for standard positions): 1.00
  * - Same camp, 1 step apart (+2 vs +1, -2 vs -1): 0.80
- * - Moderate vs intermediate (±1 vs 0, 0 vs ±1): 0.65
- * - Radical vs intermediate (±2 vs 0, 0 vs ±2): 0.40
+ * - Moderate vs intermediate (±1 vs 0, 0 vs ±1): 0.55
+ * - Radical vs intermediate (±2 vs 0, 0 vs ±2): 0.30
  * - Mild cleavage crossing (+1 vs -1): 0.20
  * - Strong cleavage crossing (±2 vs ∓1): 0.10
  * - Frontal opposition (+2 vs -2): 0.00
  */
 export const AGREEMENT_MATRIX: Record<ScoreValue, Record<ScoreValue, number>> = {
-  [-2]: { [-2]: 1.0, [-1]: 0.8, [0]: 0.4, [1]: 0.1, [2]: 0.0 },
-  [-1]: { [-2]: 0.8, [-1]: 1.0, [0]: 0.65, [1]: 0.2, [2]: 0.1 },
-  [0]: { [-2]: 0.4, [-1]: 0.65, [0]: 1.0, [1]: 0.65, [2]: 0.4 },
-  [1]: { [-2]: 0.1, [-1]: 0.2, [0]: 0.65, [1]: 1.0, [2]: 0.8 },
-  [2]: { [-2]: 0.0, [-1]: 0.1, [0]: 0.4, [1]: 0.8, [2]: 1.0 },
+  [-2]: { [-2]: 1.0, [-1]: 0.8, [0]: 0.3, [1]: 0.1, [2]: 0.0 },
+  [-1]: { [-2]: 0.8, [-1]: 1.0, [0]: 0.55, [1]: 0.2, [2]: 0.1 },
+  [0]: { [-2]: 0.3, [-1]: 0.55, [0]: 1.0, [1]: 0.55, [2]: 0.3 },
+  [1]: { [-2]: 0.1, [-1]: 0.2, [0]: 0.55, [1]: 1.0, [2]: 0.8 },
+  [2]: { [-2]: 0.0, [-1]: 0.1, [0]: 0.3, [1]: 0.8, [2]: 1.0 },
 };
 
 export type AgreementKind =
@@ -106,11 +108,7 @@ function isNonStandardZero(
   candidateScore: ScoreValue,
   positionType: PositionType,
 ): boolean {
-  return (
-    userScore === 0 &&
-    candidateScore === 0 &&
-    (positionType === 'conditional_or_local' || positionType === 'radical_supersede')
-  );
+  return userScore === 0 && candidateScore === 0 && positionType !== 'standard';
 }
 
 /**
@@ -118,7 +116,7 @@ function isNonStandardZero(
  * - Skipped / no opinion (u === null) is excluded (returns null).
  * - Intermediate / nuanced (u === 0) IS included in the calculation.
  * - Undocumented candidate position (s === null) is excluded (returns null).
- * - Non-standard 0 ('conditional_or_local' or 'radical_supersede') caps 0 vs 0 at 0.50.
+ * - Non-standard 0 ('conditional_or_local' or 'radical_supersede') caps 0 vs 0 at 0.75.
  */
 export function computePairAgreement(
   userScore: NullableScore,
@@ -129,14 +127,14 @@ export function computePairAgreement(
     return null;
   }
   if (isNonStandardZero(userScore, candidateScore, positionType)) {
-    return 0.5;
+    return NON_STANDARD_ZERO_AGREEMENT;
   }
   return AGREEMENT_MATRIX[userScore][candidateScore];
 }
 
 /**
  * Normalized linear Manhattan agreement in [0, 1].
- * Caps 0 vs 0 at 0.50 for 'conditional_or_local' and 'radical_supersede'.
+ * Caps 0 vs 0 at 0.75 for non-standard positions.
  */
 export function computeManhattanAgreement(
   userScore: NullableScore,
@@ -147,14 +145,14 @@ export function computeManhattanAgreement(
     return null;
   }
   if (isNonStandardZero(userScore, candidateScore, positionType)) {
-    return 0.5;
+    return NON_STANDARD_ZERO_AGREEMENT;
   }
   return 1 - Math.abs(userScore - candidateScore) / 4;
 }
 
 /**
  * Strict directional agreement in [0, 1].
- * - 0 vs 0: 0.50 for conditional_or_local / radical_supersede, 1.00 for standard.
+ * - 0 vs 0: 0.75 for non-standard positions, 1.00 for standard.
  * - 0 vs non-zero: 0.00.
  * - Same sign (u * s > 0): 1.00.
  * - Opposite sign (u * s < 0): 0.00.
@@ -168,9 +166,7 @@ export function computeDirectionalAgreement(
     return null;
   }
   if (userScore === 0 && candidateScore === 0) {
-    return positionType === 'conditional_or_local' || positionType === 'radical_supersede'
-      ? 0.5
-      : 1.0;
+    return positionType !== 'standard' ? NON_STANDARD_ZERO_AGREEMENT : 1.0;
   }
   if (userScore === 0 || candidateScore === 0) {
     return 0.0;
@@ -185,10 +181,7 @@ export function isRedlineViolation(
   if (!isValidScore(userScore) || !isValidScore(candidateScore)) {
     return false;
   }
-  if (userScore * candidateScore < 0) {
-    return true;
-  }
-  return Math.abs(userScore) === 2 && candidateScore === 0;
+  return userScore * candidateScore < 0;
 }
 
 interface SubsetCalculation {
@@ -208,19 +201,23 @@ interface SubsetCalculation {
 }
 
 function computeBayesianAdjusted(
-  rawPct: number,
+  agreementSum: number,
   comparedWeight: number,
   missingWeight: number,
 ): number {
   const effectiveMissingWeight = MISSING_WEIGHT_PENALTY_FACTOR * Math.max(0, missingWeight);
-  const denom = comparedWeight + effectiveMissingWeight;
-  if (denom <= 0) {
+  const totalWeight = comparedWeight + effectiveMissingWeight;
+  if (totalWeight <= 0) {
     return clampPercentage(100 * PRIOR_UNDOCUMENTED);
   }
-  const bayesianAdjusted =
-    100 *
-    ((comparedWeight * (rawPct / 100) + effectiveMissingWeight * PRIOR_UNDOCUMENTED) / denom);
-  return clampPercentage(Math.min(rawPct, bayesianAdjusted));
+  if (comparedWeight <= 0) {
+    return clampPercentage(100 * PRIOR_UNDOCUMENTED);
+  }
+  const rawPct = clampPercentage(100 * (agreementSum / comparedWeight));
+  const pEff = Math.min(rawPct / 100, PRIOR_UNDOCUMENTED);
+  return clampPercentage(
+    100 * ((agreementSum + pEff * effectiveMissingWeight) / totalWeight),
+  );
 }
 
 function getEffectiveCandidateScore(
@@ -331,16 +328,20 @@ function computeSubsetAgreement(
 
   const missingWeight = Math.max(0, answeredWeight - comparedWeight);
   const rawProximity = clampPercentage(100 * (sumMatrix / comparedWeight));
-  const adjustedProximity = computeBayesianAdjusted(rawProximity, comparedWeight, missingWeight);
+  const adjustedProximity = computeBayesianAdjusted(sumMatrix, comparedWeight, missingWeight);
   const minPossible = clampPercentage(100 * (sumMatrix / answeredWeight));
   const maxPossible = clampPercentage(
     100 * ((sumMatrix + 1.0 * missingWeight) / answeredWeight),
   );
   const manhattanRaw = clampPercentage(100 * (sumManhattan / comparedWeight));
   const directionalRaw = clampPercentage(100 * (sumDirectional / comparedWeight));
-  const manhattanAdjusted = computeBayesianAdjusted(manhattanRaw, comparedWeight, missingWeight);
+  const manhattanAdjusted = computeBayesianAdjusted(
+    sumManhattan,
+    comparedWeight,
+    missingWeight,
+  );
   const directionalAdjusted = computeBayesianAdjusted(
-    directionalRaw,
+    sumDirectional,
     comparedWeight,
     missingWeight,
   );
@@ -365,14 +366,17 @@ function computeSubsetAgreement(
 export function getRedlineStratum(
   result: CandidateResult,
   mode: RedlineStrictMode,
-): 0 | 1 | 2 {
+): 0 | 1 | 2 | 3 {
   if (mode === 'off') {
     return 0;
   }
   if (result.redlineViolations.length > 0) {
+    return 3;
+  }
+  if (result.redlineUndocumented.length > 0) {
     return 2;
   }
-  if (mode === 'strict' && result.redlineUndocumented.length > 0) {
+  if (result.redlineNuanced.length > 0) {
     return 1;
   }
   return 0;
@@ -403,12 +407,6 @@ function compareCandidateResultsByScore(
     if (stratumA !== stratumB) {
       return stratumA - stratumB;
     }
-    if (
-      stratumA === 2 &&
-      a.redlineViolations.length !== b.redlineViolations.length
-    ) {
-      return a.redlineViolations.length - b.redlineViolations.length;
-    }
   }
 
   const scoreA = getScore(a);
@@ -433,10 +431,23 @@ function compareCandidateResultsByScore(
   return a.candidate.name.localeCompare(b.candidate.name, 'fr');
 }
 
+export function computeDynamicTieBandDelta(
+  comparedCount: number,
+  bandWidth: number,
+): number {
+  return Math.max(
+    4,
+    Math.min(
+      12,
+      Math.round(25 / Math.sqrt(Math.max(5, comparedCount)) + 0.15 * bandWidth),
+    ),
+  );
+}
+
 export function assignDisplayTieBands(
   sortedRankedResults: CandidateResult[],
   mode: RedlineStrictMode = 'strict',
-  tieBandPoints: number = TIE_BAND_POINTS,
+  fixedTieBandPoints?: number,
 ): TieBandGroup[] {
   const ranked = sortedRankedResults.filter((r) => !r.insufficientData);
   const groups: TieBandGroup[] = [];
@@ -448,13 +459,30 @@ export function assignDisplayTieBands(
     const score = candidate.adjustedProximity;
     const leaderScore = bandLeader?.adjustedProximity ?? null;
 
-    const startsNewBand =
+    let startsNewBand =
       !currentGroup ||
       !bandLeader ||
       currentGroup.stratum !== stratum ||
       leaderScore === null ||
-      score === null ||
-      leaderScore - score > tieBandPoints + 1e-9;
+      score === null;
+
+    if (!startsNewBand && bandLeader && leaderScore !== null && score !== null) {
+      let delta: number;
+      if (fixedTieBandPoints !== undefined) {
+        delta = fixedTieBandPoints;
+      } else {
+        const nComp = Math.min(bandLeader.comparedCount, candidate.comparedCount);
+        const leaderWidth = bandLeader.proximityBand
+          ? bandLeader.proximityBand[1] - bandLeader.proximityBand[0]
+          : 0;
+        const candidateWidth = candidate.proximityBand
+          ? candidate.proximityBand[1] - candidate.proximityBand[0]
+          : 0;
+        const bandWidth = Math.max(leaderWidth, candidateWidth);
+        delta = computeDynamicTieBandDelta(nComp, bandWidth);
+      }
+      startsNewBand = leaderScore - score > delta + 1e-9;
+    }
 
     if (startsNewBand) {
       bandLeader = candidate;
@@ -476,9 +504,9 @@ export function assignDisplayTieBands(
 export function countWithinTieBand(
   sortedRankedResults: CandidateResult[],
   mode: RedlineStrictMode = 'strict',
-  tieBandPoints: number = TIE_BAND_POINTS,
+  fixedTieBandPoints?: number,
 ): number {
-  const groups = assignDisplayTieBands(sortedRankedResults, mode, tieBandPoints);
+  const groups = assignDisplayTieBands(sortedRankedResults, mode, fixedTieBandPoints);
   return groups[0]?.items.length ?? 0;
 }
 
@@ -493,7 +521,7 @@ function computeRankSensitivityWarning(
 
   const topSize = Math.min(
     ranked.length,
-    Math.max(3, countWithinTieBand(ranked, mode, TIE_BAND_POINTS)),
+    Math.max(3, countWithinTieBand(ranked, mode)),
   );
   const primaryIds = ranked.map((r) => r.candidate.id);
   const primaryTop = primaryIds.slice(0, topSize);
@@ -541,10 +569,6 @@ export function sortCandidateResults(
     ...r,
     rankSensitivityWarning: warning,
   }));
-}
-
-function mean(values: number[]): number {
-  return values.reduce((acc, v) => acc + v, 0) / values.length;
 }
 
 export function calculateResults(
@@ -619,56 +643,104 @@ export function calculateResults(
     let proximityBand: [number, number] | null = null;
     let manhattanProximity: number | null = null;
     let directionalProximity: number | null = null;
+    let weightedDynamicCoverageRate = 0;
 
     if (weightingMode === 'theme-equal') {
       const activeThemeCalcs = themeCalcs.filter(
         ({ themeItem }) => themeItem.answeredInTheme > 0,
       );
       if (overall.comparedCount > 0 && activeThemeCalcs.length > 0) {
-        const comparedThemeRaws = activeThemeCalcs
-          .filter(({ themeItem }) => themeItem.comparedCount > 0 && themeItem.rawProximity !== null)
-          .map(({ themeItem }) => themeItem.rawProximity as number);
+        let rawWeightSum = 0;
+        let rawSum = 0;
+        let manhattanRawWeightSum = 0;
+        let manhattanRawSum = 0;
+        let directionalRawWeightSum = 0;
+        let directionalRawSum = 0;
 
-        rawProximity =
-          comparedThemeRaws.length > 0 ? clampPercentage(mean(comparedThemeRaws)) : null;
-
-        const minBand = clampPercentage(
-          mean(activeThemeCalcs.map(({ themeItem }) => themeItem.proximityBand![0])),
-        );
-        const maxBand = clampPercentage(
-          mean(activeThemeCalcs.map(({ themeItem }) => themeItem.proximityBand![1])),
-        );
-        proximityBand = [minBand, maxBand];
-
-        if (rawProximity !== null) {
-          const c = overall.weightedCoverageRate;
-          const shrunk = computeBayesianAdjusted(rawProximity, c, 1 - c);
-          adjustedProximity = clampPercentage(Math.max(minBand, Math.min(rawProximity, shrunk)));
+        for (const { themeItem, calc } of activeThemeCalcs) {
+          const uT = Math.min(1, themeItem.answeredInTheme / 3);
+          if (calc.comparedWeight > 0 && calc.rawProximity !== null) {
+            rawWeightSum += uT;
+            rawSum += uT * calc.rawProximity;
+          }
+          if (calc.comparedWeight > 0 && calc.manhattanRaw !== null) {
+            manhattanRawWeightSum += uT;
+            manhattanRawSum += uT * calc.manhattanRaw;
+          }
+          if (calc.comparedWeight > 0 && calc.directionalRaw !== null) {
+            directionalRawWeightSum += uT;
+            directionalRawSum += uT * calc.directionalRaw;
+          }
         }
 
-        const comparedManhattanRaws = activeThemeCalcs
-          .filter(({ calc }) => calc.comparedCount > 0 && calc.manhattanRaw !== null)
-          .map(({ calc }) => calc.manhattanRaw as number);
-        manhattanProximity =
-          comparedManhattanRaws.length > 0
-            ? computeBayesianAdjusted(
-                clampPercentage(mean(comparedManhattanRaws)),
-                overall.weightedCoverageRate,
-                1 - overall.weightedCoverageRate,
-              )
+        rawProximity = rawWeightSum > 0 ? clampPercentage(rawSum / rawWeightSum) : null;
+        const manhattanRawGlobal =
+          manhattanRawWeightSum > 0
+            ? clampPercentage(manhattanRawSum / manhattanRawWeightSum)
+            : null;
+        const directionalRawGlobal =
+          directionalRawWeightSum > 0
+            ? clampPercentage(directionalRawSum / directionalRawWeightSum)
             : null;
 
-        const comparedDirectionalRaws = activeThemeCalcs
-          .filter(({ calc }) => calc.comparedCount > 0 && calc.directionalRaw !== null)
-          .map(({ calc }) => calc.directionalRaw as number);
-        directionalProximity =
-          comparedDirectionalRaws.length > 0
-            ? computeBayesianAdjusted(
-                clampPercentage(mean(comparedDirectionalRaws)),
-                overall.weightedCoverageRate,
-                1 - overall.weightedCoverageRate,
-              )
-            : null;
+        const silentThemePct =
+          rawProximity !== null
+            ? clampPercentage(100 * Math.min(rawProximity / 100, PRIOR_UNDOCUMENTED))
+            : clampPercentage(100 * PRIOR_UNDOCUMENTED);
+        const silentManhattanPct =
+          manhattanRawGlobal !== null
+            ? clampPercentage(100 * Math.min(manhattanRawGlobal / 100, PRIOR_UNDOCUMENTED))
+            : clampPercentage(100 * PRIOR_UNDOCUMENTED);
+        const silentDirectionalPct =
+          directionalRawGlobal !== null
+            ? clampPercentage(100 * Math.min(directionalRawGlobal / 100, PRIOR_UNDOCUMENTED))
+            : clampPercentage(100 * PRIOR_UNDOCUMENTED);
+
+        let weightSum = 0;
+        let adjSum = 0;
+        let minBandSum = 0;
+        let maxBandSum = 0;
+        let covSum = 0;
+        let manhattanSum = 0;
+        let directionalSum = 0;
+
+        for (const { themeItem, calc } of activeThemeCalcs) {
+          const uT = Math.min(1, themeItem.answeredInTheme / 3);
+          const isSilentTheme = calc.comparedWeight === 0;
+          const themeAdj = isSilentTheme
+            ? silentThemePct
+            : (calc.adjustedProximity ?? silentThemePct);
+          const themeManhattan = isSilentTheme
+            ? silentManhattanPct
+            : (calc.manhattanAdjusted ?? silentManhattanPct);
+          const themeDirectional = isSilentTheme
+            ? silentDirectionalPct
+            : (calc.directionalAdjusted ?? silentDirectionalPct);
+
+          if (isSilentTheme) {
+            themeItem.adjustedProximity = silentThemePct;
+            themeItem.proximity = silentThemePct;
+          }
+
+          weightSum += uT;
+          adjSum += uT * themeAdj;
+          minBandSum += uT * (themeItem.proximityBand ? themeItem.proximityBand[0] : 0);
+          maxBandSum += uT * (themeItem.proximityBand ? themeItem.proximityBand[1] : 100);
+          covSum += uT * themeItem.weightedCoverageRate;
+          manhattanSum += uT * themeManhattan;
+          directionalSum += uT * themeDirectional;
+        }
+
+        if (weightSum > 0) {
+          adjustedProximity = clampPercentage(adjSum / weightSum);
+          proximityBand = [
+            clampPercentage(minBandSum / weightSum),
+            clampPercentage(maxBandSum / weightSum),
+          ];
+          weightedDynamicCoverageRate = covSum / weightSum;
+          manhattanProximity = clampPercentage(manhattanSum / weightSum);
+          directionalProximity = clampPercentage(directionalSum / weightSum);
+        }
       }
     } else if (overall.comparedCount > 0 && overall.answeredWeight > 0) {
       rawProximity = overall.rawProximity;
@@ -676,17 +748,19 @@ export function calculateResults(
       proximityBand = overall.proximityBand;
       manhattanProximity = overall.manhattanAdjusted;
       directionalProximity = overall.directionalAdjusted;
+      weightedDynamicCoverageRate = overall.weightedCoverageRate;
     }
 
     const redlineViolations: RedlineViolation[] = [];
     const redlineUndocumented: RedlineUndocumented[] = [];
+    const redlineNuanced: RedlineNuanced[] = [];
 
     for (const question of questions) {
       if (questionWeights[question.id] !== 'redline') {
         continue;
       }
       const userScore = userAnswers[question.id] ?? null;
-      if (!isValidScore(userScore)) {
+      if (!isDirectionalScore(userScore)) {
         continue;
       }
       const pos = positionMap.get(`${candidate.id}::${question.id}`);
@@ -711,6 +785,14 @@ export function calculateResults(
           candidateScore,
           summary: pos?.summary ?? '',
         });
+      } else if (candidateScore === 0) {
+        redlineNuanced.push({
+          questionId: question.id,
+          questionNumber: question.number,
+          statement: question.statement,
+          userScore,
+          summary: pos?.summary ?? '',
+        });
       }
     }
 
@@ -718,13 +800,14 @@ export function calculateResults(
       questions.length > 0 ? overall.documentedInSubset / questions.length : 0;
     const dynamicCoverageRate =
       overall.answeredInSubset > 0 ? overall.comparedCount / overall.answeredInSubset : 0;
-    const weightedDynamicCoverageRate = overall.weightedCoverageRate;
     const meetsCoverageThreshold =
       weightedDynamicCoverageRate >= MIN_DYNAMIC_COVERAGE ||
       (overall.comparedCount >= MIN_EXTENDED_COMMON_MEASURES &&
         weightedDynamicCoverageRate >= MIN_EXTENDED_COVERAGE);
     const insufficientData =
-      !meetsCoverageThreshold || overall.comparedCount < MIN_COMMON_MEASURES;
+      overall.comparedCount === 0 ||
+      !meetsCoverageThreshold ||
+      overall.comparedCount < MIN_COMMON_MEASURES;
     const lowCoverageWarning =
       !insufficientData &&
       (weightedDynamicCoverageRate < LOW_COVERAGE_THRESHOLD ||
@@ -752,6 +835,7 @@ export function calculateResults(
       lowCoverageWarning,
       redlineViolations,
       redlineUndocumented,
+      redlineNuanced,
       totalQuestions: questions.length,
       byTheme,
     };

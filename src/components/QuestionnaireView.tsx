@@ -41,7 +41,7 @@ const IMPORTANCE_OPTIONS: Array<{
 }> = [
   { value: 'normal', label: 'Standard (×1)', shortLabel: 'Standard', hint: 'Poids normal' },
   { value: 'priority', label: 'Prioritaire (×2)', shortLabel: 'Priorité ×2', hint: 'Compte double' },
-  { value: 'redline', label: 'Ligne rouge', shortLabel: 'Ligne rouge', hint: '×2 + alerte veto' },
+  { value: 'redline', label: 'Ligne rouge (×2 + veto)', shortLabel: 'Ligne rouge', hint: '×2 + veto' },
 ];
 
 function formatScoreCode(value: ScoreValue): string {
@@ -165,7 +165,6 @@ export function QuestionnaireView({
               <strong>
                 Question {currentIndex + 1} / {questions.length}
               </strong>
-              <span className="quiz-progress-header__ref">Réf. P{currentQuestion.number}</span>
               <span className="quiz-progress-header__theme">{currentTheme?.shortLabel}</span>
             </span>
             <span className="quiz-progress-header__count">
@@ -236,8 +235,8 @@ export function QuestionnaireView({
                       } ${isCurrent ? 'question-dot--current' : ''} ${
                         imp === 'redline' ? 'question-dot--redline' : ''
                       }`}
-                      title={`Étape ${idx + 1} · Proposition P${q.number}`}
-                      aria-label={`Étape ${idx + 1}, Proposition ${q.number} (${statusLabel}${impLabel})`}
+                      title={`Étape ${idx + 1}`}
+                      aria-label={`Étape ${idx + 1} (${statusLabel}${impLabel})`}
                       aria-current={isCurrent ? 'true' : undefined}
                       onClick={() => onChangeIndex(idx)}
                     >
@@ -288,7 +287,6 @@ export function QuestionnaireView({
             <span className="question-card__theme">
               Axe {currentThemeIndex + 1} · {currentTheme?.shortLabel}
             </span>
-            <span className="question-card__num-pill">Proposition P{currentQuestion.number}</span>
           </div>
 
           <h2 id="question-heading" className="question-card__statement">
@@ -315,8 +313,8 @@ export function QuestionnaireView({
                   ))}
                 </ul>
                 <span className="context-box__ext-hint">
-                  Ces liens ouvrent des sites externes soumis à leur propre politique de
-                  confidentialité.
+                  Une confirmation s&apos;affichera avant d&apos;ouvrir tout site externe (soumis
+                  à sa propre politique de confidentialité).
                 </span>
               </div>
             )}

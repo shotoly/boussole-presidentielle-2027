@@ -6,48 +6,50 @@ Ce document fixe de manière publique et vérifiable les règles d'admissibilit�
 
 ---
 
-## 1. Canaux de signalement (sans compte GitHub requis)
+## 1. Protocole de gel du corpus (*Corpus Snapshot Freeze*) et canaux de contribution
 
-### Voie principale — E-mail éditorial non nominatif
+### 1.1 Gel daté du corpus (pas d'actualisation ad hoc au fil de l'eau)
 
-Pour signaler une erreur factuelle, une évolution de programme ou exercer un droit de rectification, **aucun compte GitHub n'est requis**. Écrivez directement à l'adresse éditoriale configurée via `VITE_LEGAL_EDITORIAL_EMAIL` (également affichée dans la modale *Mentions légales & Confidentialité* et la vue *Méthodologie & Sources* de l'application ; valeur de repli générique : `contact-editorial@boussole2027.example`).
+Afin de garantir une parfaite équité entre les 12 candidatures, le corpus de **Boussole 2027** fonctionne par **instantanés datés et gelés** (*Corpus Snapshot Freeze*, gel actuel **V3.1 au 13 décembre 2026**). **Aucune modification isolée reçue par courrier électronique n'est intégrée à chaud** entre deux gels datés.
 
-### Voie secondaire — Dépôt source (transparence technique)
+### 1.2 Voie unique d'évolution — Pull Request ou Issue publique tracée
 
-Le code source, le corpus JSON et la documentation de référence sont librement consultables sur le dépôt public :
+Toute proposition de rectification factuelle, de nouveau gel daté ou de mise à jour documentaire passe exclusivement par le dépôt public :
 - <https://github.com/shotoly/boussole-presidentielle-2027>
+
+*(Le courrier électronique éditorial mentionné dans la modale *Mentions légales* reste exclusivement dédié aux obligations légales LCEN/RGPD et au signalement initial redirigeant vers une Issue/PR publique ; il ne déclenche aucune modification unilatérale du corpus hors revue publique.)*
 
 *(Avertissement : la consultation du dépôt GitHub redirige vers un service tiers susceptible de journaliser votre visite ou de déposer des traceurs selon ses propres conditions.)*
 
 ---
 
-## 2. Procédure publique contradictoire de droit de rectification
+## 2. Procédure publique contradictoire (règle des 2 sources et revue symétrique)
 
-La procédure est ouverte à toute **équipe de campagne**, tout **candidat**, tout **mandataire** et tout **citoyen**.
+La procédure est ouverte via *Pull Request* ou *Issue* publique à toute **équipe de campagne**, tout **candidat**, tout **mandataire** et tout **citoyen**.
 
 ### 2.1 Éléments obligatoires à joindre à la demande
 
-Afin que l'arbitrage soit objectif et traçable, toute demande de création, de modification ou de retrait de position doit préciser :
+Afin que l'arbitrage soit objectif et traçable, toute *Pull Request* ou demande de création, de modification ou de retrait de position doit préciser :
 
 1. **La candidature et la question concernées** : nom du candidat (`candidateId`) et numéro ou identifiant de la proposition (`questionId`, de `1` à `100`).
-2. **Une source recevable datée à partir de janvier 2022 (`>= 2022-01`)** : URL publique directe ou référence parlementaire officielle vérifiable (pas de capture d'écran isolée sans lien vérifiable).
-3. **La citation exacte (*verbatim*)** : extrait textuel fidèle issu de la source fournie permettant d'établir sans ambiguïté la position du candidat ou de sa formation politique.
-4. **Le codage proposé et sa justification** : score souhaité sur l'échelle (`-2`, `-1`, `0`, `+1`, `+2`, ou `null` en cas d'absence de prise de position documentée), type de position (`standard`, `conditional_or_local` ou `radical_supersede`) et courte argumentation au regard du barème (`codingRubric`) de la question.
+2. **Au moins deux (2) sources publiques indépendantes datées `>= 2022-01`** : URLs publiques directes ou références parlementaires officielles vérifiables (ex. programme national + compte rendu officiel / presse parlementaire de référence), à l'exclusion de toute capture d'écran isolée.
+3. **La citation exacte (*verbatim*)** : extrait textuel fidèle issu des sources fournies, contenant au moins un mot-clé `topicKeywords` de la question et permettant d'établir sans ambiguïté la position du candidat ou de sa formation nationale.
+4. **Le codage proposé et sa justification** : score souhaité sur l'échelle (`-2`, `-1`, `0`, `+1`, `+2`, ou `null` en cas d'absence de prise de position documentée), type de position (`standard`, `conditional_or_local` ou `radical_supersede` strictement monotone à `|score| === 2`) et courte argumentation au regard du barème (`codingRubric`) de la question.
 
-### 2.2 Délai d'examen et traitement contradictoire
+### 2.2 Délai d'examen et intégration au prochain gel daté
 
-- **Accusé de réception et examen** : toute demande complète reçue via l'e-mail éditorial est examinée sous **5 jours ouvrés** (délai ramené à **48 heures** durant la campagne officielle à partir de mars 2027).
-- **Vérification contradictoire** :
-  - Si la demande émane d'une **équipe de campagne ou d'un candidat** et s'appuie sur une source publique officielle datée `>= 2022-01` (démenti explicite, programme actualisé, vote ou déclaration officielle), la mise à jour est intégrée avec mention de la source la plus récente.
-  - En cas de **position divergente** entre une déclaration récente et un vote ou programme antérieur non rétracté, la rectification retient la position officiellement réaffirmée la plus récente tout en conservant une note factuelle datée dans `codingRationale`.
-  - Si une demande ne satisfait pas aux critères de recevabilité (source antérieure à `2022-01`, fédération locale, pétition isolée, comparateur tiers), un refus motivé est renvoyé au demandeur en précisant les pièces manquantes.
+- **Accusé de réception et examen** : toute *Issue* ou *Pull Request* complète est examinée sous **5 jours ouvrés** (délai ramené à **48 heures** durant la campagne officielle à partir de mars 2027).
+- **Vérification contradictoire et symétrique** :
+  - Toute rectification factuelle d'une erreur matérielle sur une source du **13 décembre 2026 ou antérieure** est corrigée dans un correctif daté de la version gelée après vérification contradictoire.
+  - Les prises de position **postérieures à la date de gel** sont consignées en file d'attente publique et intégrées **simultanément pour l'ensemble des 12 candidatures** lors de la publication du gel suivant (et lors de la bascule légale sur la liste officielle du **Conseil constitutionnel** en mars 2027).
+  - Si une demande ne satisfait pas aux critères de recevabilité (moins de deux sources indépendantes vérifiables, source antérieure à `2022-01`, imputation à un tiers sans mandat national, fédération locale, pétition isolée, comparateur tiers), un refus motivé est publié publiquement sur le fil concerné.
 
 ### 2.3 Traçabilité publique dans `docs/`
 
 Chaque arbitrage accepté ou rectifié donne lieu à :
 1. La mise à jour synchronisée de la source et de l'extrait verbatim dans `docs/programmes-2027-primaires.md` (et, le cas échéant, la consignation de la décision méthodologique dans `docs/protocole-methodologique.md`).
 2. La mise à jour de `src/data/positions.json` (`score`, `positionType`, `summary`, `verbatimQuote`, `codingRationale`, `sourceLabel`, `sourceUrl`, `sourceDate`, `sourceTier`).
-3. Un historique consultable publiquement dans les commits du dépôt et dans les notes de version / documentation du dossier `docs/`.
+3. L'ajout d'une entrée datée dans `docs/CHANGELOG-CORPUS.md` et l'exécution complète de la porte automatisée `src/engine/corpus.test.ts`.
 
 ---
 
@@ -55,7 +57,7 @@ Chaque arbitrage accepté ou rectifié donne lieu à :
 
 Toutes les positions documentées (`score !== null`) doivent respecter des critères uniformes appliqués **symétriquement aux 12 candidatures**.
 
-### 3.1 Les 5 niveaux de preuve (`SourceTier`)
+### 3.1 Les 6 niveaux de preuve (`SourceTier`)
 
 Par ordre décroissant de priorité documentaire :
 
@@ -64,6 +66,7 @@ Par ordre décroissant de priorité documentaire :
 | `primary_campaign_2027` | Programme officiel publié pour la présidentielle 2027, site officiel de campagne 2027, accord de coalition officiel ou livret thématique officiel 2025–2026 |
 | `primary_official_speech_or_bill` | Discours officiel daté, tribune signée, proposition de loi ou amendement déposé par le candidat ou son groupe parlementaire (2025–2026) |
 | `party_platform_or_history` | Programme national de référence du parti du candidat (ex. programme législatif 2024 ou congrès 2025–2026 non démenti par la candidature 2027) |
+| `parliamentary_vote` | Vote nominatif ou scrutin public 2025–2026 à l'Assemblée nationale, au Sénat ou au Parlement européen |
 | `historical_2022_2024` | Programme présidentiel 2022, législatives 2022 ou européennes 2024, ou vote parlementaire `2022-01` à `2024-12` non démenti depuis |
 | `secondary_parliamentary_media` | Compte rendu parlementaire officiel ou média parlementaire institutionnel (Public Sénat, LCP, Assemblée nationale, Sénat) rapportant fidèlement une déclaration ou un vote daté `>= 2025-01` |
 
@@ -87,7 +90,7 @@ Sont automatiquement rejetées (y compris par la suite de tests automatisés) :
 
 Aucune modification de score, de libellé de question ou de source n'est acceptée sans synchronisation complète et validation automatisée :
 
-1. **Citation strictement vérifiable** : chaque `verbatimQuote` non nul dans `src/data/positions.json` doit apparaître textuellement (après normalisation typographique) dans `docs/programmes-2027-primaires.md` ou `docs/programmes-2027.md`, et chaque `sourceUrl` active ainsi que chaque `help.contextSources[].url` doit figurer verbatim dans `docs/programmes-2027-primaires.md`.
+1. **Citation strictement vérifiable et alignement lexical** : chaque `verbatimQuote` non nul dans `src/data/positions.json` doit apparaître textuellement (après normalisation typographique) dans `docs/programmes-2027-primaires.md` ou `docs/programmes-2027.md`, contenir au moins un `topicKeywords` de la question cible, ne pas être réutilisé sur plus de `2` questions par candidat, et chaque `sourceUrl` active ainsi que chaque `help.contextSources[].url` doit figurer verbatim dans `docs/programmes-2027-primaires.md`.
 2. **Absence de paraphrase inventée** : lorsqu'aucune source conforme n'existe pour un couple `(candidat, question)`, la position **doit** rester codée `score: null` avec tous ses champs de source à `null`.
 3. **Suite de tests et build au vert** : toute contribution doit passer sans erreur :
    ```bash

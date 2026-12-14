@@ -3,6 +3,7 @@ import {
   buildPositionMap,
   getAgreementKind,
   getAgreementLabel,
+  isDirectionalScore,
   isHistoricalPre2025,
   isRedlineViolation as checkRedlineViolation,
   isValidScore,
@@ -43,7 +44,7 @@ const SOURCE_TIER_LABELS: Record<SourceTier, string> = {
 };
 
 const POSITION_TYPE_LABELS: Record<Exclude<PositionType, 'standard'>, string> = {
-  conditional_or_local: 'Conditionnelle / locale (0 plafonné à 50 %)',
+  conditional_or_local: 'Conditionnelle / locale (0 plafonné à 75 %)',
   radical_supersede: 'Dépassement radical',
 };
 
@@ -80,8 +81,8 @@ export function ComparisonMatrix({
   return (
     <div>
       <p className="external-link-notice">
-        Les liens vers les sources documentaires ouvrent des sites externes soumis à leur propre
-        politique de confidentialité.
+        Les citations verbatim, justifications et dates sont affichées localement ci-dessous. Tout
+        clic vers une source externe affiche une confirmation de sortie préalable.
       </p>
 
       <div className="filters-bar" role="region" aria-label="Filtres du comparatif détaillé">
@@ -181,7 +182,7 @@ export function ComparisonMatrix({
                           const rawAgreement = getAgreementKind(userScore, effectiveScore);
                           const agreement = isCappedZeroMatch ? 'nuance' : rawAgreement;
                           const agreementText = isCappedZeroMatch
-                            ? 'Accord plafonné (50 %)'
+                            ? 'Accord plafonné (75 %)'
                             : getAgreementLabel(rawAgreement);
 
                           const isRedlineViolation =
@@ -189,8 +190,12 @@ export function ComparisonMatrix({
                             checkRedlineViolation(userScore, effectiveScore);
                           const isRedlineUndocumented =
                             imp === 'redline' &&
-                            isValidScore(userScore) &&
+                            isDirectionalScore(userScore) &&
                             !isValidScore(effectiveScore);
+                          const isRedlineNuanced =
+                            imp === 'redline' &&
+                            isDirectionalScore(userScore) &&
+                            effectiveScore === 0;
 
                           return (
                             <li
@@ -258,6 +263,14 @@ export function ComparisonMatrix({
                                 </p>
                               )}
 
+                              {isRedlineNuanced && (
+                                <p className="position-card__redline-nuanced">
+                                  <span className="badge badge--nuance">
+                                    Position nuancée sur ligne rouge
+                                  </span>
+                                </p>
+                              )}
+
                               <p className="position-card__summary">
                                 {pos?.summary ??
                                   'Non documenté dans les sources vérifiées au 13 décembre 2026.'}
@@ -286,6 +299,10 @@ export function ComparisonMatrix({
                                   >
                                     Source documentée : {pos.sourceLabel} ↗
                                   </a>
+                                ) : pos?.sourceLabel ? (
+                                  <span className="position-card__empty-source">
+                                    Source documentée : {pos.sourceLabel}
+                                  </span>
                                 ) : (
                                   <span className="position-card__empty-source">
                                     Aucune source vérifiée au 13/12/2026 — pris en compte avec

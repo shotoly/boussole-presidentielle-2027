@@ -73,6 +73,58 @@ export function shouldSwapProCon(sessionSeed: number, questionId: string): boole
   return (mulberry32(hash)() >= 0.5);
 }
 
+export function buildStratifiedRounds(
+  pool: readonly Question[],
+  seed: number,
+): Question[] {
+  if (pool.length === 0) {
+    return [];
+  }
+
+  const bucketsByTheme = new Map<string, Question[]>();
+  for (const question of pool) {
+    const existing = bucketsByTheme.get(question.themeId);
+    if (existing) {
+      existing.push(question);
+    } else {
+      bucketsByTheme.set(question.themeId, [question]);
+    }
+  }
+
+  const shuffledBuckets = new Map<string, Question[]>();
+  let maxRounds = 0;
+  let tIdx = 0;
+  for (const [themeId, bucket] of bucketsByTheme.entries()) {
+    const themeSeed = (seed ^ Math.imul(tIdx + 1, 0x85ebca6b)) >>> 0;
+    const shuffled = seededShuffle(bucket, themeSeed);
+    shuffledBuckets.set(themeId, shuffled);
+    if (shuffled.length > maxRounds) {
+      maxRounds = shuffled.length;
+    }
+    tIdx += 1;
+  }
+
+  const themeIds = Array.from(bucketsByTheme.keys());
+  const ordered: Question[] = [];
+
+  for (let r = 0; r < maxRounds; r += 1) {
+    const activeThemeIds = themeIds.filter((themeId) => {
+      const bucket = shuffledBuckets.get(themeId);
+      return bucket !== undefined && r < bucket.length;
+    });
+    const roundSeed = (seed ^ Math.imul(r + 1, 0x9e3779b1)) >>> 0;
+    const shuffledThemes = seededShuffle(activeThemeIds, roundSeed);
+    for (const themeId of shuffledThemes) {
+      const bucket = shuffledBuckets.get(themeId);
+      if (bucket && r < bucket.length) {
+        ordered.push(bucket[r]);
+      }
+    }
+  }
+
+  return ordered;
+}
+
 export function buildQuestionQueue(
   questions: readonly Question[],
   quizMode: QuizMode,
@@ -81,19 +133,20 @@ export function buildQuestionQueue(
 ): Question[] {
   if (quizMode === 'express') {
     const expressQuestions = questions.filter((q) => q.inExpressMode === true);
-    return seededShuffle(expressQuestions, sessionSeed);
+    return buildStratifiedRounds(expressQuestions, sessionSeed);
   }
 
   if (extendedFromExpress) {
     const expressQuestions = questions.filter((q) => q.inExpressMode === true);
     const complementaryQuestions = questions.filter((q) => q.inExpressMode !== true);
-    const expressShuffled = seededShuffle(expressQuestions, sessionSeed);
     const complementarySeed = (sessionSeed ^ 0x9e3779b9) >>> 0;
-    const complementaryShuffled = seededShuffle(complementaryQuestions, complementarySeed);
-    return [...expressShuffled, ...complementaryShuffled];
+    return [
+      ...buildStratifiedRounds(expressQuestions, sessionSeed),
+      ...buildStratifiedRounds(complementaryQuestions, complementarySeed),
+    ];
   }
 
-  return seededShuffle(questions, sessionSeed);
+  return buildStratifiedRounds(questions, sessionSeed);
 }
 
 function isQuizMode(value: unknown): value is QuizMode {

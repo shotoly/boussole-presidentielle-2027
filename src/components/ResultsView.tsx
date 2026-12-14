@@ -4,7 +4,6 @@ import {
   assignDisplayTieBands,
   getRedlineStratum,
   sortCandidateResults,
-  TIE_BAND_POINTS,
 } from '../engine/scoring';
 import type {
   Candidate,
@@ -105,8 +104,32 @@ export function ResultsView({
   );
 
   const tieBandGroups = useMemo(
-    () => assignDisplayTieBands(visibleRankedResults, redlineStrictMode, TIE_BAND_POINTS),
+    () => assignDisplayTieBands(visibleRankedResults, redlineStrictMode),
     [visibleRankedResults, redlineStrictMode],
+  );
+
+  const qualifiedBandGroups = useMemo(
+    () =>
+      tieBandGroups.filter((b) =>
+        redlineStrictMode === 'strict'
+          ? b.stratum <= 1
+          : redlineStrictMode === 'documented-only'
+            ? b.stratum <= 2
+            : true,
+      ),
+    [tieBandGroups, redlineStrictMode],
+  );
+
+  const excludedBandGroups = useMemo(
+    () =>
+      tieBandGroups.filter((b) =>
+        redlineStrictMode === 'strict'
+          ? b.stratum >= 2
+          : redlineStrictMode === 'documented-only'
+            ? b.stratum === 3
+            : false,
+      ),
+    [tieBandGroups, redlineStrictMode],
   );
 
   const visibleInsufficientResults = useMemo(
@@ -181,29 +204,40 @@ export function ResultsView({
 
   const renderCandidateCard = (item: CandidateResult, bandIndex: number | null) => {
     const stratum = getRedlineStratum(item, redlineStrictMode);
-    const isRelegatedViolation = !item.insufficientData && stratum === 2;
-    const isStratum1Silence = !item.insufficientData && stratum === 1;
+    const isDisqualified =
+      !item.insufficientData &&
+      (redlineStrictMode === 'strict'
+        ? stratum >= 2
+        : redlineStrictMode === 'documented-only'
+          ? stratum === 3
+          : false);
     const isTopBand = bandIndex === 1 && stratum === 0 && item.displayProximity !== null;
 
     const scoreText = item.displayProximity !== null ? `${item.displayProximity} %` : '—';
     const rawText = item.rawProximity !== null ? `${Math.round(item.rawProximity)} %` : '—';
     const bandText = formatBand(item.proximityBand);
+    const bandSpread = item.proximityBand ? item.proximityBand[1] - item.proximityBand[0] : 0;
+    const isBandPrimary = bandSpread > 25;
     const weightedCovPct = Math.round(item.weightedDynamicCoverageRate * 100);
     const corpusPct = Math.round(item.corpusCoverageRate * 100);
+
+    const hasViolation = item.redlineViolations.length > 0;
+    const hasUndocRedline = item.redlineUndocumented.length > 0;
+    const hasNuancedRedline = item.redlineNuanced.length > 0;
 
     const hasBadges =
       item.insufficientData ||
       item.lowCoverageWarning ||
-      isRelegatedViolation ||
-      isStratum1Silence ||
-      item.redlineViolations.length > 0 ||
-      item.redlineUndocumented.length > 0;
+      isDisqualified ||
+      hasViolation ||
+      hasUndocRedline ||
+      hasNuancedRedline;
 
     return (
       <li
         key={item.candidate.id}
         className={`result-card ${isTopBand ? 'result-card--top' : ''} ${
-          item.redlineViolations.length > 0 ? 'result-card--redline' : ''
+          hasViolation ? 'result-card--redline' : ''
         }`}
       >
         <div className="result-card__head">
@@ -212,7 +246,7 @@ export function ResultsView({
               <span
                 className="result-card__rank"
                 aria-label={`Palier ${bandIndex}`}
-                title={`Palier ${bandIndex} (marge d'ex-æquo ±${TIE_BAND_POINTS} pts)`}
+                title={`Palier ${bandIndex} (plage dynamique d'indistinguabilité ±4 à ±12 pts)`}
               >
                 P{bandIndex}
               </span>
@@ -222,14 +256,46 @@ export function ResultsView({
               <h3 className="result-card__name">{item.candidate.name}</h3>
               <p className="result-card__party">
                 {item.candidate.party} · {item.candidate.family}
+                {item.candidate.parliamentaryGroup
+                  ? ` · ${item.candidate.parliamentaryGroup}`
+                  : ''}
               </p>
             </div>
           </div>
 
-          <div className="result-card__score-box">
-            <span className="result-card__score-label">Indice prudent</span>
-            <span className="result-card__percent">{scoreText}</span>
-            <span className="result-card__band">Fourchette {bandText}</span>
+          <div
+            className={`result-card__score-box ${
+              isBandPrimary ? 'result-card__score-box--band-first' : ''
+            }`}
+          >
+            {isBandPrimary ? (
+              <>
+                <div className="result-card__primary-metrics result-card__primary-metrics--band-first">
+                  <div className="result-card__metric">
+                    <span className="result-card__score-label">
+                      Fourchette d&apos;incertitude [min – max]
+                    </span>
+                    <span className="result-card__band-value result-card__band-value--primary">
+                      {bandText}
+                    </span>
+                  </div>
+                </div>
+                <span className="result-card__prudent-secondary">
+                  Indice prudent : <strong>{scoreText}</strong>
+                </span>
+              </>
+            ) : (
+              <div className="result-card__primary-metrics">
+                <div className="result-card__metric">
+                  <span className="result-card__score-label">Indice prudent</span>
+                  <span className="result-card__percent">{scoreText}</span>
+                </div>
+                <div className="result-card__metric">
+                  <span className="result-card__score-label">Fourchette [min – max]</span>
+                  <span className="result-card__band-value">{bandText}</span>
+                </div>
+              </div>
+            )}
             <span className="result-card__coverage">
               Brut doc. {rawText} · Couv. pondérée {weightedCovPct} %
             </span>
@@ -278,15 +344,10 @@ export function ResultsView({
                   Couverture &lt; 75 %
                 </span>
               )}
-              {isRelegatedViolation && (
-                <span className="badge badge--relegated">Relégué (ligne rouge)</span>
+              {isDisqualified && (
+                <span className="badge badge--relegated">Candidat écarté (ligne rouge)</span>
               )}
-              {isStratum1Silence && (
-                <span className="badge badge--warning">
-                  Ligne rouge non garantie — silence du candidat
-                </span>
-              )}
-              {item.redlineViolations.length > 0 && (
+              {hasViolation && (
                 <span className="badge badge--desaccord-fort">
                   {item.redlineViolations.length} ligne
                   {item.redlineViolations.length > 1 ? 's' : ''} rouge
@@ -294,14 +355,25 @@ export function ResultsView({
                   {item.redlineViolations.length > 1 ? 's' : ''}
                 </span>
               )}
-              {!isStratum1Silence && item.redlineUndocumented.length > 0 && (
+              {hasUndocRedline && (
                 <span
-                  className="badge badge--passe"
+                  className="badge badge--warning"
                   title={item.redlineUndocumented
                     .map((u) => `P${u.questionNumber}. ${u.statement}`)
                     .join(' · ')}
                 >
-                  Ligne rouge non documentée ({item.redlineUndocumented.length})
+                  Ligne rouge non garantie — silence ({item.redlineUndocumented.length})
+                </span>
+              )}
+              {hasNuancedRedline && (
+                <span
+                  className="badge badge--nuance"
+                  title={item.redlineNuanced
+                    .map((n) => `P${n.questionNumber}. ${n.statement}`)
+                    .join(' · ')}
+                >
+                  Position nuancée sur ligne rouge
+                  {item.redlineNuanced.length > 1 ? ` (${item.redlineNuanced.length})` : ''}
                 </span>
               )}
             </div>
@@ -395,7 +467,9 @@ export function ResultsView({
           <p className="hero__lead">
             Comparaison indicative fondée sur l&apos;<strong>indice de concordance prudent</strong>{' '}
             et sa <strong>fourchette d&apos;incertitude [min – max]</strong>. Les candidats dans une
-            même tranche de ±{TIE_BAND_POINTS} points sont regroupés par palier d&apos;ex-æquo.
+            même plage dynamique d&apos;indistinguabilité (<strong>±4 à ±12 points</strong> selon
+            les mesures comparées et la largeur d&apos;intervalle) sont regroupés par palier
+            d&apos;ex-æquo.
           </p>
 
           <div className="results-actions">
@@ -597,8 +671,8 @@ export function ResultsView({
 
           <div role="tabpanel" aria-labelledby="tab-ranking" hidden={activeTab !== 'ranking'}>
             <p className="external-link-notice">
-              Les liens « Source documentée ↗ » ouvrent des sites externes soumis à leur propre
-              politique de confidentialité.
+              Les liens « Source documentée ↗ » affichent une confirmation de sortie avant
+              d&apos;ouvrir des sites externes soumis à leur propre politique de confidentialité.
             </p>
 
             {visibleRankedResults.length === 0 && visibleInsufficientResults.length === 0 && (
@@ -608,38 +682,111 @@ export function ResultsView({
               </div>
             )}
 
-            {tieBandGroups.length > 0 && (
-              <div className="tie-bands-stack">
-                {tieBandGroups.map((band) => {
-                  const stratumNote =
-                    band.stratum === 1
-                      ? ' · Ligne rouge non garantie (silence)'
-                      : band.stratum === 2
-                        ? ' · Ligne rouge enfreinte'
-                        : '';
-                  return (
-                    <section
-                      key={`${band.bandIndex}-${band.stratum}`}
-                      className={`tie-band-group ${
-                        band.bandIndex === 1 && band.stratum === 0 ? 'tie-band-group--first' : ''
-                      }`}
-                      aria-label={`Palier ${band.bandIndex}`}
-                    >
-                      <div className="tie-band-group__header">
-                        <h2 className="tie-band-group__title">
-                          Palier {band.bandIndex}
-                          {band.items.length > 1
-                            ? ` — ex-æquo à ±${TIE_BAND_POINTS} pts (${band.items.length})`
-                            : ''}
-                          {stratumNote}
-                        </h2>
-                      </div>
-                      <ol className="results-list">
-                        {band.items.map((item) => renderCandidateCard(item, band.bandIndex))}
-                      </ol>
-                    </section>
-                  );
-                })}
+            {(qualifiedBandGroups.length > 0 || excludedBandGroups.length > 0) && (
+              <div className="redline-sections-stack">
+                <section
+                  className="redline-section redline-section--qualified"
+                  aria-labelledby="qualified-section-heading"
+                >
+                  {(redlineCount > 0 && redlineStrictMode !== 'off') ||
+                  excludedBandGroups.length > 0 ? (
+                    <h2 id="qualified-section-heading" className="redline-section__heading">
+                      Candidats qualifiés (
+                      {qualifiedBandGroups.reduce((acc, b) => acc + b.items.length, 0)})
+                    </h2>
+                  ) : (
+                    <h2 id="qualified-section-heading" className="visually-hidden">
+                      Candidats qualifiés
+                    </h2>
+                  )}
+
+                  {qualifiedBandGroups.length > 0 ? (
+                    <div className="tie-bands-stack">
+                      {qualifiedBandGroups.map((band) => {
+                        const qualifiedNote =
+                          band.stratum === 1
+                            ? ' · Position nuancée (0) sur ligne rouge'
+                            : band.stratum === 2
+                              ? ' · Ligne rouge non garantie (silence)'
+                              : '';
+                        return (
+                          <section
+                            key={`${band.bandIndex}-${band.stratum}`}
+                            className={`tie-band-group ${
+                              band.bandIndex === 1 && band.stratum === 0
+                                ? 'tie-band-group--first'
+                                : ''
+                            }`}
+                            aria-label={`Palier ${band.bandIndex}`}
+                          >
+                            <div className="tie-band-group__header">
+                              <h3 className="tie-band-group__title">
+                                Palier {band.bandIndex}
+                                {band.items.length > 1
+                                  ? ` — ex-æquo statistique (${band.items.length})`
+                                  : ''}
+                                {qualifiedNote}
+                              </h3>
+                            </div>
+                            <ol className="results-list">
+                              {band.items.map((item) => renderCandidateCard(item, band.bandIndex))}
+                            </ol>
+                          </section>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="callout">
+                      <p className="callout__title">Aucun candidat qualifié</p>
+                      <p>
+                        Tous les candidats classables affichent soit une opposition sur ligne rouge,
+                        soit un silence non garanti sur une ligne rouge.
+                      </p>
+                    </div>
+                  )}
+                </section>
+
+                {excludedBandGroups.length > 0 && (
+                  <section
+                    className="redline-section redline-section--excluded"
+                    aria-labelledby="excluded-section-heading"
+                  >
+                    <h2 id="excluded-section-heading" className="redline-section__heading">
+                      Candidats écartés (ligne rouge franchie ou non garantie par silence) (
+                      {excludedBandGroups.reduce((acc, b) => acc + b.items.length, 0)})
+                    </h2>
+                    <div className="tie-bands-stack">
+                      {excludedBandGroups.map((band) => {
+                        const bandNote =
+                          band.stratum === 3
+                            ? ' · Ligne rouge enfreinte'
+                            : band.stratum === 2
+                              ? ' · Ligne rouge non garantie (silence)'
+                              : '';
+                        return (
+                          <section
+                            key={`${band.bandIndex}-${band.stratum}`}
+                            className="tie-band-group tie-band-group--excluded"
+                            aria-label={`Palier ${band.bandIndex}`}
+                          >
+                            <div className="tie-band-group__header">
+                              <h3 className="tie-band-group__title">
+                                Palier {band.bandIndex}
+                                {band.items.length > 1
+                                  ? ` — ex-æquo statistique (${band.items.length})`
+                                  : ''}
+                                {bandNote}
+                              </h3>
+                            </div>
+                            <ol className="results-list">
+                              {band.items.map((item) => renderCandidateCard(item, band.bandIndex))}
+                            </ol>
+                          </section>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
               </div>
             )}
 

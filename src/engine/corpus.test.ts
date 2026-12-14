@@ -114,6 +114,14 @@ const BANNED_URL_PATTERNS = [
 
 const PRE_2022_PATH_RX = /(?:^|[\/_-])(199\d|200\d|201\d)(?:[\/_-]|$)/;
 
+const EXPECTED_SOURCE_TIERS = new Set([
+  'primary_campaign_2027',
+  'primary_official_speech_or_bill',
+  'party_platform_or_history',
+  'historical_2022_2024',
+  'secondary_parliamentary_media',
+]);
+
 describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
   it('has exact 10 themes matching SPEC §3.1', () => {
     expect(themes.map((t) => t.id)).toEqual(EXPECTED_THEME_IDS);
@@ -136,14 +144,20 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
     }
   });
 
-  it('enforces neutral wording, codingRubric, balanced help, and institutional contextSources on all 100 questions', () => {
+  it('enforces neutral wording, zero "plutôt qu", topicKeywords, codingRubric, balanced help, and pluralist contextSources on all 100 questions', () => {
     const biasedPhrasing =
       /\b(afin d[e']|car\s+elle|car\s+il|pour éviter|fortement|massivement|drastiquement|immédiatement|sensiblement|substantiellement|considérablement)\b/i;
+
+    let totalContextSources = 0;
+    let gouvContextSources = 0;
 
     for (const q of questions) {
       expect(q.statement.length).toBeGreaterThanOrEqual(20);
       expect(q.statement, `Biased wording in Q${q.number}: ${q.statement}`).not.toMatch(
         biasedPhrasing,
+      );
+      expect(q.statement, `Comparative "plutôt qu" in Q${q.number}: ${q.statement}`).not.toMatch(
+        /plutôt\s+qu/i,
       );
       const statementWithoutGpa = q.statement.replace(/gestation pour autrui/gi, '');
       expect(
@@ -153,6 +167,16 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
       expect(['progressive_interventionist', 'conservative_liberal', 'transversal']).toContain(
         q.polarity,
       );
+
+      expect(Array.isArray(q.topicKeywords), `Missing topicKeywords on Q${q.number}`).toBe(true);
+      expect(q.topicKeywords!.length, `Q${q.number} topicKeywords length`).toBeGreaterThanOrEqual(3);
+      expect(q.topicKeywords!.length, `Q${q.number} topicKeywords length`).toBeLessThanOrEqual(6);
+      for (const kw of q.topicKeywords!) {
+        const trimmed = kw.trim();
+        expect(trimmed.length, `Q${q.number} keyword too short: "${kw}"`).toBeGreaterThanOrEqual(3);
+        expect(trimmed, `Q${q.number} numeric-only keyword: "${kw}"`).not.toMatch(/^\d+$/);
+        expect(normalizeForQuoteMatch(trimmed).length).toBeGreaterThanOrEqual(3);
+      }
 
       expect(q.codingRubric).toBeDefined();
       expect(q.codingRubric?.scaleMinus2.length).toBeGreaterThan(10);
@@ -164,6 +188,14 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
       expect(q.help.context.length).toBeGreaterThanOrEqual(40);
       expect(q.help.pro.length).toBeGreaterThanOrEqual(40);
       expect(q.help.con.length).toBeGreaterThanOrEqual(40);
+      expect(
+        q.help.pro.trim(),
+        `Q${q.number} help.pro must start with Ses/Les partisans`,
+      ).toMatch(/^(Ses|Les)\s+partisans\b/);
+      expect(
+        q.help.con.trim(),
+        `Q${q.number} help.con must start with Ses/Les opposants`,
+      ).toMatch(/^(Ses|Les)\s+opposants\b/);
       const maxHelpLen = Math.max(q.help.pro.length, q.help.con.length);
       const diffRatio = Math.abs(q.help.pro.length - q.help.con.length) / maxHelpLen;
       expect(diffRatio).toBeLessThanOrEqual(0.15);
@@ -175,16 +207,24 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
         expect(s.url).toMatch(/^https:\/\//);
         expect(s.date).toMatch(/^202[2-6]-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/);
         expect(primairesDoc).toContain(s.url);
+        totalContextSources += 1;
+        const host = new URL(s.url).hostname.toLowerCase();
+        if (host.endsWith('.gouv.fr') || host === 'gouv.fr') {
+          gouvContextSources += 1;
+        }
       }
     }
+
+    expect(totalContextSources).toBeGreaterThan(0);
+    expect(gouvContextSources / totalContextSources).toBeLessThan(0.4);
   });
 
-  it('satisfies strict polarity parity per theme, in Express (30), and in Full (100)', () => {
+  it('satisfies strict intra-theme polarity parity (prog === cons per theme), in Express (30), and in Full (100)', () => {
     for (const theme of themes) {
       const qs = questions.filter((q) => q.themeId === theme.id);
       const prog = qs.filter((q) => q.polarity === 'progressive_interventionist').length;
       const cons = qs.filter((q) => q.polarity === 'conservative_liberal').length;
-      expect(Math.abs(prog - cons)).toBeLessThanOrEqual(1);
+      expect(prog, `Intra-theme polarity parity failed on ${theme.id}`).toBe(cons);
     }
 
     const exp = questions.filter((q) => q.inExpressMode);
@@ -247,27 +287,22 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
     }
   });
 
-  it('has exact 12 candidates with standardized families, photoYear, local portraits, and no asymmetric judicial/count notes', () => {
+  it('has exact 12 candidates with official nuance families, parliamentaryGroup, photoYear, local portraits, and no asymmetric judicial/count notes', () => {
     expect(candidates).toHaveLength(12);
     expect(candidates.map((c) => c.id)).toEqual(EXPECTED_CANDIDATE_IDS);
 
     const standardizedFamilies = new Set([
       'Extrême gauche',
-      'Gauche radicale & écologiste',
-      'Gauche communiste',
-      'Gauche sociale-démocrate',
-      'Centre humaniste',
-      'Centre libéral',
-      'Centre droit',
-      'Droite libérale',
-      'Droite républicaine',
-      'Droite souverainiste',
-      'Droite nationale',
-      'Droite identitaire',
+      'Gauche',
+      'Centre',
+      'Droite',
+      'Extrême droite',
     ]);
 
     for (const c of candidates) {
-      expect(standardizedFamilies.has(c.family)).toBe(true);
+      expect(standardizedFamilies.has(c.family), `Invalid official family on ${c.id}: ${c.family}`).toBe(true);
+      expect(typeof c.parliamentaryGroup, `Missing parliamentaryGroup on ${c.id}`).toBe('string');
+      expect((c.parliamentaryGroup ?? '').trim().length).toBeGreaterThan(2);
       expect(c.photoYear).toBeTypeOf('number');
       expect(c.photoYear).toBeGreaterThanOrEqual(2010);
       expect(c.photoYear).toBeLessThanOrEqual(2026);
@@ -282,7 +317,7 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
     }
   });
 
-  it('has exact 1,200 unique (candidateId, questionId) positions with strict Express coverage', () => {
+  it('has exact 1,200 unique (candidateId, questionId) positions with >=10/12 Express, >=6/12 Full, and >=75% global coverage', () => {
     expect(positions).toHaveLength(1200);
     const seenPairs = new Set<string>();
     const candidateIds = new Set(candidates.map((c) => c.id));
@@ -300,19 +335,30 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
     const expQuestions = questions.filter((q) => q.inExpressMode);
     for (const q of expQuestions) {
       const documented = positions.filter((p) => p.questionId === q.id && p.score !== null).length;
-      expect(documented, `Express question ${q.id} documented count`).toBeGreaterThanOrEqual(8);
+      expect(documented, `Express question ${q.id} documented count`).toBeGreaterThanOrEqual(10);
     }
 
-    const expSet = new Set(expQuestions.map((q) => q.id));
-    for (const c of candidates) {
-      const documentedExp = positions.filter(
-        (p) => p.candidateId === c.id && expSet.has(p.questionId) && p.score !== null,
-      ).length;
-      expect(documentedExp, `Candidate ${c.id} Express coverage`).toBeGreaterThanOrEqual(15);
+    for (const q of questions) {
+      const documented = positions.filter((p) => p.questionId === q.id && p.score !== null).length;
+      expect(documented, `Full question ${q.id} documented count`).toBeGreaterThanOrEqual(6);
+    }
+
+    const totalDocumented = positions.filter((p) => p.score !== null).length;
+    expect(totalDocumented).toBeGreaterThanOrEqual(900);
+
+    // V3.1.1 : absence du doublon nucléaire Q52 et des 2 URLs bloquées en HTTP 403 Cloudflare
+    expect(questionIds.has('sortie-nucleaire-100-enr')).toBe(false);
+    expect(questionIds.has('prix-planchers-agricoles')).toBe(true);
+    for (const q of questions) {
+      for (const src of q.help.contextSources ?? []) {
+        expect(src.url).not.toMatch(/parcoursup\.gouv\.fr|immigration\.interieur\.gouv\.fr/i);
+      }
     }
   });
 
-  it('enforces anti-invention, anti-anachronism, monotone radical_supersede, and zero banned URLs across positions and docs', () => {
+  it('enforces anti-invention, topicKeyword semantic match, anti-anachronism, monotone radical_supersede, zero banned URLs, and zero SW', () => {
+    const questionById = new Map(questions.map((q) => [q.id, q]));
+
     for (const p of positions) {
       if (p.score === null) {
         expect(p.sourceUrl).toBeNull();
@@ -324,9 +370,16 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
       } else {
         expect([-2, -1, 0, 1, 2]).toContain(p.score);
         expect(['standard', 'conditional_or_local', 'radical_supersede']).toContain(p.positionType);
+        expect(
+          EXPECTED_SOURCE_TIERS.has(p.sourceTier as string),
+          `Invalid/unmapped sourceTier "${p.sourceTier}" for (${p.candidateId}, ${p.questionId})`,
+        ).toBe(true);
 
-        if (p.positionType === 'radical_supersede' && p.score !== 0) {
-          expect(Math.abs(p.score)).toBe(2);
+        if (p.positionType === 'radical_supersede') {
+          expect(
+            Math.abs(p.score),
+            `radical_supersede with score=0 for (${p.candidateId}, ${p.questionId})`,
+          ).toBe(2);
         }
 
         expect(p.summary.length).toBeGreaterThan(10);
@@ -364,6 +417,16 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
         expect(
           COMBINED_DOCS_NORM.includes(normQuote),
           `Missing verbatimQuote for (${p.candidateId}, ${p.questionId}): "${p.verbatimQuote}"`,
+        ).toBe(true);
+
+        const q = questionById.get(p.questionId);
+        const keywords = q?.topicKeywords ?? [];
+        const hasTopicKeyword = keywords.some((kw) =>
+          normQuote.includes(normalizeForQuoteMatch(kw)),
+        );
+        expect(
+          hasTopicKeyword,
+          `Off-topic verbatimQuote for (${p.candidateId}, ${p.questionId}): "${p.verbatimQuote}" lacks any of [${keywords.join(', ')}]`,
         ).toBe(true);
       }
     }
@@ -404,6 +467,27 @@ describe('Boussole 2027 — Corpus & Integrity V3 (10x10)', () => {
     for (const theme of themes) {
       expect(protocoleDoc).toContain(theme.id);
       expect(protocoleDoc).toContain(theme.label);
+    }
+
+    // Absence complète du Service Worker
+    expect(fs.existsSync(path.join(REPO_ROOT, 'public/sw.js'))).toBe(false);
+    const collectSrcFiles = (dir: string): string[] => {
+      const out: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          out.push(...collectSrcFiles(full));
+        } else if (/\.(ts|tsx|js|jsx)$/.test(entry.name) && !/\.test\./.test(entry.name)) {
+          out.push(full);
+        }
+      }
+      return out;
+    };
+    for (const file of collectSrcFiles(path.join(REPO_ROOT, 'src'))) {
+      const content = fs.readFileSync(file, 'utf8');
+      expect(content, `Unexpected serviceWorker.register in ${file}`).not.toMatch(
+        /serviceWorker\.register/,
+      );
     }
   });
 });

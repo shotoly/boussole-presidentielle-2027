@@ -218,9 +218,11 @@ export function Footer({ onOpenMethodology }: FooterProps) {
             <section className="legal-modal__section">
               <h2>4. Liens externes</h2>
               <p>
-                Les liens vers les sources documentaires, Wikimedia Commons ou GitHub ouvrent des
-                sites externes sans transmettre d&apos;information sur votre visite précédente. Les
-                sites visités appliquent leur propre politique de confidentialité.
+                Les liens vers les sources documentaires, Wikimedia Commons ou GitHub sont précédés
+                d&apos;une confirmation de sortie et ouvrent des sites externes sans transmettre
+                d&apos;information sur votre visite précédente (<code>no-referrer</code>). Les sites
+                visités appliquent leur propre politique de confidentialité et peuvent journaliser
+                votre adresse IP.
               </p>
             </section>
           </div>

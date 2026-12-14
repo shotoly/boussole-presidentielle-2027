@@ -230,8 +230,9 @@ export function HomeView({
           </div>
 
           <p className="external-link-notice">
-            Les liens ci-dessous ouvrent des sites externes (campagnes, institutions) qui appliquent
-            leur propre politique de confidentialité.
+            Les liens ci-dessous affichent une confirmation de sortie avant d&apos;ouvrir des sites
+            externes (campagnes, institutions) qui appliquent leur propre politique de
+            confidentialité.
           </p>
 
           <ul className="candidates-grid">
@@ -242,7 +243,10 @@ export function HomeView({
                   <div className="candidate-overview-card__titles">
                     <h3 className="candidate-overview-card__name">{candidate.name}</h3>
                     <span className="candidate-overview-card__party">{candidate.party}</span>
-                    <span className="candidate-overview-card__family">{candidate.family}</span>
+                    <span className="candidate-overview-card__family">
+                      {candidate.family}
+                      {candidate.parliamentaryGroup ? ` · ${candidate.parliamentaryGroup}` : ''}
+                    </span>
                   </div>
                 </div>
                 <span className="candidate-overview-card__status">{candidate.programStatus}</span>

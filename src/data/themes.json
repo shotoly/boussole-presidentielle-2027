@@ -3,7 +3,7 @@
     "id": "salaires-travail-emploi",
     "label": "Salaires, travail & emploi",
     "shortLabel": "Salaires & Emploi",
-    "description": "Revalorisation du SMIC, baisse de cotisations salariales, durée du travail, assurance chômage, Code du travail et gouvernance d'entreprise."
+    "description": "Revalorisation du SMIC, baisse de cotisations salariales, durée du travail, assurance chômage, Code du travail, fonction publique et garantie d'emploi."
   },
   {
     "id": "fiscalite-budget-entreprises",
@@ -15,19 +15,19 @@
     "id": "retraites-solidarites",
     "label": "Retraites & solidarités",
     "shortLabel": "Retraites & Solidarités",
-    "description": "Âge légal de départ à la retraite, pilier de capitalisation, minimum vieillesse, contreparties du RSA, autonomie des jeunes et aides sociales."
+    "description": "Âge légal de départ à la retraite, pilier de capitalisation, minimum vieillesse, contreparties du RSA, autonomie des jeunes, aides et prestations sociales."
   },
   {
     "id": "sante-bioethique-societal",
     "label": "Santé, bioéthique & droits sociétaux",
     "shortLabel": "Santé & Sociétal",
-    "description": "Installation des médecins, moyens de l'hôpital public, tarification à l'activité (T2A), aide active à mourir, bioéthique, cannabis et protection des mineurs."
+    "description": "Installation des médecins, moyens de l'hôpital public, tarification à l'activité (T2A), pôle public du médicament, aide active à mourir, cannabis et protection des mineurs."
   },
   {
     "id": "ecole-superieur-recherche",
     "label": "École, enseignement supérieur & recherche",
     "shortLabel": "École & Supérieur",
-    "description": "Recrutement et salaires des enseignants, tenue unique, carte scolaire, chèque-éducation, enseignement privé sous contrat, Parcoursup et université."
+    "description": "Recrutement et salaires des enseignants, tenue unique, groupes de niveau au collège, carte scolaire, chèque-éducation, enseignement privé sous contrat, Parcoursup et université."
   },
   {
     "id": "energie-climat-agriculture",
@@ -51,7 +51,7 @@
     "id": "justice-securite-institutions",
     "label": "Justice, sécurité & institutions démocratiques",
     "shortLabel": "Justice & Institutions",
-    "description": "Peines planchers, justice des mineurs, places de prison, contrôle indépendant des forces de l'ordre, LBD, RIC, proportionnelle et réforme constitutionnelle."
+    "description": "Peines planchers, justice des mineurs, places de prison, régulation carcérale, moyens de la justice, contrôle des forces de l'ordre, LBD, RIC, proportionnelle et réforme constitutionnelle."
   },
   {
     "id": "europe-defense-diplomatie",

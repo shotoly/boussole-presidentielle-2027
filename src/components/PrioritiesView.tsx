@@ -28,10 +28,14 @@ type StatusFilter = 'all' | 'answered' | 'skipped' | 'weighted';
 
 const SCORE_CHOICES: ScoreValue[] = [-2, -1, 0, 1, 2];
 
-const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string }> = [
-  { value: 'normal', label: 'Standard ×1' },
-  { value: 'priority', label: 'Prioritaire ×2' },
-  { value: 'redline', label: 'Ligne rouge' },
+const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string; title: string }> = [
+  { value: 'normal', label: 'Standard ×1', title: 'Poids normal ×1' },
+  { value: 'priority', label: 'Prioritaire ×2', title: 'Poids double ×2 dans le score' },
+  {
+    value: 'redline',
+    label: 'Ligne rouge (×2 + veto)',
+    title: 'Poids double ×2 + veto monotone en 4 strates (accord > nuance > silence > opposition)',
+  },
 ];
 
 export function PrioritiesView({
@@ -100,7 +104,8 @@ export function PrioritiesView({
         <h1>Priorités &amp; Lignes rouges</h1>
         <p className="hero__lead">
           Modifiez directement n&apos;importe quelle réponse (-2 à +2 ou <em>Passer</em>), doublez le
-          poids de vos mesures clés (<strong>×2</strong>) ou posez une <strong>ligne rouge</strong>.
+          poids de vos mesures clés (<strong>×2</strong>) ou posez une <strong>ligne rouge</strong>{' '}
+          (<strong>×2 + veto</strong>).
         </p>
 
         <div className="priorities-summary" role="status">
@@ -265,18 +270,19 @@ export function PrioritiesView({
                               {IMPORTANCE_CHOICES.map((choice) => {
                                 const active = importance === choice.value;
                                 return (
-                                  <button
-                                    key={choice.value}
-                                    type="button"
-                                    role="radio"
-                                    aria-checked={active}
-                                    className={`priority-seg-btn priority-seg-btn--${choice.value} ${
-                                      active ? 'priority-seg-btn--active' : ''
-                                    }`}
-                                    onClick={() => onSetImportance(q.id, choice.value)}
-                                  >
-                                    {choice.label}
-                                  </button>
+                                    <button
+                                      key={choice.value}
+                                      type="button"
+                                      role="radio"
+                                      aria-checked={active}
+                                      title={choice.title}
+                                      className={`priority-seg-btn priority-seg-btn--${choice.value} ${
+                                        active ? 'priority-seg-btn--active' : ''
+                                      }`}
+                                      onClick={() => onSetImportance(q.id, choice.value)}
+                                    >
+                                      {choice.label}
+                                    </button>
                                 );
                               })}
                             </div>

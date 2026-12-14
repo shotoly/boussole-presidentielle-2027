@@ -65,6 +65,7 @@ export interface Question {
   themeId: string;
   inExpressMode?: boolean;
   polarity?: QuestionPolarity;
+  topicKeywords?: string[];
   statement: string;
   codingRubric?: CodingRubric;
   help: QuestionHelp;
@@ -75,6 +76,7 @@ export interface Candidate {
   name: string;
   party: string;
   family: string;
+  parliamentaryGroup?: string;
   programStatus: string;
   note?: string;
   photoUrl: string;
@@ -115,6 +117,14 @@ export interface RedlineUndocumented {
   userScore: ScoreValue;
 }
 
+export interface RedlineNuanced {
+  questionId: string;
+  questionNumber: number;
+  statement: string;
+  userScore: ScoreValue;
+  summary: string;
+}
+
 export interface ThemeProximity {
   themeId: string;
   /** Prudent alias equal to adjustedProximity for compatibility */
@@ -139,7 +149,7 @@ export interface CandidateResult {
   displayProximity: number | null;
   /** Average agreement on documented positions only (u != null && s != null) */
   rawProximity: number | null;
-  /** Prudent estimator penalizing s === null via PRIOR_UNDOCUMENTED = 0.35 */
+  /** Prudent estimator penalizing s === null via PRIOR_UNDOCUMENTED = 0.25 */
   adjustedProximity: number | null;
   /** Exact bounds [minPossibleProximity, maxPossibleProximity] for s === null in [0.0, 1.0] */
   proximityBand: [number, number] | null;
@@ -169,10 +179,12 @@ export interface CandidateResult {
   insufficientData: boolean;
   /** True when ranked (!insufficientData) yet weightedDynamicCoverageRate < 0.75 or corpusCoverageRate < 0.75 */
   lowCoverageWarning: boolean;
-  /** Explicit redline violations: u * s < 0 or (|u| === 2 && s === 0) */
+  /** Explicit redline violations: u * s < 0 only */
   redlineViolations: RedlineViolation[];
-  /** Redline questions where user answered (u != null) but s === null */
+  /** Redline questions where user answered directionally (u != null && u !== 0) and s === null */
   redlineUndocumented: RedlineUndocumented[];
+  /** Redline questions where user answered directionally (u != null && u !== 0) and candidate is nuanced (s === 0) */
+  redlineNuanced: RedlineNuanced[];
   /** Total questions in evaluated scope */
   totalQuestions: number;
   /** Breakdown by thematic axis */
@@ -189,7 +201,7 @@ export interface CalculateResultsOptions {
 
 export interface TieBandGroup {
   bandIndex: number;
-  stratum: 0 | 1 | 2;
+  stratum: 0 | 1 | 2 | 3;
   leaderScore: number;
   items: CandidateResult[];
 }

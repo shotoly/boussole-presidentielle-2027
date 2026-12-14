@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import themesData from './data/themes.json';
 import questionsData from './data/questions.json';
 import candidatesData from './data/candidates.json';
@@ -32,6 +33,8 @@ import { NetworkStatusBanner } from './components/NetworkStatusBanner';
 import { Header } from './components/Header';
 import type { AppView } from './components/Header';
 import { Footer } from './components/Footer';
+import { ExternalExitModal } from './components/ExternalExitModal';
+import type { ExternalExitTarget } from './components/ExternalExitModal';
 import { HomeView } from './components/HomeView';
 import { QuestionnaireView } from './components/QuestionnaireView';
 import { PrioritiesView } from './components/PrioritiesView';
@@ -92,6 +95,7 @@ export function App() {
     restoredSession?.weightingMode ?? 'theme-equal',
   );
   const [persistOptIn, setPersistOptIn] = useState<boolean>(restoredSession !== null);
+  const [externalExitTarget, setExternalExitTarget] = useState<ExternalExitTarget | null>(null);
 
   useEffect(() => {
     document.title = VIEW_TITLES[view];
@@ -316,8 +320,37 @@ export function App() {
     }
   };
 
+  const handleShellClick = useCallback((event: ReactMouseEvent<HTMLDivElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    const targetEl = event.target as HTMLElement | null;
+    const anchor = targetEl?.closest('a[href]') as HTMLAnchorElement | null;
+    if (!anchor || anchor.dataset.externalConfirmed === 'true') return;
+
+    const rawHref = anchor.getAttribute('href') ?? '';
+    if (!/^https?:\/\//i.test(rawHref)) return;
+
+    try {
+      const parsed = new URL(rawHref, window.location.href);
+      if (parsed.origin === window.location.origin) return;
+      event.preventDefault();
+      const label = anchor.textContent?.replace(/\s*↗\s*$/, '').trim() || undefined;
+      setExternalExitTarget({ url: parsed.href, label });
+    } catch {
+      // Ignore malformed href
+    }
+  }, []);
+
   return (
-    <div className="app-shell">
+    <div className="app-shell" onClick={handleShellClick}>
       <DisclaimerBanner />
       <NetworkStatusBanner
         status={networkStatus}
@@ -430,6 +463,11 @@ export function App() {
       </main>
 
       <Footer onOpenMethodology={() => navigate('methodology')} />
+
+      <ExternalExitModal
+        target={externalExitTarget}
+        onClose={() => setExternalExitTarget(null)}
+      />
     </div>
   );
 }

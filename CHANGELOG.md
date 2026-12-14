@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.1.0] — 2026-12-14
+
+Gel de corpus **V3.1** (*Corpus Snapshot Freeze*, date de référence **13 décembre 2026**) et audit intégral de neutralité et de traçabilité documentaire (`docs/CHANGELOG-CORPUS.md`).
+
+### Ajouté
+- **Densité et audit complet des 1 200 positions** : passage de `701` (`58,4 %`) à **`958` positions documentées (`79,8 %`)** et `242` `null`, avec `>= 10/12` candidats documentés sur chacune des 30 questions Express et `>= 7/12` sur chacune des 100 questions Complètes, tout en maintenant des `null` honnêtes sur les silences programmatiques authentiques.
+- **Ancrage sémantique (`topicKeywords`) et traçabilité renforcée** : ajout de 3 à 6 radicaux spécifiques par question vérifiés automatiquement contre chaque `verbatimQuote`, limitation stricte à `2` réutilisations maximum par `(candidat, verbatimQuote)`, et création de `docs/CHANGELOG-CORPUS.md`.
+- **Protocole de gel daté (*Corpus Snapshot Freeze*)** : formalisation dans `CONTRIBUTING.md` et `docs/protocole-methodologique.md` (traitement public par *Pull Request* / *Issue* avec exigence de 2 sources indépendantes et gel entre instantanés datés).
+
+### Modifié
+- **Réécritures atomiques et parité intra-thème exacte** : suppression de toutes les formulations comparatives (« plutôt qu'… ») ou justificatives, remplacement de 8 questions sous-documentées (`Q8`, `Q10`, `Q30`, `Q37`, `Q43`, `Q68`, `Q82`, `Q86`), parité exacte `progressive_interventionist === conservative_liberal` dans chacun des 10 thèmes, correction des inversions `help.pro` / `help.con` et diversification pluraliste des `contextSources` (`3,7 %` de `*.gouv.fr`, `81,5 %` d'instituts statistiques, juridictions financières et autorités indépendantes).
+- **Modèle de calcul V3.1 (`src/engine/scoring.ts`)** : alignement de la matrice d'accord (`±1 vs 0 = 55 %`, `±2 vs 0 = 30 %`, `0 vs 0` non-standard plafonné à `0,75`), du prior conservateur (`PRIOR_UNDOCUMENTED = 0,25`, `MISSING_WEIGHT_PENALTY_FACTOR = 1,0` par défaut), de l'équipondération par axe actif pondéré par $u_t = \min(1, n_t/3)$, du tri des Lignes rouges en **2 sections** avec poids neutre `×1` et alerte nuancée `s === 0`, et des paliers d'ex-æquo dynamiques (*complete-linkage* `±4 à ±12 pts`).
+- **Nomenclature officielle symétrique (`src/data/candidates.json`) & niveaux de preuve** : alignement sur les 5 nuances officielles du Ministère de l'Intérieur et du Conseil d'État (`Extrême gauche`, `Gauche`, `Centre`, `Droite`, `Extrême droite`) + rattachement parlementaire factuel (`parliamentaryGroup`), reclassification sur les 5 `sourceTier` officiels (`0` `parliamentary_vote` résiduel), et application de la monotonie stricte `|score| === 2` sur toutes les positions `radical_supersede`.
+
 ## [3.0.0] — 2026-12-14
 
 Refonte méthodologique, psychométrique, UX et juridique majeure de **Boussole 2027**.

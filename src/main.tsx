@@ -22,10 +22,21 @@ createRoot(rootEl).render(
   </StrictMode>,
 );
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+// Nettoyage défensif silencieux de tout Service Worker ou CacheStorage résiduel d'anciennes versions
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((registrations) => Promise.all(registrations.map((reg) => reg.unregister())))
+    .catch(() => {
       // Silencieux si bloqué par un navigateur privé ou une politique locale
     });
-  });
+}
+
+if (typeof window !== 'undefined' && 'caches' in window) {
+  window.caches
+    .keys()
+    .then((keys) => Promise.all(keys.map((key) => window.caches.delete(key))))
+    .catch(() => {
+      // Silencieux si CacheStorage est indisponible
+    });
 }

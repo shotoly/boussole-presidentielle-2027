@@ -29,15 +29,21 @@
           "date": "2026-12"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "smic",
+      "salaire minimum",
+      "cout du travail",
+      "smicards"
+    ]
   },
   {
     "id": "baisse-cotisations-salariales",
     "number": 2,
     "themeId": "salaires-travail-emploi",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "conservative_liberal",
-    "statement": "Augmenter les salaires nets en abaissant les cotisations salariales ou la CSG plutôt qu’en augmentant les salaires bruts.",
+    "statement": "Augmenter les salaires nets en abaissant les cotisations salariales ou la CSG.",
     "codingRubric": {
       "scaleMinus2": "Refuse la baisse des cotisations sociales ou de la CSG salariales et défend le financement de la Sécurité sociale par les salaires bruts.",
       "scaleMinus1": "Privilégie d’abord la hausse du salaire brut et n’envisage qu’un ajustement fiscal ciblé sur les bas revenus.",
@@ -51,12 +57,24 @@
       "con": "Les opposants rappellent que les cotisations ouvrent des droits sociaux (retraite, chômage) et qu'une baisse crée un manque à gagner pour la Sécurité sociale.",
       "contextSources": [
         {
-          "label": "Ministère du Travail — Le SMIC",
-          "url": "https://travail-emploi.gouv.fr/le-smic-salaire-minimum-de-croissance",
-          "date": "2026-12"
+          "label": "OFCE — Analyse conjoncturelle et pouvoir d'achat",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2026/20260129_MD/",
+          "date": "2026-01"
+        },
+        {
+          "label": "INSEE — Niveaux de vie et pauvreté monétaire",
+          "url": "https://www.insee.fr/fr/statistiques/9019316",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "cotisation",
+      "cotisations",
+      "csg",
+      "charges sociales",
+      "salaire net"
+    ]
   },
   {
     "id": "indexation-salaires-inflation",
@@ -78,18 +96,30 @@
       "con": "Les opposants soulignent qu'une indexation généralisée entretient les spirales inflationnistes et réduit la flexibilité des entreprises lors de chocs économiques.",
       "contextSources": [
         {
-          "label": "Ministère du Travail — Revalorisation du SMIC",
-          "url": "https://travail-emploi.gouv.fr/le-smic-salaire-minimum-de-croissance",
-          "date": "2026-12"
+          "label": "OFCE — Analyse conjoncturelle et pouvoir d'achat",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2026/20260129_MD/",
+          "date": "2026-01"
+        },
+        {
+          "label": "EURES / Commission européenne — Salaires minimums dans l'UE",
+          "url": "https://eures.europa.eu/minimum-wages-eu-2026-what-they-are-and-why-they-matter-2026-03-05_en",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "indexation",
+      "echelle mobile",
+      "inflation",
+      "indexer",
+      "cout de la vie"
+    ]
   },
   {
     "id": "reduction-temps-travail-32h",
     "number": 4,
     "themeId": "salaires-travail-emploi",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "progressive_interventionist",
     "statement": "Réduire la durée légale du travail en dessous de 35 heures hebdomadaires (semaine de 32 heures ou de quatre jours sans baisse de salaire).",
     "codingRubric": {
@@ -105,20 +135,28 @@
       "con": "Les opposants affirment qu'une réduction hebdomadaire sans baisse de salaire alourdit les coûts horaires, pénalise la production et aggrave les pénuries de main-d'œuvre.",
       "contextSources": [
         {
-          "label": "INSEE — Marché du travail et chômage",
+          "label": "INSEE — Taux de chômage et marché du travail",
           "url": "https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO",
           "date": "2026-11"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "32 heures",
+      "temps de travail",
+      "duree legale",
+      "repartition du travail",
+      "heures supplementaires",
+      "35 h"
+    ]
   },
   {
     "id": "sortie-35h-heures-sup",
     "number": 5,
     "themeId": "salaires-travail-emploi",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Permettre aux entreprises de dépasser 35 heures par accord interne avec exonération fiscale et sociale sur les heures supplémentaires.",
+    "statement": "Autoriser les entreprises à dépasser la durée légale de 35 heures hebdomadaires par accord interne.",
     "codingRubric": {
       "scaleMinus2": "Refuse toute sortie des 35 heures et toute défiscalisation des heures supplémentaires jugée défavorable à l’emploi.",
       "scaleMinus1": "Maintient le cadre des 35 heures et encadre strictement le recours aux heures supplémentaires.",
@@ -132,20 +170,33 @@
       "con": "Les opposants estiment que favoriser les heures supplémentaires freine l'embauche de chômeurs, accroît la fatigue professionnelle et réduit les recettes sociales.",
       "contextSources": [
         {
-          "label": "INSEE — Chômage et marché du travail",
+          "label": "INSEE — Taux de chômage et marché du travail",
           "url": "https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO",
           "date": "2026-11"
+        },
+        {
+          "label": "OFCE — Analyse protection sociale et emploi",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2025/20250630_PIM/",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "35 h",
+      "32 heures",
+      "temps de travail",
+      "duree legale",
+      "heures supplementaires",
+      "repartition du travail"
+    ]
   },
   {
     "id": "assurance-chomage-duree",
     "number": 6,
     "themeId": "salaires-travail-emploi",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "conservative_liberal",
-    "statement": "Réduire à 12 mois la durée maximale d’indemnisation du chômage chez les moins de 50 ans.",
+    "statement": "Réduire la durée maximale d'indemnisation de l'assurance chômage.",
     "codingRubric": {
       "scaleMinus2": "S’oppose à tout durcissement de l’assurance chômage et propose d’abroger les réformes récentes pour élargir les droits.",
       "scaleMinus1": "Refuse de réduire la durée d’indemnisation et défend le maintien des protections actuelles des demandeurs d’emploi.",
@@ -159,12 +210,24 @@
       "con": "Les opposants soulignent qu'un durcissement fragilise financièrement les travailleurs privés d'emploi, accroît la précarité et pousse vers le déclassement professionnel.",
       "contextSources": [
         {
-          "label": "INSEE — Taux de chômage au T3 2026",
+          "label": "INSEE — Taux de chômage et marché du travail",
           "url": "https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO",
           "date": "2026-11"
+        },
+        {
+          "label": "OFCE — Analyse protection sociale et emploi",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2025/20250630_PIM/",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "assurance chomage",
+      "chomage",
+      "indemnisation",
+      "degressivite",
+      "securite sociale professionnelle"
+    ]
   },
   {
     "id": "suppression-code-travail-contrat-unique",
@@ -172,53 +235,72 @@
     "themeId": "salaires-travail-emploi",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Remplacer l’actuel Code du travail par un socle simplifié ou instituer un contrat de travail unique assouplissant les règles de licenciement.",
+    "statement": "Alléger le Code du travail et faire primer les accords d'entreprise sur la loi.",
     "codingRubric": {
-      "scaleMinus2": "Refuse toute remise en cause du Code du travail et propose d’étendre la hiérarchie protectrice des normes et les droits des salariés.",
+      "scaleMinus2": "Abroger les ordonnances Travail de 2017 et rétablir le principe de faveur (la loi et la branche priment sur l'accord d'entreprise).",
       "scaleMinus1": "Défend la préservation du Code du travail actuel tout en acceptant des simplifications administratives mineures pour les TPE.",
-      "scale0": "Envisage une simplification rédactionnelle à droit constant sans réduire les garanties contre le licenciement.",
+      "scale0": "Sanctuariser un socle constitutionnel de droits sociaux tout en élargissant le champ autonome des partenaires sociaux.",
       "scalePlus1": "Soutient un allègement ciblé des obligations légales et seuils sociaux pour faciliter les recrutements.",
-      "scalePlus2": "Propose de remplacer le Code du travail par un texte réduit ou d’instaurer un contrat unique simplifiant les ruptures."
+      "scalePlus2": "Remplacer ou refonder le Code du travail sur quelques principes généraux et laisser l'accord d'entreprise ou la négociation collective primer."
     },
     "help": {
-      "context": "Le Code du travail encadre les relations individuelles et collectives de travail, la durée légale, la santé au travail et les procédures de licenciement. Certains projets proposent de lui substituer une « Constitution du travail » succincte ou un contrat unique.",
-      "pro": "Les partisans font valoir que la simplification des règles et la sécurité juridique de l'embauche lèvent les freins au recrutement en CDI dans les PME.",
-      "con": "Les opposants estiment que la réduction du Code du travail affaiblit les protections des salariés face au licenciement et crée une insécurité juridique accrue.",
+      "context": "Depuis les lois de 2016 et les ordonnances de 2017, les accords d'entreprise priment dans plusieurs domaines hors blocs réservés aux branches professionnelles ; le débat porte sur une refonte plus poussée ou un retour au principe de faveur.",
+      "pro": "Ses partisans estiment qu'un Code du travail allégé et la primauté de l'accord d'entreprise permettent d'adapter rapidement l'organisation du travail aux réalités de chaque secteur et de lever les freins à l'embauche.",
+      "con": "Ses opposants soutiennent que l'inversion de la hiérarchie des normes affaiblit les garanties collectives nationales des salariés, crée des inégalités entre entreprises et fragilise le pouvoir de négociation individuel.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi Plein emploi et droit du travail",
-          "url": "https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023",
-          "date": "2023-12"
-        }
-      ]
-    }
-  },
-  {
-    "id": "interdiction-licenciements-benefices",
-    "number": 8,
-    "themeId": "salaires-travail-emploi",
-    "inExpressMode": false,
-    "polarity": "progressive_interventionist",
-    "statement": "Interdire les licenciements économiques dans les entreprises qui versent des dividendes ou réalisent des bénéfices.",
-    "codingRubric": {
-      "scaleMinus2": "S’oppose à toute interdiction des licenciements économiques, jugée incompatible avec la liberté d’entreprendre.",
-      "scaleMinus1": "Refuse l’interdiction légale des plans sociaux mais propose un remboursement des aides publiques en cas de délocalisation.",
-      "scale0": "Conditionne certaines aides publiques au maintien de l’emploi sans interdire légalement les restructurations.",
-      "scalePlus1": "Soutient un contrôle renforcé et des pénalités financières contre les licenciements dans les groupes bénéficiaires.",
-      "scalePlus2": "Propose d’interdire par la loi les licenciements économiques dans les entreprises rentables ou distribuant des dividendes."
-    },
-    "help": {
-      "context": "En droit français, le licenciement pour motif économique doit reposer sur des difficultés économiques, des mutations technologiques ou une réorganisation nécessaire à la sauvegarde de la compétitivité, sous le contrôle éventuel du juge administratif ou prud'homal.",
-      "pro": "Les partisans estiment que cette interdiction empêche les restructurations motivées par la seule rentabilité financière à court terme et protège les bassins d'emploi.",
-      "con": "Les opposants soutiennent qu'empêcher les adaptations préventives décourage l'investissement en France et menace la compétitivité globale des groupes industriels.",
-      "contextSources": [
-        {
-          "label": "INSEE — Chômage et emploi",
+          "label": "INSEE — Taux de chômage et marché du travail",
           "url": "https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO",
           "date": "2026-11"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "code du travail",
+      "accord d entreprise",
+      "partenaires sociaux",
+      "negociation collective",
+      "dialogue social"
+    ]
+  },
+  {
+    "id": "revalorisation-point-indice-fonctionnaires",
+    "number": 8,
+    "themeId": "salaires-travail-emploi",
+    "inExpressMode": false,
+    "polarity": "progressive_interventionist",
+    "statement": "Revaloriser le point d'indice des fonctionnaires et dégeler les grilles salariales du secteur public.",
+    "codingRubric": {
+      "scaleMinus2": "Refuse toute hausse générale du point d'indice et privilégie la réduction des effectifs ou la rémunération au mérite.",
+      "scaleMinus1": "Écarte une revalorisation uniforme du point d'indice au profit de primes ciblées par métier.",
+      "scale0": "Soutient des ajustements catégoriels ponctuels sans dégel automatique du point d'indice.",
+      "scalePlus1": "Propose une revalorisation modérée et progressive du point d'indice dans la fonction publique.",
+      "scalePlus2": "Propose un dégel immédiat et une revalorisation générale du point d'indice (par exemple +10 % ou indexation sur l'inflation)."
+    },
+    "help": {
+      "context": "La France compte environ 5,7 millions d'agents publics répartis entre l'État, les collectivités territoriales et l'hôpital public. Après une longue période de gel entre 2010 et 2022 suivie de hausses ponctuelles en 2022–2023, le pouvoir d'achat du point d'indice fait l'objet de débats budgétaires.",
+      "pro": "Les partisans estiment qu'une hausse générale du point d'indice restaure l'attractivité des métiers publics (enseignants, soignants) et compense l'inflation.",
+      "con": "Les opposants soulignent qu'une revalorisation uniforme alourdit durablement la masse salariale publique sans cibler les métiers en tension ni le mérite.",
+      "contextSources": [
+        {
+          "label": "INSEE — Emploi dans la fonction publique",
+          "url": "https://www.insee.fr/fr/statistiques/9053525",
+          "date": "2026-06"
+        },
+        {
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
+          "date": "2026-06"
+        }
+      ]
+    },
+    "topicKeywords": [
+      "point d indice",
+      "revalorisation indiciaire",
+      "masse salariale publique",
+      "fonction publique",
+      "pouvoir d achat des agents"
+    ]
   },
   {
     "id": "jours-carence-arrets-maladie",
@@ -226,7 +308,7 @@
     "themeId": "salaires-travail-emploi",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Instaurer trois jours de carence non indemnisés (ou un jour de carence d’ordre public non pris en charge par l’employeur) sur les arrêts maladie.",
+    "statement": "Instaurer trois jours de carence non indemnisés sur les arrêts maladie dans la fonction publique comme dans le privé.",
     "codingRubric": {
       "scaleMinus2": "S’oppose à tout jour de carence et propose d’abroger le jour de carence existant dans la fonction publique.",
       "scaleMinus1": "Refuse l’extension ou le durcissement des jours de carence dans les secteurs public et privé.",
@@ -240,39 +322,58 @@
       "con": "Les opposants soulignent qu'un jour de carence pénalise le revenu des salariés malades et favorise le présentéisme contagieux ou le report des soins.",
       "contextSources": [
         {
-          "label": "INSEE — Effectifs et statut dans la fonction publique",
-          "url": "https://www.insee.fr/fr/statistiques/9053525",
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
           "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "carence",
+      "arret maladie",
+      "arrets maladie",
+      "indemnites journalieres",
+      "fonctionnaires malades"
+    ]
   },
   {
-    "id": "administrateurs-salaries-gouvernance",
+    "id": "garantie-emploi-chomeurs-longue-duree",
     "number": 10,
     "themeId": "salaires-travail-emploi",
     "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Étendre la présence d’administrateurs salariés avec voix délibérative ou droit de veto dans les conseils d’administration des entreprises.",
+    "statement": "Instaurer une garantie d'emploi public ou des territoires zéro chômeur destinés aux chômeurs de longue durée.",
     "codingRubric": {
-      "scaleMinus2": "Refuse toute extension contraignante des droits de codécision ou de veto salarial sur la stratégie des entreprises.",
-      "scaleMinus1": "Maintient le cadre actuel de représentation sans élargir les seuils ni créer de droit de veto.",
-      "scale0": "Encourage la participation volontaire et l’actionnariat salarié sans obligation légale nouvelle.",
-      "scalePlus1": "Soutient l’abaissement des seuils d’administrateurs salariés ou le renforcement de la consultation des CSE.",
-      "scalePlus2": "Propose une codétermination renforcée (administrateurs salariés dès 100 salariés, droit de veto ou contrôle ouvrier)."
+      "scaleMinus2": "S'oppose à toute garantie publique d'emploi et privilégie l'incitation financière et la baisse des prélèvements.",
+      "scaleMinus1": "Préfère les dispositifs de formation et de placement privé à un droit opposable à l'emploi financé par l'État.",
+      "scale0": "Soutient l'expérimentation locale de Territoires zéro chômeur sans créer de droit opposable généralisé.",
+      "scalePlus1": "Propose d'étendre les dispositifs Territoires zéro chômeur de longue durée avec cofinancement public.",
+      "scalePlus2": "Propose d'inscrire une garantie d'emploi universelle faisant de l'État l'employeur en dernier ressort."
     },
     "help": {
-      "context": "La loi PACTE de 2019 impose un à deux administrateurs représentant les salariés dans les conseils d'administration des sociétés employant plus de 1 000 salariés en France. Plusieurs propositions envisagent d'abaisser ce seuil ou d'accroître leurs prérogatives.",
-      "pro": "Les partisans jugent que la codétermination ancre la stratégie industrielle dans le long terme, limite les délocalisations et associe les travailleurs aux décisions.",
-      "con": "Les opposants considèrent que le partage contraint du pouvoir décisionnel ralentit la gouvernance des entreprises et peut dissuader les investisseurs privés.",
+      "context": "Expérimenté depuis 2017 dans plusieurs dizaines de territoires, le dispositif Territoires zéro chômeur de longue durée vise à convertir les dépenses d'indemnisation en emplois d'utilité locale en CDI.",
+      "pro": "Les partisans estiment que la garantie d'emploi éradique le chômage de longue durée, répond à des besoins locaux non pourvus et préserve la dignité sociale.",
+      "con": "Les opposants objectent que l'État employeur en dernier ressort génère un coût budgétaire élevé, risque d'évincer l'emploi marchand et reste complexe à piloter.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi Plein emploi et dialogue social",
-          "url": "https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023",
-          "date": "2023-12"
+          "label": "INSEE — Taux de chômage et marché du travail",
+          "url": "https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO",
+          "date": "2026-11"
+        },
+        {
+          "label": "OFCE — Analyse protection sociale et emploi",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2025/20250630_PIM/",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "garantie d emploi",
+      "territoires zero chomeur",
+      "tzcld",
+      "rsa longue duree",
+      "garantir un emploi"
+    ]
   },
   {
     "id": "retablissement-isf",
@@ -294,20 +395,32 @@
       "con": "Les opposants soutiennent que la taxation du capital financier pénalise l'investissement productif dans les entreprises françaises et encourage l'expatriation fiscale.",
       "contextSources": [
         {
-          "label": "Vie publique — Projet de budget 2026 et fiscalité",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "Cour des comptes — Situation et perspectives des finances publiques",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-des-finances-publiques-17",
+          "date": "2025-06"
+        },
+        {
+          "label": "INSEE — Niveaux de vie et pauvreté monétaire",
+          "url": "https://www.insee.fr/fr/statistiques/9019316",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "isf",
+      "ifi",
+      "impot unique sur le patrimoine",
+      "hauts patrimoines",
+      "exproprier"
+    ]
   },
   {
     "id": "taxe-hauts-patrimoines-100m",
     "number": 12,
     "themeId": "fiscalite-budget-entreprises",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Instaurer un impôt minimal spécifique (type taxe de 2 % ou contribution exceptionnelle) sur les patrimoines supérieurs à 100 millions d’euros.",
+    "statement": "Instaurer un impôt minimal spécifique de 2 % sur les patrimoines supérieurs à 100 millions d'euros.",
     "codingRubric": {
       "scaleMinus2": "Rejette toute taxe spécifique sur les patrimoines supérieurs à 100 millions d’euros, jugée confiscatoire ou contre-productive.",
       "scaleMinus1": "Écarte une taxe patrimoniale type Zucman et privilégie l’imposition des revenus réalisés.",
@@ -321,18 +434,29 @@
       "con": "Les opposants objectent que taxer la valeur d'actions non liquidées menace la gouvernance d'entreprises familiales, comporte des risques constitutionnels et incite à l'exil fiscal.",
       "contextSources": [
         {
-          "label": "INSEE — Comptes publics et dette publique 2026",
-          "url": "https://www.insee.fr/fr/statistiques/8732435",
-          "date": "2026-09"
+          "label": "Institut des politiques publiques (IPP) — Abattement sur les pensions",
+          "url": "https://blog.ipp.eu/2025/07/29/quels-effets-dune-modification-de-labattement-sur-les-pensions-de-retraite-le-role-discret-mais-charniere-des-aides-au-logement/",
+          "date": "2025-07"
+        },
+        {
+          "label": "OFCE — Perspectives et finances publiques France",
+          "url": "https://www.ofce.sciences-po.fr/prev/prev2509/france/fipu.html",
+          "date": "2025-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "zucman",
+      "100 millions",
+      "hauts patrimoines",
+      "taxations confiscatoires"
+    ]
   },
   {
     "id": "moratoire-fiscal-zero-hausse",
     "number": 13,
     "themeId": "fiscalite-budget-entreprises",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "conservative_liberal",
     "statement": "Garantir par un moratoire fiscal de cinq ans qu’aucun impôt existant ne sera augmenté ni aucun nouvel impôt créé durant le quinquennat.",
     "codingRubric": {
@@ -348,12 +472,25 @@
       "con": "Les opposants estiment qu'un verrouillage fiscal prive l'État de marges de manœuvre face aux crises imprévues et empêche de réduire les inégalités par l'impôt.",
       "contextSources": [
         {
-          "label": "Vie publique — Préparation du budget 2026",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "OFCE — Perspectives et finances publiques France",
+          "url": "https://www.ofce.sciences-po.fr/prev/prev2509/france/fipu.html",
+          "date": "2025-09"
+        },
+        {
+          "label": "Eurostat — Dette et déficit publics dans l'UE",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261029-3",
+          "date": "2026-10"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "impots de production",
+      "nouvel impot",
+      "recettes nouvelles",
+      "baisses d impots",
+      "taxation",
+      "prelevements"
+    ]
   },
   {
     "id": "reduction-depense-publique-100md",
@@ -370,17 +507,35 @@
       "scalePlus2": "S’engage sur un plan pluriannuel d’économies publiques compris entre 100 et 200 milliards d’euros sur le quinquennat."
     },
     "help": {
-      "context": "Selon l'INSEE, la dette publique au sens de Maastricht atteint 119,0 % du PIB fin T2 2026 (3 595,5 milliards d'euros), après un déficit public de 5,1 % du PIB en 2025. Les règles européennes fixent un plafond de déficit de 3 % du PIB.",
+      "context": "Les dépenses des administrations publiques représentent environ 57 % du PIB en France et financent la protection sociale, les services publics et l'investissement. Le débat oppose la maîtrise de l'endettement public au maintien des capacités d'intervention économique et sociale de l'État.",
       "pro": "Les partisans considèrent qu'une réduction importante de la dépense publique est indispensable pour freiner la charge de la dette et éviter une hausse d'impôts.",
       "con": "Les opposants estiment que des coupes supérieures à 100 milliards d'euros affaibliraient l'activité économique, les investissements publics et la cohésion sociale.",
       "contextSources": [
         {
-          "label": "INSEE — Dette et déficit publics T2 2026",
+          "label": "INSEE — Dette et déficit des administrations publiques",
           "url": "https://www.insee.fr/fr/statistiques/8732435",
           "date": "2026-09"
+        },
+        {
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
+          "date": "2026-06"
+        },
+        {
+          "label": "OFCE — Perspectives et finances publiques France",
+          "url": "https://www.ofce.sciences-po.fr/prev/prev2509/france/fipu.html",
+          "date": "2025-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "depense publique",
+      "depenses publiques",
+      "economies",
+      "budgets sociaux",
+      "rigueur budgetaire",
+      "depenses nouvelles"
+    ]
   },
   {
     "id": "reduction-effectifs-fonctionnaires",
@@ -402,12 +557,25 @@
       "con": "Les opposants soulignent que la suppression de postes publics alourdit la charge de travail des équipes, dégrade les services de proximité et crée des délais administratifs.",
       "contextSources": [
         {
-          "label": "INSEE — Effectifs de la fonction publique",
+          "label": "INSEE — Emploi dans la fonction publique",
           "url": "https://www.insee.fr/fr/statistiques/9053525",
           "date": "2026-06"
+        },
+        {
+          "label": "Cour des comptes — Rapport public annuel 2026 (1re partie)",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-03/20260325-RPA-2026-1re-partie.pdf",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "fonctionnaires",
+      "fonction publique",
+      "postes publics",
+      "agents publics",
+      "emploi public",
+      "suppressions de postes"
+    ]
   },
   {
     "id": "regle-or-constitutionnelle-deficit",
@@ -415,7 +583,7 @@
     "themeId": "fiscalite-budget-entreprises",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Inscrire dans la Constitution une règle d’or contraignante limitant le déficit public (ou imposant l’équilibre budgétaire).",
+    "statement": "Inscrire dans la Constitution une règle d'or contraignante limitant le déficit public.",
     "codingRubric": {
       "scaleMinus2": "Refuse toute règle d’or budgétaire constitutionnelle et demande la suspension de la règle européenne des 3 %.",
       "scaleMinus1": "S’oppose à une contrainte constitutionnelle rigide pour préserver la capacité d’investissement public contra-cyclique.",
@@ -429,12 +597,25 @@
       "con": "Les opposants avertissent qu'une règle rigide empêche l'État de soutenir l'économie et l'emploi lors des récessions ou des chocs énergétiques et sanitaires.",
       "contextSources": [
         {
-          "label": "INSEE — Dette publique au sens de Maastricht",
-          "url": "https://www.insee.fr/fr/statistiques/8732435",
-          "date": "2026-09"
+          "label": "Eurostat — Dette et déficit publics dans l'UE",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261029-3",
+          "date": "2026-10"
+        },
+        {
+          "label": "Cour des comptes — Situation et perspectives des finances publiques",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-des-finances-publiques-17",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "regle d or",
+      "equilibre budgetaire",
+      "regle des 3 %",
+      "fin definitive des 3 %",
+      "deficit",
+      "constitution"
+    ]
   },
   {
     "id": "suppression-impots-production",
@@ -442,7 +623,7 @@
     "themeId": "fiscalite-budget-entreprises",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Supprimer ou réduire d’au moins 15 milliards d’euros par an les impôts de production des entreprises (CVAE, C3S, CFE).",
+    "statement": "Supprimer ou réduire les impôts de production des entreprises (CVAE, C3S, CFE).",
     "codingRubric": {
       "scaleMinus2": "Refuse toute baisse des impôts de production et propose de les remplacer par un impôt progressif sur les sociétés ou de supprimer les exonérations.",
       "scaleMinus1": "Critique les baisses d’impôts de production jugées coûteuses pour les collectivités et privilégie la contribution des grands groupes.",
@@ -456,12 +637,19 @@
       "con": "Les opposants soulignent que ces baisses amputent les ressources autonomes des collectivités locales sans garantie directe sur les créations d'emplois.",
       "contextSources": [
         {
-          "label": "Vie publique — Impôts de production et compétitivité",
-          "url": "https://www.vie-publique.fr/en-bref/293356-impots-de-production-un-handicap-pour-le-commerce-physique",
-          "date": "2024-03"
+          "label": "OFCE — Perspectives et finances publiques France",
+          "url": "https://www.ofce.sciences-po.fr/prev/prev2509/france/fipu.html",
+          "date": "2025-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "impots de production",
+      "cvae",
+      "c3s",
+      "cfe",
+      "allegement fiscal"
+    ]
   },
   {
     "id": "taxe-superprofits-rachats-actions",
@@ -483,12 +671,20 @@
       "con": "Les opposants soutiennent qu'une telle taxe crée de l'instabilité juridique, réduit l'attractivité de la place financière de Paris et pénalise l'investissement.",
       "contextSources": [
         {
-          "label": "Vie publique — Débat budgétaire et prélèvements 2026",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "Cour des comptes — Situation et perspectives des finances publiques",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-des-finances-publiques-17",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "superprofits",
+      "surprofits",
+      "superdividendes",
+      "rachats d actions",
+      "rachat d actions",
+      "expropriation"
+    ]
   },
   {
     "id": "alourdissement-droits-succession-hauts-patrimoines",
@@ -510,12 +706,19 @@
       "con": "Les opposants estiment que la transmission patrimoniale familiale incite à l'épargne de long terme et que relever les droits de succession taxe un capital déjà imposé.",
       "contextSources": [
         {
-          "label": "Vie publique — Débats fiscaux 2026",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "INSEE — Niveaux de vie et pauvreté monétaire",
+          "url": "https://www.insee.fr/fr/statistiques/9019316",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "succession",
+      "successions",
+      "heritage",
+      "heritages",
+      "droits de succession"
+    ]
   },
   {
     "id": "suppression-aides-entreprises-conditionnees",
@@ -523,7 +726,7 @@
     "themeId": "fiscalite-budget-entreprises",
     "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Conditionner strictement ou supprimer les exonérations et aides publiques aux entreprises ne respectant pas des critères sociaux ou écologiques.",
+    "statement": "Conditionner les aides publiques et exonérations accordées aux entreprises à des critères sociaux ou écologiques.",
     "codingRubric": {
       "scaleMinus2": "Refuse d’assortir les allègements généraux de charges de contreparties sociales ou environnementales contraignantes.",
       "scaleMinus1": "Préfère maintenir des dispositifs automatiques et prévisibles d’allègements de cotisations sans conditionnalité lourde.",
@@ -537,12 +740,20 @@
       "con": "Les opposants soulignent qu'ajouter des conditions administratives complexes alourdit les formalités et réduit l'effet d'incitation à l'embauche des dispositifs.",
       "contextSources": [
         {
-          "label": "Vie publique — Budget 2026 et finances publiques",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "Cour des comptes — Rapport public annuel 2026 (1re partie)",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-03/20260325-RPA-2026-1re-partie.pdf",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "aides publiques",
+      "exonerations",
+      "aides aux entreprises",
+      "aides directes",
+      "commandes publiques",
+      "subventions aux entreprises"
+    ]
   },
   {
     "id": "abrogation-reforme-retraites-60ans",
@@ -564,12 +775,25 @@
       "con": "Les opposants soulignent qu'abaisser l'âge légal réduit le nombre de cotisants face au vieillissement démographique et creuse fortement le déficit des retraites.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi de réforme des retraites 2023",
-          "url": "https://www.vie-publique.fr/loi/287916-loi-reforme-des-retraites-2023-plfss-rectificatif",
-          "date": "2023-04"
+          "label": "Conseil d'orientation des retraites (COR) — Rapport annuel 2026",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def_1.pdf",
+          "date": "2026-07"
+        },
+        {
+          "label": "Institut des politiques publiques (IPP) — Déficit des retraites",
+          "url": "https://blog.ipp.eu/2025/01/23/quels-enjeux-derriere-le-debat-sur-les-vrais-chiffres-de-deficit-des-retraites/",
+          "date": "2025-01"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "reforme des retraites",
+      "reforme de 2023",
+      "age legal",
+      "60 ans",
+      "62 ans",
+      "64 65 ans"
+    ]
   },
   {
     "id": "report-age-retraite-65ans",
@@ -577,7 +801,7 @@
     "themeId": "retraites-solidarites",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Relever l’âge légal de départ à la retraite à 64 ou 65 ans (ou porter la durée de cotisation requise à 44–45 annuités).",
+    "statement": "Relever l'âge légal de départ à la retraite à 64 ou 65 ans.",
     "codingRubric": {
       "scaleMinus2": "S’oppose fermement à tout report au-delà de 62 ans et propose d’abaisser l’âge légal à 60 ou 62 ans.",
       "scaleMinus1": "Refuse un âge légal à 64–65 ans et préconise le maintien autour de 62–63 ans ou une modulation par pénibilité.",
@@ -591,12 +815,25 @@
       "con": "Les opposants relèvent que le report pénalise les salariés ayant commencé tôt ou usés physiquement et accroît la durée de chômage ou d'invalidité avant la retraite.",
       "contextSources": [
         {
-          "label": "Vie publique — Réforme des retraites 2023",
-          "url": "https://www.vie-publique.fr/loi/287916-loi-reforme-des-retraites-2023-plfss-rectificatif",
-          "date": "2023-04"
+          "label": "Conseil d'orientation des retraites (COR) — Rapport annuel 2026",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def_1.pdf",
+          "date": "2026-07"
+        },
+        {
+          "label": "Cour des comptes — Retraites des fonctionnaires de l'État",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-09/20260922-Retraites-fonctionnaires-de-l-Etat.pdf",
+          "date": "2026-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "64 ans",
+      "65 ans",
+      "62 ans",
+      "age legal",
+      "reforme de 2023",
+      "retraite"
+    ]
   },
   {
     "id": "capitalisation-retraite-obligatoire",
@@ -618,12 +855,23 @@
       "con": "Les opposants soulignent qu'un tel pilier expose les pensions aux crises financières et risque de détourner des cotisations nécessaires au financement de la répartition.",
       "contextSources": [
         {
-          "label": "Vie publique — Système des retraites",
-          "url": "https://www.vie-publique.fr/loi/287916-loi-reforme-des-retraites-2023-plfss-rectificatif",
-          "date": "2023-04"
+          "label": "Conseil d'orientation des retraites (COR) — Rapport annuel 2026",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def_1.pdf",
+          "date": "2026-07"
+        },
+        {
+          "label": "Institut des politiques publiques (IPP) — Déficit des retraites",
+          "url": "https://blog.ipp.eu/2025/01/23/quels-enjeux-derriere-le-debat-sur-les-vrais-chiffres-de-deficit-des-retraites/",
+          "date": "2025-01"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "capitalisation",
+      "fonds de pension",
+      "repartition",
+      "interessement et de la participation"
+    ]
   },
   {
     "id": "capitalisation-retraite-incitative-jeunes",
@@ -631,13 +879,13 @@
     "themeId": "retraites-solidarites",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Ouvrir un plan d’épargne retraite abondé par l’État dès la naissance ou le premier emploi (entre 500 € et 10 000 €).",
+    "statement": "Ouvrir un plan d'épargne retraite par capitalisation abondé par l'État en faveur des jeunes générations.",
     "codingRubric": {
       "scaleMinus2": "Rejette le principe de comptes individuels de capitalisation financés par l’État et préfère des bourses ou allocations solidaires.",
       "scaleMinus1": "Écarte l’abondement public de plans d’épargne retraite individuels au profit du renforcement des pensions de répartition.",
       "scale0": "Propose un livret universel dès la naissance orienté vers l’autonomie des jeunes ou l’investissement public plutôt que la retraite.",
       "scalePlus1": "Soutient des incitations fiscales à l’ouverture précoce d’une épargne retraite individuelle.",
-      "scalePlus2": "Propose de doter chaque nouveau-né ou jeune actif d’un plan d’épargne retraite abondé par l’État (500 € à 10 000 €)."
+      "scalePlus2": "Ouvrir dès le plus jeune âge ou le premier emploi un plan d'épargne retraite individuel abondé par l'État (ou via un fonds souverain dédié)."
     },
     "help": {
       "context": "Plusieurs programmes 2027 proposent de créer dès la naissance ou la majorité un compte d'épargne retraite individuel doté d'un capital initial public investi à long terme sur plusieurs décennies.",
@@ -645,20 +893,28 @@
       "con": "Les opposants jugent ce mécanisme coûteux pour le budget de l'État à court terme et inégalitaire si les familles aisées peuvent seules l'abonder en complément.",
       "contextSources": [
         {
-          "label": "Vie publique — Retraites et financement",
-          "url": "https://www.vie-publique.fr/loi/287916-loi-reforme-des-retraites-2023-plfss-rectificatif",
-          "date": "2023-04"
+          "label": "Conseil d'orientation des retraites (COR) — Rapport annuel 2026",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def_1.pdf",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "capitalisation",
+      "epargne retraite",
+      "cotisations",
+      "systeme solidaire",
+      "capital pour sa retraite",
+      "trois etages"
+    ]
   },
   {
     "id": "revalorisation-petites-pensions-minimum",
     "number": 25,
     "themeId": "retraites-solidarites",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "progressive_interventionist",
-    "statement": "Porter la pension minimale de retraite entre 1 000 € et 1 400 € nets après une carrière complète.",
+    "statement": "Revaloriser les petites pensions de retraite à taux plein vers le niveau du SMIC.",
     "codingRubric": {
       "scaleMinus2": "Privilégie le gel ou la désindexation partielle des pensions de retraite pour redresser les comptes sociaux.",
       "scaleMinus1": "Accepte une sous-indexation temporaire ou un gel budgétaire général tout en protégeant uniquement le minimum vieillesse.",
@@ -672,12 +928,25 @@
       "con": "Les opposants rappellent que les pensions représentent le premier poste de dépense sociale et qu'une revalorisation généralisée nécessite de nouvelles recettes.",
       "contextSources": [
         {
-          "label": "Vie publique — Retraites et petites pensions",
-          "url": "https://www.vie-publique.fr/loi/287916-loi-reforme-des-retraites-2023-plfss-rectificatif",
-          "date": "2023-04"
+          "label": "Institut des politiques publiques (IPP) — Abattement sur les pensions",
+          "url": "https://blog.ipp.eu/2025/07/29/quels-effets-dune-modification-de-labattement-sur-les-pensions-de-retraite-le-role-discret-mais-charniere-des-aides-au-logement/",
+          "date": "2025-07"
+        },
+        {
+          "label": "Conseil d'orientation des retraites (COR) — Rapport annuel 2026",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def_1.pdf",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "pension",
+      "pensions",
+      "minimum vieillesse",
+      "petites retraites",
+      "minimum garanti",
+      "repartition"
+    ]
   },
   {
     "id": "rsa-heures-activite-obligatoires",
@@ -699,25 +968,27 @@
       "con": "Les opposants soulignent que ces obligations alourdissent les contrôles administratifs, accentuent le non-recours aux droits et créent un travail peu rémunéré.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi Plein emploi et RSA",
-          "url": "https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023",
-          "date": "2023-12"
-        },
-        {
-          "label": "Service-Public — RSA et France Travail",
-          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19176",
-          "date": "2026-12"
+          "label": "OFCE — Analyse protection sociale et emploi",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2025/20250630_PIM/",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "rsa",
+      "15 heures",
+      "heures d activite",
+      "contrepartie",
+      "insertion"
+    ]
   },
   {
     "id": "garantie-autonomie-jeunes-rsa",
     "number": 27,
     "themeId": "retraites-solidarites",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Ouvrir un revenu minimum ou une garantie d’autonomie aux jeunes adultes dès 18 ans (ou abaisser l’âge d’accès au RSA avant 25 ans).",
+    "statement": "Ouvrir un revenu minimum ou une garantie d'autonomie aux jeunes adultes dès 18 ans.",
     "codingRubric": {
       "scaleMinus2": "S’oppose à tout revenu minimum dès 18 ans, jugé dissuasif pour l’entrée dans l’emploi et coûteux pour les finances publiques.",
       "scaleMinus1": "Maintient la limite de 25 ans pour le RSA et privilégie les contrats d’engagement jeune ou prêts étudiants.",
@@ -731,12 +1002,25 @@
       "con": "Les opposants craignent qu'une allocation automatique dès 18 ans pèse lourdement sur le budget public et réduise l'incitation à l'entrée rapide sur le marché du travail.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi Plein emploi et insertion des jeunes",
-          "url": "https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023",
-          "date": "2023-12"
+          "label": "INSEE — Niveaux de vie et pauvreté monétaire",
+          "url": "https://www.insee.fr/fr/statistiques/9019316",
+          "date": "2026-07"
+        },
+        {
+          "label": "OFCE — Analyse protection sociale et emploi",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2025/20250630_PIM/",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "autonomie",
+      "minimum social",
+      "compte social",
+      "rsa",
+      "allocations",
+      "complement de remuneration"
+    ]
   },
   {
     "id": "plafonnement-aides-sociales-allocation-unique",
@@ -754,16 +1038,29 @@
     },
     "help": {
       "context": "Plusieurs projets de droite et du centre proposent de fusionner le RSA, la prime d'activité et certaines allocations (hors handicap et vieillesse) dans une allocation sociale unique plafonnée sous le niveau du SMIC net.",
-      "pro": "Les opposants soulignent qu'un plafond global réduit le niveau de vie de ménages cumulant loyers élevés et charges familiales et accroît la pauvreté.",
-      "con": "Les partisans estiment que ce plafonnement simplifie un maquis d'aides complexes et assure un écart financier net en faveur de la reprise d'emploi.",
+      "pro": "Les partisans d'une revalorisation sans plafonnement soulignent qu'un plafond global réduit le niveau de vie des ménages cumulant loyers élevés et charges familiales et accroît la pauvreté.",
+      "con": "Les opposants à cette absence de plafond estiment qu'un plafonnement simplifie le système d'aides sociales et garantit un écart financier net en faveur de la reprise d'emploi.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi Plein emploi et accompagnement social",
-          "url": "https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023",
-          "date": "2023-12"
+          "label": "INSEE — Niveaux de vie et pauvreté monétaire",
+          "url": "https://www.insee.fr/fr/statistiques/9019316",
+          "date": "2026-07"
+        },
+        {
+          "label": "INSEE — Privation matérielle et sociale",
+          "url": "https://www.insee.fr/fr/statistiques/8996928?sommaire=8996963",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "smic",
+      "allocations",
+      "garantie d autonomie",
+      "minimum social",
+      "modele social",
+      "inactivite"
+    ]
   },
   {
     "id": "revalorisation-aah-deconjugalisation",
@@ -771,7 +1068,7 @@
     "themeId": "retraites-solidarites",
     "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Revaloriser l’Allocation aux Adultes Handicapés (AAH) au niveau du seuil de pauvreté ou du SMIC.",
+    "statement": "Revaloriser l'Allocation aux Adultes Handicapés (AAH) au niveau du seuil de pauvreté.",
     "codingRubric": {
       "scaleMinus2": "Inclut l’AAH dans un gel ou une réduction générale des prestations sociales sans revalorisation spécifique.",
       "scaleMinus1": "Maintient la seule indexation légale annuelle sur l’inflation sans revalorisation exceptionnelle.",
@@ -785,39 +1082,59 @@
       "con": "Les opposants font valoir le coût budgétaire élevé d'une hausse uniforme pour plus d'un million de bénéficiaires et privilégient l'insertion professionnelle adaptée.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi Plein emploi et handicap",
-          "url": "https://www.vie-publique.fr/loi/289715-loi-plein-emploi-france-travail-rsa-handicap-du-18-decembre-2023",
-          "date": "2023-12"
+          "label": "INSEE — Handicap et minima sociaux",
+          "url": "https://www.insee.fr/fr/statistiques/8733081?sommaire=8733125",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "aah",
+      "adultes handicapes",
+      "handicap",
+      "seuil de pauvrete",
+      "deconjugalisation"
+    ]
   },
   {
-    "id": "allocation-familiale-des-premier-enfant",
+    "id": "gel-prestations-sociales-annee-blanche",
     "number": 30,
     "themeId": "retraites-solidarites",
     "inExpressMode": false,
-    "polarity": "transversal",
-    "statement": "Verser les allocations familiales dès le premier enfant (ou renforcer les aides fiscales familiales à la natalité).",
+    "polarity": "conservative_liberal",
+    "statement": "Geler temporairement la revalorisation des prestations sociales (année blanche) dans le cadre d'un redressement des comptes sociaux.",
     "codingRubric": {
-      "scaleMinus2": "Refuse d’étendre les allocations familiales dès le premier enfant et privilégie la baisse des dépenses sociales.",
-      "scaleMinus1": "Maintient le déclenchement des allocations familiales à partir du deuxième enfant sous condition de ressources.",
-      "scale0": "Privilégie le développement des modes de garde (crèches) plutôt que de nouvelles prestations monétaires universelles.",
-      "scalePlus1": "Propose de rétablir l’universalité sans condition de ressources dès le deuxième enfant ou un avantage fiscal ciblé.",
-      "scalePlus2": "Propose de verser des allocations familiales dès le premier enfant ou d’instaurer une part fiscale entière / suppression du plafond familial."
+      "scaleMinus2": "Refuse tout gel ou désindexation des pensions et prestations sociales et exige leur revalorisation pleine sur l'inflation.",
+      "scaleMinus1": "S'oppose à une année blanche généralisée tout en acceptant une modulation ou un ciblage des aides.",
+      "scale0": "Envisage un gel limité aux prestations élevées tout en préservant intégralement les petites retraites et minima.",
+      "scalePlus1": "Soutient un report ou une sous-indexation partielle des revalorisations sociales à titre exceptionnel.",
+      "scalePlus2": "Propose une année blanche de gel temporaire des barèmes sociaux ou pensions afin de dégager plusieurs milliards d'économies."
     },
     "help": {
-      "context": "En France métropolitaine, les allocations familiales ne sont versées qu'à partir du deuxième enfant à charge et sont modulées selon le revenu du foyer depuis 2015, dans un contexte de baisse historique de la natalité.",
-      "pro": "Les partisans estiment que soutenir les familles dès le premier enfant lève les freins financiers à la natalité et compense le coût de l'arrivée d'un enfant.",
-      "con": "Les opposants rappellent que l'universalité dès le premier enfant représente plusieurs milliards d'euros de dépense publique bénéficiant aussi aux ménages aisés.",
+      "context": "La revalorisation automatique des retraites de base et prestations sociales selon l'inflation représente un poste majeur de dépense publique. Plusieurs projets budgétaires récents ont débattu d'un gel temporaire (« année blanche ») ou d'une désindexation partielle.",
+      "pro": "Les partisans estiment qu'une année blanche freine rapidement la progression des dépenses sociales sans hausse d'impôts et contribue au redressement budgétaire.",
+      "con": "Les opposants soulignent qu'un gel réduit directement le pouvoir d'achat réel des retraités et allocataires modestes face à la hausse des prix.",
       "contextSources": [
         {
-          "label": "Vie publique — Budget 2026 et politique familiale",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
+          "date": "2026-06"
+        },
+        {
+          "label": "Institut des politiques publiques (IPP) — Abattement sur les pensions",
+          "url": "https://blog.ipp.eu/2025/07/29/quels-effets-dune-modification-de-labattement-sur-les-pensions-de-retraite-le-role-discret-mais-charniere-des-aides-au-logement/",
+          "date": "2025-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "annee blanche",
+      "gel des pensions",
+      "gel des prestations",
+      "geler les prestations",
+      "allocations indexees",
+      "report de six mois"
+    ]
   },
   {
     "id": "regulation-installation-medecins",
@@ -844,7 +1161,14 @@
           "date": "2025-05"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "deserts medicaux",
+      "installation des medecins",
+      "installation",
+      "coercition",
+      "coercitive"
+    ]
   },
   {
     "id": "hausse-moyens-hopital-public",
@@ -852,7 +1176,7 @@
     "themeId": "sante-bioethique-societal",
     "inExpressMode": true,
     "polarity": "progressive_interventionist",
-    "statement": "Augmenter les budgets et les effectifs soignants de l’hôpital public plutôt que de contenir les dépenses hospitalières.",
+    "statement": "Augmenter durablement les budgets et les effectifs soignants de l'hôpital public.",
     "codingRubric": {
       "scaleMinus2": "Privilégie des économies globales sur les dépenses de santé et le recentrage sur le secteur libéral ou privé.",
       "scaleMinus1": "Estime que la crise hospitalière tient d’abord à la bureaucratie et refuse une hausse importante des budgets sans réforme de gestion.",
@@ -866,12 +1190,20 @@
       "con": "Les opposants estiment qu'augmenter les crédits sans réformer l'organisation administrative et les coûts de gestion aggrave les déficits sociaux.",
       "contextSources": [
         {
-          "label": "Vie publique — Financement des hôpitaux",
-          "url": "https://www.vie-publique.fr/fiches/37927-financement-des-soins-lhopital-la-tarification-lactivite-t2a",
-          "date": "2025-01"
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "hopit",
+      "soignants",
+      "lits",
+      "hospital",
+      "assistant medical",
+      "depenses de sante"
+    ]
   },
   {
     "id": "sortie-t2a-hopital",
@@ -893,12 +1225,18 @@
       "con": "Les opposants soutiennent que la T2A mesure objectivement l'activité réelle des établissements et évite le retour à des budgets historiques figés.",
       "contextSources": [
         {
-          "label": "Vie publique — Tarification à l’activité (T2A)",
-          "url": "https://www.vie-publique.fr/fiches/37927-financement-des-soins-lhopital-la-tarification-lactivite-t2a",
-          "date": "2025-01"
+          "label": "Cour des comptes — Situation et perspectives des finances publiques",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-des-finances-publiques-17",
+          "date": "2025-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "t2a",
+      "tarification a l acte",
+      "tarification a l activite",
+      "dotation globale"
+    ]
   },
   {
     "id": "libre-choix-prive-versus-100secu",
@@ -906,7 +1244,7 @@
     "themeId": "sante-bioethique-societal",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Préserver le rôle des complémentaires santé et de l’offre hospitalière privée plutôt que d’instaurer un monopole public « 100 % Sécurité sociale ».",
+    "statement": "Préserver le rôle des complémentaires santé et de l'offre hospitalière privée aux côtés de la Sécurité sociale.",
     "codingRubric": {
       "scaleMinus2": "Propose d’instaurer le « 100 % Sécurité sociale » en intégrant les remboursements des mutuelles et assurances privées.",
       "scaleMinus1": "Souhaite réduire le champ des complémentaires privées et créer un pôle public du médicament.",
@@ -920,12 +1258,20 @@
       "con": "Les opposants font valoir que le double circuit de remboursement génère plusieurs milliards d'euros de frais de gestion et accroît les inégalités d'accès aux mutuelles.",
       "contextSources": [
         {
-          "label": "Vie publique — Financement des établissements de santé",
-          "url": "https://www.vie-publique.fr/fiches/37927-financement-des-soins-lhopital-la-tarification-lactivite-t2a",
-          "date": "2025-01"
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "100 %",
+      "assurance maladie",
+      "mutuelles",
+      "cliniques",
+      "complementaires",
+      "medecine liberale"
+    ]
   },
   {
     "id": "suppression-ars-debureaucratisation-sante",
@@ -947,12 +1293,20 @@
       "con": "Les opposants soulignent le rôle de coordination indispensable des ARS pour planifier les lits, gérer les crises sanitaires et répartir les moyens régionaux.",
       "contextSources": [
         {
-          "label": "Vie publique — Organisation et financement hospitalier",
-          "url": "https://www.vie-publique.fr/fiches/37927-financement-des-soins-lhopital-la-tarification-lactivite-t2a",
-          "date": "2025-01"
+          "label": "Cour des comptes — Rapport public annuel 2026 (1re partie)",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-03/20260325-RPA-2026-1re-partie.pdf",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "ars",
+      "agences regionales de sante",
+      "agences de l etat",
+      "echelon regional",
+      "debureaucratis",
+      "hopital plus libre"
+    ]
   },
   {
     "id": "fin-de-vie-aide-active-mourir",
@@ -960,7 +1314,7 @@
     "themeId": "sante-bioethique-societal",
     "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Maintenir ou élargir le droit à l’aide active à mourir (suicide assisté ou euthanasie encadrée) issu de la loi d’août 2026.",
+    "statement": "Maintenir ou élargir le droit à l'aide active à mourir encadrée.",
     "codingRubric": {
       "scaleMinus2": "S’oppose à l’aide active à mourir (suicide assisté ou euthanasie) et demande l’abrogation ou le rejet du dispositif au profit des seuls soins palliatifs.",
       "scaleMinus1": "Exprime de fortes réserves sur l’euthanasie et privilégie strictement la loi Claeys-Leonetti sur les soins palliatifs.",
@@ -979,39 +1333,47 @@
           "date": "2026-08"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "aide a mourir",
+      "aide active a mourir",
+      "fin de vie",
+      "euthanasie"
+    ]
   },
   {
-    "id": "restriction-pma-gpa-bioethique",
+    "id": "pole-public-production-medicaments",
     "number": 37,
     "themeId": "sante-bioethique-societal",
     "inExpressMode": false,
-    "polarity": "conservative_liberal",
-    "statement": "Maintenir l’interdiction légale de la gestation pour autrui (GPA) en France.",
+    "polarity": "transversal",
+    "statement": "Créer un pôle public ou des capacités publiques de production de médicaments essentiels.",
     "codingRubric": {
-      "scaleMinus2": "Propose de légaliser la gestation pour autrui (GPA) en France ou d’en reconnaître pleinement la filiation.",
-      "scaleMinus1": "Souhaite assouplir l’encadrement juridique des recours transfrontaliers à la GPA.",
-      "scale0": "Maintient le statu quo législatif issu des lois de bioéthique sans durcissement supplémentaire.",
-      "scalePlus1": "Défend l’interdiction nationale de la GPA tout en maintenant la jurisprudence civile actuelle sur les enfants nés à l’étranger.",
-      "scalePlus2": "Exige le maintien strict et l’extension pénale de l’interdiction de la GPA sur tout le territoire et à l’étranger."
+      "scaleMinus2": "S'oppose à un pôle public industriel et privilégie les mécanismes de prix, de marché et la relocalisation privée.",
+      "scaleMinus1": "Préfère les incitations fiscales et les contrats d'approvisionnement privés à la création d'un opérateur public.",
+      "scale0": "Soutient des stocks stratégiques obligatoires et une coordination européenne sans nationalisation industrielle.",
+      "scalePlus1": "Soutient la création de capacités publiques ciblées sur certains médicaments essentiels en pénurie.",
+      "scalePlus2": "Propose de créer un pôle public du médicament pour produire et sécuriser souverainement les molécules critiques."
     },
     "help": {
-      "context": "En France, la gestation pour autrui (GPA) est prohibée depuis les lois de bioéthique de 1994 et l'article 16-7 du Code civil répute nulle toute convention portant sur la procréation ou la gestation pour le compte d'autrui.",
-      "pro": "Les partisans du maintien estiment que l'interdiction protège les femmes contre toute marchandisation du corps et prévient les contrats portant sur l'enfant.",
-      "con": "Les opposants soulignent l'existence de pratiques encadrées à l'étranger et les difficultés juridiques rencontrées par les familles françaises concernées.",
+      "context": "Les ruptures de stock de médicaments essentiels (antibiotiques, paracétamol, anticancéreux) ont fortement augmenté en France et en Europe du fait de la dépendance envers les principes actifs produits en Asie.",
+      "pro": "Les partisans estiment qu'un pôle public garantit la continuité d'approvisionnement sur des molécules vitales peu rentables pour l'industrie pharmaceutique privée.",
+      "con": "Les opposants font valoir que la production industrielle publique est coûteuse et que la sécurité sanitaire passe mieux par la révision des prix et la coopération européenne.",
       "contextSources": [
         {
-          "label": "Vie publique — PMA ouverte à toutes les femmes",
-          "url": "https://www.vie-publique.fr/eclairage/19432-pma-la-procreation-medicalement-assistee-ouverte-toutes-les-femmes",
-          "date": "2024-01"
-        },
-        {
-          "label": "Vie publique — Rapport PMA et GPA",
-          "url": "https://www.vie-publique.fr/rapport/35530-assistance-medicale-la-procreation-pma-et-gestation-pour-autrui-gpa",
-          "date": "2024-01"
+          "label": "Cour des comptes — Rapport public annuel 2026 (1re partie)",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-03/20260325-RPA-2026-1re-partie.pdf",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "medicaments",
+      "pole public",
+      "principes actifs",
+      "productions critiques",
+      "consortium pharmaceutique"
+    ]
   },
   {
     "id": "depenalisation-legalisation-cannabis",
@@ -1029,16 +1391,24 @@
     },
     "help": {
       "context": "En France, la détention et l'usage de cannabis restent interdits et passibles depuis 2020 d'une amende forfaitaire délictuelle de 200 €, malgré un niveau de consommation parmi les plus élevés d'Europe selon l'OFDT.",
-      "pro": "Les opposants soulignent les risques sanitaires et psychiatriques liés au THC, l'accidentologie routière et le risque d'accroissement des addictions chez les jeunes.",
-      "con": "Les partisans estiment que la légalisation contrôlée assèche les revenus des réseaux criminels, contrôle la qualité sanitaire des produits et libère du temps policier.",
+      "pro": "Les partisans du maintien de l'interdiction soulignent les risques sanitaires et psychiatriques liés au THC, l'accidentologie routière et le risque d'accroissement des addictions chez les jeunes.",
+      "con": "Les opposants à la prohibition estiment qu'une légalisation contrôlée assèche les revenus des réseaux criminels, contrôle la qualité sanitaire des produits et libère du temps policier.",
       "contextSources": [
         {
-          "label": "Vie publique — La législation sur le cannabis",
-          "url": "https://www.vie-publique.fr/video/283248-video-la-legislation-sur-le-cannabis",
-          "date": "2024-01"
+          "label": "OFDT — Point SINTES n°11 sur les substances psychoactives",
+          "url": "https://www.ofdt.fr/publication/2026/point-sintes-ndeg-11-2686",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "cannabis",
+      "stupefiants",
+      "legalisation",
+      "depenalisation",
+      "narcotrafic",
+      "drogues"
+    ]
   },
   {
     "id": "interdiction-reseaux-sociaux-15ans",
@@ -1060,12 +1430,18 @@
       "con": "Les opposants craignent les risques pour la vie privée liés aux systèmes de vérification d'âge généralisés et doutent de l'efficacité technique face aux contournements.",
       "contextSources": [
         {
-          "label": "Vie publique — Santé et protection des jeunes",
-          "url": "https://www.vie-publique.fr/loi/298544-loi-fin-de-vie-droit-laide-mourir-18-aout-2026",
-          "date": "2026-08"
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "reseaux sociaux",
+      "15 ans",
+      "ecrans",
+      "majorite numerique"
+    ]
   },
   {
     "id": "maitrise-ondam-franchises-medicales",
@@ -1087,18 +1463,31 @@
       "con": "Les opposants soulignent que l'ONDAM comprime mécaniquement les budgets hospitaliers et conduit à reporter des investissements ou des recrutements.",
       "contextSources": [
         {
-          "label": "Vie publique — Financement des soins et ONDAM",
-          "url": "https://www.vie-publique.fr/fiches/37927-financement-des-soins-lhopital-la-tarification-lactivite-t2a",
-          "date": "2025-01"
+          "label": "Cour des comptes — Situation des finances publiques début 2026",
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-des-finances-publiques-debut-2026",
+          "date": "2026-06"
+        },
+        {
+          "label": "OFCE — Perspectives et finances publiques France",
+          "url": "https://www.ofce.sciences-po.fr/prev/prev2509/france/fipu.html",
+          "date": "2025-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "ondam",
+      "assurance maladie",
+      "securite sociale",
+      "comptes sociaux",
+      "remboursement des soins",
+      "soignants"
+    ]
   },
   {
     "id": "uniforme-scolaire-obligatoire",
     "number": 41,
     "themeId": "ecole-superieur-recherche",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "conservative_liberal",
     "statement": "Rendre le port d’une tenue scolaire uniforme obligatoire dans les écoles et collèges publics.",
     "codingRubric": {
@@ -1114,18 +1503,24 @@
       "con": "Les opposants soulignent que l'uniforme représente un coût logistique pour les collectivités sans effet démontré sur les inégalités sociales ni sur le niveau scolaire.",
       "contextSources": [
         {
-          "label": "Vie publique — Carte scolaire et organisation des écoles",
-          "url": "https://www.vie-publique.fr/en-bref/299313-baisse-du-nombre-deleves-et-denseignants-quelle-carte-scolaire",
-          "date": "2025-07"
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "uniforme",
+      "tenue scolaire",
+      "tenue vestimentaire",
+      "tenue unique"
+    ]
   },
   {
     "id": "suppression-carte-scolaire",
     "number": 42,
     "themeId": "ecole-superieur-recherche",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "conservative_liberal",
     "statement": "Supprimer la carte scolaire (sectorisation géographique obligatoire) dans l’enseignement public.",
     "codingRubric": {
@@ -1146,34 +1541,48 @@
           "date": "2025-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "carte scolaire",
+      "sectorisation",
+      "mixite sociale",
+      "ecole publique autonome"
+    ]
   },
   {
-    "id": "cheque-education-scolaire",
+    "id": "groupes-niveau-fin-college-unique",
     "number": 43,
     "themeId": "ecole-superieur-recherche",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "conservative_liberal",
-    "statement": "Instaurer un chèque-éducation permettant aux familles d’affecter un financement public vers l’école publique ou privée de leur choix.",
+    "statement": "Instaurer des groupes de niveau au collège et remettre en cause le collège unique.",
     "codingRubric": {
-      "scaleMinus2": "Rejette tout chèque-éducation et propose de réserver l’argent public à l’école publique (ou de réduire le financement du privé).",
-      "scaleMinus1": "Refuse le bon scolaire au profit du renforcement budgétaire direct de l’enseignement public.",
-      "scale0": "Maintient le cadre actuel de la loi Debré pour les contrats d’association sans créer de chèque individuel.",
-      "scalePlus1": "Soutient une plus grande liberté de financement vers l’enseignement indépendant ou sous contrat.",
-      "scalePlus2": "Propose un chèque-éducation (« crédit scolarité ») attaché à chaque élève utilisable dans le public ou le privé."
+      "scaleMinus2": "Défend le collège unique hétérogène et rejette explicitement les groupes de niveau permanents.",
+      "scaleMinus1": "Privilégie des dispositifs ponctuels de soutien sans remettre en cause le collège unique.",
+      "scale0": "Position nuancée sur les groupes de besoin modulables tout en maintenant un tronc commun.",
+      "scalePlus1": "Favorable au déploiement de groupes de niveau ou de classes de consolidation au collège.",
+      "scalePlus2": "Soutient explicitement les groupes de niveau permanents, un examen en 6e ou la fin du collège unique."
     },
     "help": {
-      "context": "Depuis la loi Debré de 1959, l'État finance la rémunération des enseignants des établissements privés sous contrat d'association, mais ne délivre pas de bon scolaire individuel utilisable librement par les familles hors secteur.",
-      "pro": "Les partisans soutiennent que ce bon donne aux familles modestes un pouvoir de choix scolaire et responsabilise chaque établissement.",
-      "con": "Les opposants affirment que ce mécanisme détourne des ressources de l'école publique gratuite et creuse la ségrégation sociale.",
+      "context": "Institué en 1975, le collège unique accueille tous les élèves dans un tronc commun. La réforme de 2024 a introduit des groupes de besoin en français et mathématiques en 6e et 5e, relançant le débat sur l’hétérogénéité scolaire et l’orientation précoce.",
+      "pro": "Ses partisans estiment que les groupes de niveau permettent d’adapter le rythme pédagogique à chaque élève et de mieux remédier aux écarts constatés.",
+      "con": "Ses opposants jugent que la séparation par niveau stigmatise les élèves en difficulté, fige les inégalités sociales et affaiblit l’émulation collective.",
       "contextSources": [
         {
-          "label": "Vie publique — Carte scolaire et moyens éducatifs",
-          "url": "https://www.vie-publique.fr/en-bref/299313-baisse-du-nombre-deleves-et-denseignants-quelle-carte-scolaire",
-          "date": "2025-07"
+          "label": "Public Sénat — Groupes de niveau et avenir du collège unique (2024)",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-proposent-les-candidats-pour-lecole",
+          "date": "2026-08-31"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "groupes de niveau",
+      "college unique",
+      "classes de niveau",
+      "college",
+      "segregation scolaire",
+      "autonomie des etablissements"
+    ]
   },
   {
     "id": "conditionnement-financement-prive-mixite",
@@ -1200,13 +1609,20 @@
           "date": "2025-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "mixite sociale",
+      "enseignement prive",
+      "ecoles privees",
+      "guerre scolaire",
+      "etablissements prives"
+    ]
   },
   {
     "id": "recrutement-massif-enseignants",
     "number": 45,
     "themeId": "ecole-superieur-recherche",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "progressive_interventionist",
     "statement": "Recruter plusieurs dizaines de milliers d’enseignants titulaires supplémentaires dans l’école publique.",
     "codingRubric": {
@@ -1222,12 +1638,18 @@
       "con": "Les opposants soutiennent qu'adapter les effectifs à la baisse du nombre d'élèves permet de dégager des marges budgétaires pour mieux payer les enseignants en poste.",
       "contextSources": [
         {
-          "label": "Vie publique — Démographie scolaire et enseignants",
-          "url": "https://www.vie-publique.fr/en-bref/299313-baisse-du-nombre-deleves-et-denseignants-quelle-carte-scolaire",
-          "date": "2025-07"
+          "label": "INSEE — Emploi dans la fonction publique",
+          "url": "https://www.insee.fr/fr/statistiques/9053525",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "enseignants",
+      "professeurs",
+      "plan pluriannuel de recrutement",
+      "recrutement"
+    ]
   },
   {
     "id": "revalorisation-salaires-enseignants",
@@ -1235,7 +1657,7 @@
     "themeId": "ecole-superieur-recherche",
     "inExpressMode": true,
     "polarity": "transversal",
-    "statement": "Revaloriser les salaires des enseignants de 15 % à 20 % (ou de 135 € à 500 € nets par mois) dès le début du quinquennat.",
+    "statement": "Revaloriser significativement les salaires des enseignants dès le début du quinquennat.",
     "codingRubric": {
       "scaleMinus2": "Refuse toute hausse salariale des enseignants sans contrepartie de temps de travail ou de suppressions de postes.",
       "scaleMinus1": "Limite les hausses de rémunération à des primes de mission ou au mérite sans revalorisation socle.",
@@ -1249,12 +1671,20 @@
       "con": "Les opposants rappellent qu'augmenter les salaires de près de 850 000 enseignants représente plusieurs milliards d'euros de dépense pérenne à financer.",
       "contextSources": [
         {
-          "label": "INSEE — Emploi public de l’État",
+          "label": "INSEE — Emploi dans la fonction publique",
           "url": "https://www.insee.fr/fr/statistiques/9053525",
           "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "enseignants",
+      "enseignante",
+      "professeurs",
+      "point d indice",
+      "remuneration",
+      "enseignement"
+    ]
   },
   {
     "id": "autonomie-chefs-etablissement-recrutement",
@@ -1281,7 +1711,14 @@
           "date": "2025-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "chefs d etablissement",
+      "autonomie des etablissements",
+      "ecoles publiques autonomes",
+      "equipes pedagogiques",
+      "chefs de terrain"
+    ]
   },
   {
     "id": "suppression-parcoursup",
@@ -1303,12 +1740,17 @@
       "con": "Les opposants soulignent que l'absence de sélection en entrée accroît le taux d'échec en première année de licence lorsque les capacités d'accueil sont dépassées.",
       "contextSources": [
         {
-          "label": "Ministère de l’Enseignement supérieur — Parcoursup",
-          "url": "https://www.parcoursup.gouv.fr/",
-          "date": "2026-11"
+          "label": "Vie-publique.fr — Cinq ans après la mise en place de Parcoursup, quel bilan ?",
+          "url": "https://www.vie-publique.fr/rapport/289945-cinq-ans-apres-la-mise-en-place-de-parcoursup-quel-bilan",
+          "date": "2023-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "parcoursup",
+      "selection a l universite",
+      "mon master"
+    ]
   },
   {
     "id": "gratuite-integrale-ecole-universite",
@@ -1316,26 +1758,32 @@
     "themeId": "ecole-superieur-recherche",
     "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Instaurer la gratuité intégrale de l’école (cantine, transports, fournitures) et supprimer les frais d’inscription à l’université.",
+    "statement": "Généraliser le repas à 1 euro dans les restaurants universitaires (CROUS) à tous les étudiants.",
     "codingRubric": {
-      "scaleMinus2": "Refuse la gratuité généralisée de la cantine et de l’université et propose d’ajuster les droits d’inscription aux revenus ou débouchés.",
+      "scaleMinus2": "Maintenir le tarif à 1 euro réservé aux seuls étudiants boursiers et précaires (3,30 € pour les autres) afin de cibler la dépense publique.",
       "scaleMinus1": "Limite la gratuité aux ménages boursiers et conserve la tarification sociale différenciée.",
-      "scale0": "Élargit les bourses ou prêts à taux zéro selon les ressources sans gratuité universelle des services périscolaires.",
+      "scale0": "Élargir les aides à la restauration étudiante sous condition de ressources tout en maintenant une tarification différenciée.",
       "scalePlus1": "Soutient le repas à 1 € ou la gratuité ciblée des fournitures et transports scolaires.",
-      "scalePlus2": "Propose la gratuité totale de l’école (cantine, transports, fournitures) et la suppression des droits d’inscription universitaires."
+      "scalePlus2": "Rendre le repas à 1 euro dans les restaurants universitaires accessible à l'ensemble des étudiants, boursiers comme non-boursiers."
     },
     "help": {
-      "context": "En France, les frais d'inscription en licence publique s'élèvent à environ 175 € par an (hors CVEC et exonérations boursières), tandis que les tarifs de cantine et transports scolaires varient selon les communes et départements.",
-      "pro": "Les partisans estiment que la gratuité complète garantit l'égalité républicaine d'accès au savoir et allège le budget des familles modestes et des étudiants.",
-      "con": "Les opposants font valoir que la gratuité sans condition de ressources subventionne aussi les familles les plus aisées au détriment d'aides ciblées.",
+      "context": "Instauré pour tous pendant la crise sanitaire puis recentré sur les boursiers et étudiants en situation de précarité (3,30 € pour les autres), le repas à 1 euro pour tous a été voté en première lecture à l'Assemblée nationale en janvier 2025 (scrutin n°606).",
+      "pro": "Ses partisans soulignent que la précarité touche de nombreux étudiants non boursiers juste au-dessus des seuils actuels et qu'un tarif universel à 1 euro constitue une aide directe, lisible et sans effet de seuil.",
+      "con": "Ses opposants estiment que la généralisation subventionne indifféremment les étudiants issus de familles aisées pour un coût budgétaire élevé, au détriment d'un ciblage accru sur les boursiers les plus modestes.",
       "contextSources": [
         {
-          "label": "Parcoursup — Accès à l’enseignement supérieur",
-          "url": "https://www.parcoursup.gouv.fr/",
-          "date": "2026-11"
+          "label": "INSEE — Niveaux de vie et pauvreté monétaire",
+          "url": "https://www.insee.fr/fr/statistiques/9019316",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "repas a 1 euro",
+      "repas a un euro",
+      "repas a 1",
+      "crous"
+    ]
   },
   {
     "id": "integration-ia-ecole",
@@ -1362,7 +1810,14 @@
           "date": "2025-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "intelligence artificielle",
+      "l ia",
+      "ia generatives",
+      "assistant ia",
+      "former les eleves au numerique"
+    ]
   },
   {
     "id": "nouveaux-reacteurs-nucleaires",
@@ -1389,31 +1844,50 @@
           "date": "2023-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "nucleaire",
+      "epr",
+      "smr",
+      "reacteurs"
+    ]
   },
   {
-    "id": "sortie-nucleaire-100-enr",
+    "id": "prix-planchers-agricoles",
     "number": 52,
     "themeId": "energie-climat-agriculture",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Fixer un objectif légal de sortie progressive du nucléaire vers un mix électrique 100 % renouvelable d’ici 2050–2060.",
+    "topicKeywords": [
+      "prix plancher",
+      "prix planchers",
+      "prix garanti",
+      "prix garantis",
+      "revenu plancher",
+      "revenu digne aux agriculteurs"
+    ],
+    "statement": "Instaurer des prix planchers garantis par filière sur les matières premières agricoles françaises.",
     "codingRubric": {
-      "scaleMinus2": "Rejette toute sortie du nucléaire et fonde le mix électrique durablement sur l’énergie nucléaire.",
-      "scaleMinus1": "Écarte l’objectif du 100 % renouvelable et maintient la pérennisation du parc nucléaire existant.",
-      "scale0": "Refuse de trancher entre nucléaire et renouvelables dans le cadre du système capitaliste privé.",
-      "scalePlus1": "Soutient une réduction progressive de la part du nucléaire sans fixer d’échéance impérative de fermeture complète.",
-      "scalePlus2": "Inscrit dans la loi la sortie planifiée du nucléaire vers un mix électrique 100 % renouvelable d’ici 2050–2060."
+      "scaleMinus2": "Opposition ferme à des prix planchers administrés par l'État au profit de la libre négociation commerciale et de la baisse des charges.",
+      "scaleMinus1": "Préférence accordée au renforcement des contrats EGALIM et à la compétitivité sans fixation publique de prix minimaux.",
+      "scale0": "Position conditionnée à la suppression préalable des surtranspositions normatives ou à une harmonisation européenne.",
+      "scalePlus1": "Soutien à un encadrement renforcé des prix agricoles ou à des prix garantis ciblés sur certaines filières.",
+      "scalePlus2": "Instauration légale de prix planchers rémunérateurs obligatoires adossés aux coûts de production dans les filières agricoles."
     },
     "help": {
-      "context": "Les scénarios prospectifs de RTE à horizon 2050 montrent qu'atteindre la neutralité carbone implique soit un maintien d'une composante nucléaire importante aux côtés des renouvelables, soit un déploiement très accéléré vers 100 % d'énergies renouvelables.",
-      "pro": "Les partisans soulignent que la sortie du nucléaire élimine le risque d'accident majeur, supprime la production de déchets radioactifs et développe des filières décentralisées.",
-      "con": "Les opposants estiment qu'un système 100 % renouvelable exige des investissements massifs en stockage et réseaux tout en augmentant la dépendance aux importations.",
+      "context": "Les lois EGALIM (2018–2023) encadrent les négociations entre agriculteurs, industriels et distributeurs sans fixer de prix minimal légal. Le 4 avril 2024, l'Assemblée nationale a adopté en première lecture (scrutin n°3653) une proposition de loi instaurant des prix planchers par filière basés sur les coûts de production.",
+      "pro": "Ses partisans soulignent que des prix planchers adossés aux coûts de production sécurisent durablement le revenu des exploitants agricoles et limitent la pression des centrales d’achat.",
+      "con": "Ses opposants redoutent une perte de compétitivité face aux importations sans barrières douanières et craignent que les prix planchers deviennent en pratique des prix plafonds figés.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi relative au nucléaire de juin 2023",
-          "url": "https://www.vie-publique.fr/loi/286979-acceleration-du-nucleaire-loi-du-22-juin-2023-epr2",
-          "date": "2023-06"
+          "label": "Vie-publique.fr — Proposition de loi visant à garantir un revenu digne aux agriculteurs",
+          "url": "https://www.vie-publique.fr/loi/293676-garantir-un-revenu-digne-aux-agriculteurs-proposion-de-loi-ecologiste",
+          "date": "2024-04"
+        },
+        {
+          "label": "Assemblée nationale — Scrutin public n°3653 (revenu digne aux agriculteurs)",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3653",
+          "date": "2024-04-04"
         }
       ]
     }
@@ -1422,7 +1896,7 @@
     "id": "subventions-publiques-eolien-solaire",
     "number": 53,
     "themeId": "energie-climat-agriculture",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "progressive_interventionist",
     "statement": "Maintenir les subventions publiques et tarifs garantis soutenant les énergies éolienne et solaire.",
     "codingRubric": {
@@ -1438,12 +1912,25 @@
       "con": "Les opposants soulignent le coût budgétaire des subventions publiques, l'intermittence de ces filières et l'impact paysager ou foncier des installations.",
       "contextSources": [
         {
-          "label": "Vie publique — Politique énergétique et nucléaire",
-          "url": "https://www.vie-publique.fr/loi/286979-acceleration-du-nucleaire-loi-du-22-juin-2023-epr2",
-          "date": "2023-06"
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
+        },
+        {
+          "label": "ADEME / ONPE — Tableau de bord de la précarité énergétique 2026",
+          "url": "https://librairie.ademe.fr/batiment/9766-onpe-tableau-de-bord-de-la-precarite-energetique-2026.html",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "eolien",
+      "eoliennes",
+      "solaire",
+      "renouvelables",
+      "100 % renouvelable",
+      "geoenergie"
+    ]
   },
   {
     "id": "sortie-marche-europeen-electricite",
@@ -1470,7 +1957,13 @@
           "date": "2023-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "marche europeen",
+      "electricite",
+      "regles europeennes",
+      "prix de l electricite"
+    ]
   },
   {
     "id": "interdiction-pesticides-synthese",
@@ -1492,12 +1985,20 @@
       "con": "Les opposants soulignent qu'une interdiction franco-française sans solution de remplacement crée des distorsions de concurrence face aux importations européennes.",
       "contextSources": [
         {
-          "label": "Vie publique — Le glyphosate en 7 questions",
-          "url": "https://www.vie-publique.fr/questions-reponses/291363-glyphosate-tout-comprendre-sur-cet-herbicide-en-7-questions",
-          "date": "2023-11"
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "neonicotinoide",
+      "pesticides",
+      "phytosanitaires",
+      "ecophyto",
+      "interdiction",
+      "surtranspositions"
+    ]
   },
   {
     "id": "conditionnalite-ecologique-pac",
@@ -1524,7 +2025,14 @@
           "date": "2023-11"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "pac",
+      "agric",
+      "agroecologie",
+      "agrobusiness",
+      "transition agricole"
+    ]
   },
   {
     "id": "suppression-surtranspositions-agricoles",
@@ -1532,7 +2040,7 @@
     "themeId": "energie-climat-agriculture",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Abolir toutes les surtranspositions françaises des normes environnementales européennes et retirer le principe de précaution de la Constitution.",
+    "statement": "Abolir les surtranspositions françaises des normes environnementales européennes dans l'agriculture.",
     "codingRubric": {
       "scaleMinus2": "Défend le maintien du principe de précaution dans la Constitution et l’inscription d’une « règle verte » contraignante.",
       "scaleMinus1": "S’oppose à l’abaissement des normes environnementales nationales et défend des standards sanitaires élevés.",
@@ -1546,19 +2054,27 @@
       "con": "Les opposants soulignent que la suppression du principe de précaution et des normes nationales affaiblit la protection de la santé publique et des écosystèmes.",
       "contextSources": [
         {
-          "label": "Vie publique — Normes phytosanitaires et droit européen",
-          "url": "https://www.vie-publique.fr/questions-reponses/291363-glyphosate-tout-comprendre-sur-cet-herbicide-en-7-questions",
-          "date": "2023-11"
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "surtransposition",
+      "surtranspositions",
+      "normes",
+      "pesticides",
+      "regle verte",
+      "loi duplomb"
+    ]
   },
   {
     "id": "suppression-zfe",
     "number": 58,
     "themeId": "energie-climat-agriculture",
     "inExpressMode": false,
-    "polarity": "transversal",
+    "polarity": "conservative_liberal",
     "statement": "Supprimer les Zones à Faibles Émissions (ZFE) restreignant la circulation des véhicules anciens dans les agglomérations.",
     "codingRubric": {
       "scaleMinus2": "Défend le maintien et le respect du calendrier des ZFE assorti d’aides au remplacement des véhicules anciens.",
@@ -1573,12 +2089,22 @@
       "con": "Les opposants soulignent que ces zones réduisent les concentrations urbaines de particules fines et de dioxyde d'azote nocives pour la santé respiratoire.",
       "contextSources": [
         {
-          "label": "Vie publique — Les ZFE en questions",
-          "url": "https://www.vie-publique.fr/questions-reponses/297933-zfe-pollution-de-lair-les-zones-faibles-emissions-en-questions",
-          "date": "2026-05"
+          "label": "ADEME / ONPE — Tableau de bord de la précarité énergétique 2026",
+          "url": "https://librairie.ademe.fr/batiment/9766-onpe-tableau-de-bord-de-la-precarite-energetique-2026.html",
+          "date": "2026-07"
+        },
+        {
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "zfe",
+      "zones a faibles emissions",
+      "vignette crit air"
+    ]
   },
   {
     "id": "arret-pacte-vert-europeen-ofb",
@@ -1586,7 +2112,7 @@
     "themeId": "energie-climat-agriculture",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Suspendre le Pacte vert européen et lever l’interdiction des moteurs thermiques neufs en 2035.",
+    "statement": "Suspendre le Pacte vert européen et revenir sur l'interdiction des véhicules thermiques neufs en 2035.",
     "codingRubric": {
       "scaleMinus2": "Soutient l’accélération des objectifs climatiques européens et le maintien de la fin des ventes de véhicules thermiques neufs en 2035.",
       "scaleMinus1": "Maintient le cadre du Pacte vert européen tout en acceptant des clauses d’ajustement technologique ciblées.",
@@ -1600,12 +2126,20 @@
       "con": "Les opposants soulignent qu'un recul retarderait la décarbonation des transports routiers et créerait une insécurité juridique pour les constructeurs engagés dans l'électrique.",
       "contextSources": [
         {
-          "label": "Vie publique — ZFE et politiques climatiques",
-          "url": "https://www.vie-publique.fr/questions-reponses/297933-zfe-pollution-de-lair-les-zones-faibles-emissions-en-questions",
-          "date": "2026-05"
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "pacte vert",
+      "thermiques",
+      "energies fossiles",
+      "gaz a effet de serre",
+      "energies renouvelables",
+      "ecologie"
+    ]
   },
   {
     "id": "baisse-fiscalite-carburants",
@@ -1613,7 +2147,7 @@
     "themeId": "energie-climat-agriculture",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Baisser la TVA ou les accises sur les carburants fossiles et l’énergie (plutôt que de maintenir la fiscalité carbone).",
+    "statement": "Baisser la TVA ou les accises sur les carburants fossiles et l'énergie.",
     "codingRubric": {
       "scaleMinus2": "Défend le maintien ou la hausse progressive de la fiscalité carbone redistributive pour financer la sortie des fossiles.",
       "scaleMinus1": "Privilégie des aides ciblées à la conversion (leasing électrique) plutôt qu’une baisse générale des taxes sur les carburants.",
@@ -1627,12 +2161,25 @@
       "con": "Les opposants font valoir que cette mesure coûte très cher aux finances publiques, subventionne la consommation d'énergies fossiles et profite davantage aux gros rouleurs.",
       "contextSources": [
         {
-          "label": "Vie publique — Budget 2026 et fiscalité énergétique",
-          "url": "https://www.vie-publique.fr/discours/300501-roland-lescure-amelie-de-montchalin-15102025-budget-pour-2026",
-          "date": "2025-10"
+          "label": "ADEME / ONPE — Tableau de bord de la précarité énergétique 2026",
+          "url": "https://librairie.ademe.fr/batiment/9766-onpe-tableau-de-bord-de-la-precarite-energetique-2026.html",
+          "date": "2026-07"
+        },
+        {
+          "label": "OFCE — Analyse conjoncturelle et pouvoir d'achat",
+          "url": "https://www.ofce.sciences-po.fr/blog2024/fr/2026/20260129_MD/",
+          "date": "2026-01"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "carburant",
+      "carburants",
+      "accises",
+      "tva",
+      "marche carbone",
+      "prix du carbone"
+    ]
   },
   {
     "id": "quotas-logements-sociaux-sru",
@@ -1640,7 +2187,7 @@
     "themeId": "logement-transports-amenagement",
     "inExpressMode": true,
     "polarity": "progressive_interventionist",
-    "statement": "Maintenir ou relever les quotas obligatoires de logements sociaux imposés aux communes urbaines par la loi SRU (20 % à 30 %).",
+    "statement": "Maintenir ou relever les quotas obligatoires de logements sociaux fixés par la loi SRU.",
     "codingRubric": {
       "scaleMinus2": "Propose d’abroger l’article 55 de la loi SRU et les pénalités financières infligées aux communes déficitaires.",
       "scaleMinus1": "Souhaite réformer ou assouplir les obligations de la loi SRU (en intégrant le logement intermédiaire ou en laissant le choix aux maires).",
@@ -1654,12 +2201,18 @@
       "con": "Les opposants soutiennent que des quotas uniformes privent les maires de leur autonomie d'urbanisme et négligent les contraintes foncières locales.",
       "contextSources": [
         {
-          "label": "Vie publique — La loi SRU en 6 questions",
-          "url": "https://www.vie-publique.fr/questions-reponses/294111-loi-sru-solidarite-et-renouvellement-urbain-en-6-questions",
-          "date": "2024-05"
+          "label": "INSEE — Logement et construction neuve",
+          "url": "https://www.insee.fr/fr/statistiques/9053584",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "sru",
+      "logements sociaux",
+      "quotas",
+      "construction"
+    ]
   },
   {
     "id": "encadrement-loyers",
@@ -1681,12 +2234,17 @@
       "con": "Les opposants soulignent que le contrôle des loyers réduit la rentabilité locative, décourage les bailleurs privés et restreint l'offre.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi SRU et politiques du logement",
-          "url": "https://www.vie-publique.fr/questions-reponses/294111-loi-sru-solidarite-et-renouvellement-urbain-en-6-questions",
-          "date": "2024-05"
+          "label": "INSEE — Logement et construction neuve",
+          "url": "https://www.insee.fr/fr/statistiques/9053584",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "encadrement",
+      "loyers",
+      "locations touristiques"
+    ]
   },
   {
     "id": "abrogation-zan-normes-construction",
@@ -1694,7 +2252,7 @@
     "themeId": "logement-transports-amenagement",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Abroger l’objectif Zéro Artificialisation Nette (ZAN) ou instaurer un moratoire pluriannuel sur les normes de construction.",
+    "statement": "Abroger ou assouplir l'objectif Zéro Artificialisation Nette (ZAN).",
     "codingRubric": {
       "scaleMinus2": "Défend l’objectif Zéro Artificialisation Nette (ZAN) et le renforcement des normes écologiques de construction.",
       "scaleMinus1": "Souhaite préserver la sobriété foncière tout en ajustant les enveloppes locales pour les projets industriels.",
@@ -1708,20 +2266,32 @@
       "con": "Les opposants rappellent que l'artificialisation accélère l'effondrement de la biodiversité, réduit les terres agricoles et aggrave les risques d'inondation.",
       "contextSources": [
         {
-          "label": "Ministère de la Transition écologique — Suivi du ZAN",
-          "url": "https://artificialisation.developpement-durable.gouv.fr/mesurer-la-consommation-despaces/cartographie-des-projets-denvergure-nationale",
-          "date": "2026-06"
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
+        },
+        {
+          "label": "INSEE — Logement et construction neuve",
+          "url": "https://www.insee.fr/fr/statistiques/9053584",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "zan",
+      "artificialisation",
+      "normes de construction",
+      "regle verte",
+      "division par deux des normes"
+    ]
   },
   {
     "id": "levee-interdictions-dpe",
     "number": 64,
     "themeId": "logement-transports-amenagement",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "conservative_liberal",
-    "statement": "Lever l’interdiction de mise en location des logements classés passoires thermiques (DPE F et G) et rendre le DPE purement indicatif.",
+    "statement": "Lever l'interdiction de mise en location des logements classés passoires thermiques (DPE F et G).",
     "codingRubric": {
       "scaleMinus2": "Maintient et renforce l’interdiction de location des passoires thermiques avec un grand plan public de rénovation thermique.",
       "scaleMinus1": "Conserve le calendrier d’interdiction tout en simplifiant l’accès aux aides publiques à la rénovation.",
@@ -1735,12 +2305,23 @@
       "con": "Les opposants soulignent que maintenir les passoires thermiques à la location expose les ménages modestes à la précarité énergétique et freine la baisse des émissions.",
       "contextSources": [
         {
-          "label": "Vie publique — Interdictions de location et DPE",
-          "url": "https://www.vie-publique.fr/loi/297984-passoire-thermique-interdictions-location-assouplies-proposition-de-loi",
-          "date": "2025-04"
+          "label": "ADEME / ONPE — Tableau de bord de la précarité énergétique 2026",
+          "url": "https://librairie.ademe.fr/batiment/9766-onpe-tableau-de-bord-de-la-precarite-energetique-2026.html",
+          "date": "2026-07"
+        },
+        {
+          "label": "INSEE — Logement et construction neuve",
+          "url": "https://www.insee.fr/fr/statistiques/9053584",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "dpe",
+      "passoires thermiques",
+      "interdiction de location",
+      "renovations thermiques"
+    ]
   },
   {
     "id": "construction-logements-publics-requisition",
@@ -1762,39 +2343,54 @@
       "con": "Les opposants soulignent le coût budgétaire pour les finances publiques, le risque de concentration sociale et la moindre efficacité face à l'initiative privée.",
       "contextSources": [
         {
-          "label": "Vie publique — Politique du logement social",
-          "url": "https://www.vie-publique.fr/questions-reponses/294111-loi-sru-solidarite-et-renouvellement-urbain-en-6-questions",
-          "date": "2024-05"
+          "label": "INSEE — Logement et construction neuve",
+          "url": "https://www.insee.fr/fr/statistiques/9053584",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "logement",
+      "logements",
+      "hlm",
+      "requisition",
+      "construction"
+    ]
   },
   {
     "id": "accession-propriete-bailleur-prive",
     "number": 66,
     "themeId": "logement-transports-amenagement",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Favoriser l’accession à la propriété et l’investissement locatif privé (exonération de droits de mutation primo-accédants, statut du bailleur privé, vente de HLM).",
+    "statement": "Accorder un statut fiscal incitatif aux propriétaires bailleurs (amortissement du bâti, prélèvement forfaitaire réduit ou exonération d'IFI) sur les locations de longue durée.",
     "codingRubric": {
-      "scaleMinus2": "Rejette la vente du parc HLM et les avantages fiscaux aux bailleurs privés au profit du logement public.",
+      "scaleMinus2": "Supprimer ou refuser les niches fiscales en faveur des propriétaires bailleurs et concentrer l'effort budgétaire sur le logement public.",
       "scaleMinus1": "Privilégie le parc social et l’encadrement public plutôt que les niches fiscales immobilières privées.",
-      "scale0": "Soutient le Prêt à Taux Zéro ciblé pour les ménages modestes tout en maintenant les protections locatives.",
+      "scale0": "Encadrer le marché locatif privé via des garanties publiques contre les impayés sans allègement fiscal massif pour les bailleurs.",
       "scalePlus1": "Propose de faciliter l’accession des jeunes ménages et de créer un statut fiscal stable du bailleur privé.",
-      "scalePlus2": "Fait de la « nation de propriétaires » (fin des frais de notaire primo-accédants, déductibilité des intérêts, vente de HLM) une priorité."
+      "scalePlus2": "Instaurer un statut fiscal du bailleur privé avec amortissement du bâti, fiscalité forfaitaire allégée sur les loyers ou exonération d'IFI pour relancer l'offre locative."
     },
     "help": {
-      "context": "Les droits de mutation à titre onéreux (« frais de notaire ») représentent environ 7 % à 8 % du prix dans l'immobilier ancien. Plusieurs programmes proposent des exonérations pour les primo-accédants et un nouveau statut fiscal du bailleur privé.",
-      "pro": "Les partisans estiment que soutenir l'achat immobilier et les propriétaires bailleurs relance la construction, la mobilité résidentielle et la constitution d'un patrimoine.",
-      "con": "Les opposants soulignent que ces exonérations réduisent les recettes des départements et risquent d'alimenter la hausse des prix fonciers plutôt que le logement abordable.",
+      "context": "La loi de finances pour 2026 a introduit un mécanisme d'amortissement pour les bailleurs privés sous plafond de loyers (dispositif dit Jeanbrun), dont l'extension ou la suppression fait l'objet de débats en vue de 2027.",
+      "pro": "Ses partisans affirment que l'investissement locatif privé est freiné par la fiscalité et le gel des loyers, et qu'un statut du bailleur privé attractif est indispensable pour remettre des logements sur le marché.",
+      "con": "Ses opposants considèrent que ces dispositifs fiscaux augmentent le rendement des multipropriétaires sans garantir la baisse des loyers ni répondre aux besoins des ménages modestes en attente de logement social.",
       "contextSources": [
         {
-          "label": "Vie publique — Logement et performance énergétique",
-          "url": "https://www.vie-publique.fr/loi/297984-passoire-thermique-interdictions-location-assouplies-proposition-de-loi",
-          "date": "2025-04"
+          "label": "INSEE — Logement et construction neuve",
+          "url": "https://www.insee.fr/fr/statistiques/9053584",
+          "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "bailleur prive",
+      "bailleurs prives",
+      "dispositif jeanbrun",
+      "proprietaires bailleurs",
+      "location longue duree",
+      "marche locatif prive"
+    ]
   },
   {
     "id": "renationalisation-autoroutes",
@@ -1816,39 +2412,58 @@
       "con": "Les opposants rappellent que racheter les concessions avant terme coûterait plusieurs milliards d'euros et alourdirait la charge d'entretien.",
       "contextSources": [
         {
-          "label": "Vie publique — Rapport du Sénat sur les concessions autoroutières",
-          "url": "https://www.vie-publique.fr/rapport/295954-senat-rapport-preparation-echeance-contrats-de-concessions-autoroutieres",
-          "date": "2024-11"
+          "label": "Sénat — Rapport d'information n°65 sur les concessions autoroutières",
+          "url": "https://www.senat.fr/rap/r24-065/r24-065.html",
+          "date": "2024-10"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "autoroutes",
+      "concessions",
+      "profits",
+      "rentabilite",
+      "expropriation",
+      "ferroviaire"
+    ]
   },
   {
-    "id": "priorite-ferroviaire-lignes-nuit-fret",
+    "id": "developpement-fret-lignes-ferroviaires",
     "number": 68,
     "themeId": "logement-transports-amenagement",
     "inExpressMode": false,
-    "polarity": "progressive_interventionist",
-    "statement": "Renationaliser le réseau de transport ferroviaire et prioriser l’investissement dans les petites lignes et le fret.",
+    "polarity": "transversal",
+    "statement": "Prioriser l'investissement public dans le fret ferroviaire et les lignes ferroviaires du quotidien.",
     "codingRubric": {
-      "scaleMinus2": "Défend l’ouverture complète à la concurrence ferroviaire et la priorité maintenue aux infrastructures routières.",
-      "scaleMinus1": "Maintient le cadre d’ouverture à la concurrence de la SNCF avec une gestion contractuelle ciblée des lignes.",
-      "scale0": "Soutient le report modal ferroviaire sans remettre en cause l’ouverture à la concurrence ou le statut actuel de la SNCF.",
-      "scalePlus1": "Accroît les financements publics dédiés au réseau de proximité, aux trains de nuit et au fret ferroviaire.",
-      "scalePlus2": "Propose la renationalisation intégrale de la SNCF sous monopole public et un plan prioritaire de petites lignes et de fret."
+      "scaleMinus2": "Refuse d'augmenter la dépense publique ferroviaire et privilégie le transport routier ou l'ouverture concurrentielle sans subvention accrue.",
+      "scaleMinus1": "Privilégie la rationalisation des lignes peu fréquentées et la maîtrise budgétaire de SNCF Réseau.",
+      "scale0": "Soutient des plans d'investissement ciblés en partenariat avec les régions sans bouleversement budgétaire.",
+      "scalePlus1": "Propose d'accroître les investissements publics en faveur des trains du quotidien et du fret.",
+      "scalePlus2": "Fait de la relance massive du fret ferroviaire et des lignes régionales une priorité nationale d'investissement public."
     },
     "help": {
-      "context": "Ouvert progressivement à la concurrence voyageurs depuis 2020–2021 conformément au quatrième paquet ferroviaire européen, le réseau ferré français fait face à un besoin d'investissement de plusieurs milliards d'euros par an pour régénérer les lignes régionales et développer le fret.",
-      "pro": "Les partisans estiment que la reprise en régie publique unifiée et le financement des petites lignes garantissent l'aménagement territorial et réduisent les émissions routières.",
-      "con": "Les opposants soulignent que la concurrence stimule l'offre et maîtrise les coûts d'exploitation là où une renationalisation pèserait sur la dette publique.",
+      "context": "La part modale du fret ferroviaire plafonne autour de 9 à 10 % en France, tandis que de nombreuses lignes régionales nécessitent des investissements de régénération évalués à plusieurs milliards d'euros par an.",
+      "pro": "Les partisans estiment que le développement du fret et des trains du quotidien réduit les émissions de CO2, désenclave les territoires ruraux et allège le trafic routier.",
+      "con": "Les opposants soulignent le coût élevé par kilomètre des petites lignes et la faible rentabilité économique face à la souplesse du transport routier.",
       "contextSources": [
         {
-          "label": "Vie publique — Infrastructures et concessions routières",
-          "url": "https://www.vie-publique.fr/rapport/295954-senat-rapport-preparation-echeance-contrats-de-concessions-autoroutieres",
-          "date": "2024-11"
+          "label": "Haut Conseil pour le climat — 8e rapport annuel",
+          "url": "https://www.hautconseilclimat.fr/actualites/dangers-climatiques-la-france-face-a-ses-responsabilites-8eme-rapport-annuel-du-hcc/",
+          "date": "2026-07"
+        },
+        {
+          "label": "Cour des comptes — Rapport public annuel 2026 (1re partie)",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-03/20260325-RPA-2026-1re-partie.pdf",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "fret",
+      "ferroviaire",
+      "reseaux",
+      "trains du quotidien"
+    ]
   },
   {
     "id": "autonomie-statut-outre-mer",
@@ -1875,7 +2490,14 @@
           "date": "2025-05"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "autonomie",
+      "corse",
+      "outre mer",
+      "statut",
+      "evolution institutionnelle"
+    ]
   },
   {
     "id": "moratoire-migratoire-mayotte-outre-mer",
@@ -1897,12 +2519,18 @@
       "con": "Les opposants soulignent qu'un droit de la nationalité à deux vitesses fragilise l'égalité constitutionnelle et laisse des jeunes nés sur place sans statut stable.",
       "contextSources": [
         {
-          "label": "Vie publique — Loi du 12 mai 2025 sur Mayotte",
-          "url": "https://www.vie-publique.fr/loi/297235-droit-du-sol-mayotte-loi-du-12-mai-2025-acces-la-nationalite-francaise",
-          "date": "2025-05"
+          "label": "INSEE — Immigrés et descendants d'immigrés",
+          "url": "https://www.insee.fr/fr/statistiques/8996938?sommaire=8996963",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "mayotte",
+      "outre mer",
+      "moratoire",
+      "droit du sol a mayotte"
+    ]
   },
   {
     "id": "suppression-droit-du-sol",
@@ -1924,12 +2552,17 @@
       "con": "Les opposants soulignent que le droit du sol favorise l'intégration républicaine des jeunes nés et scolarisés en France et évite de créer des populations sans droits civiques.",
       "contextSources": [
         {
-          "label": "Ministère de l’Intérieur — Acquisition de la nationalité française",
-          "url": "https://www.immigration.interieur.gouv.fr/devenir-francais/conditions-pour-demander-nationalite-francaise",
-          "date": "2026-01"
+          "label": "INSEE — Immigrés et descendants d'immigrés",
+          "url": "https://www.insee.fr/fr/statistiques/8996938?sommaire=8996963",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "droit du sol",
+      "nationalite",
+      "assimilation"
+    ]
   },
   {
     "id": "regularisation-metiers-tension",
@@ -1956,13 +2589,20 @@
           "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "regularisation",
+      "metiers en tension",
+      "sans papiers",
+      "immigration maitrisee",
+      "besoins migratoires"
+    ]
   },
   {
     "id": "preference-nationale-aides-sociales",
     "number": 73,
     "themeId": "immigration-nationalite-laicite",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "conservative_liberal",
     "statement": "Réserver par révision constitutionnelle les aides sociales non contributives et le logement social aux citoyens français (priorité nationale).",
     "codingRubric": {
@@ -1978,12 +2618,25 @@
       "con": "Les opposants soulignent que les étrangers réguliers acquittent impôts, TVA et CSG et qu'une exclusion rompt avec le principe républicain d'égalité.",
       "contextSources": [
         {
-          "label": "Vie publique — Aides sociales et conditions d’accès",
-          "url": "https://www.vie-publique.fr/questions-reponses/295493-aide-medicale-de-letat-ame-en-6-questions",
-          "date": "2024-09"
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
+        },
+        {
+          "label": "CNCDH — Évaluation du plan de lutte contre le racisme 2023–2026",
+          "url": "https://www.cncdh.fr/actualite/evaluation-du-plan-de-lutte-contre-le-racisme-et-lantisemitisme-2023-2026-un-bilan-tres",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "preference nationale",
+      "priorite nationale",
+      "aides sociales",
+      "droits sociaux",
+      "prestations sociales",
+      "condition de nationalite"
+    ]
   },
   {
     "id": "delai-carence-aides-etrangers",
@@ -2005,18 +2658,31 @@
       "con": "Les opposants rappellent que les salariés étrangers cotisent et paient la TVA dès le premier jour et que ce délai aggrave la pauvreté des familles régulières.",
       "contextSources": [
         {
-          "label": "Vie publique — Titres de séjour et prestations sociales",
-          "url": "https://www.vie-publique.fr/en-bref/303028-immigration-5-des-titres-de-sejour-pour-regroupement-familial",
-          "date": "2026-03"
+          "label": "INSEE — Immigrés et descendants d'immigrés",
+          "url": "https://www.insee.fr/fr/statistiques/8996938?sommaire=8996963",
+          "date": "2026-06"
+        },
+        {
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "cinq ans",
+      "5 ans",
+      "delai de carence",
+      "aides sociales",
+      "droits sociaux",
+      "apl des etudiants etrangers"
+    ]
   },
   {
     "id": "suppression-ame-aide-urgence",
     "number": 75,
     "themeId": "immigration-nationalite-laicite",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "conservative_liberal",
     "statement": "Remplacer l’Aide Médicale d’État (AME) par une aide médicale strictement limitée aux urgences vitales.",
     "codingRubric": {
@@ -2037,7 +2703,13 @@
           "date": "2024-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "ame",
+      "aide medicale",
+      "droits sociaux",
+      "aides sociales"
+    ]
   },
   {
     "id": "suspension-durcissement-regroupement-familial",
@@ -2045,7 +2717,7 @@
     "themeId": "immigration-nationalite-laicite",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Suspendre temporairement ou durcir les critères d’accès au regroupement familial (délai de présence, âge et revenus).",
+    "statement": "Durcir ou suspendre les conditions d'accès au regroupement familial.",
     "codingRubric": {
       "scaleMinus2": "Défend le droit constitutionnel et conventionnel au regroupement familial et souhaite en faciliter les démarches.",
       "scaleMinus1": "Refuse la suspension du regroupement familial et défend le maintien des règles légales actuelles.",
@@ -2059,12 +2731,17 @@
       "con": "Les opposants rappellent que la vie familiale est protégée par la Constitution et la CEDH et que l'isolement familial freine l'intégration sociale des travailleurs.",
       "contextSources": [
         {
-          "label": "Vie publique — Le regroupement familial en France",
-          "url": "https://www.vie-publique.fr/en-bref/303028-immigration-5-des-titres-de-sejour-pour-regroupement-familial",
-          "date": "2026-03"
+          "label": "INSEE — Immigrés et descendants d'immigrés",
+          "url": "https://www.insee.fr/fr/statistiques/8996938?sommaire=8996963",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "regroupement familial",
+      "immigration familiale",
+      "libre installation"
+    ]
   },
   {
     "id": "voies-legales-immigration-travail",
@@ -2086,12 +2763,25 @@
       "con": "Les opposants soutiennent que les tensions de recrutement doivent d'abord être résorbées par la hausse des salaires et la formation des chômeurs résidant déjà en France.",
       "contextSources": [
         {
-          "label": "Vie publique — Titres de séjour et immigration",
-          "url": "https://www.vie-publique.fr/en-bref/303028-immigration-5-des-titres-de-sejour-pour-regroupement-familial",
-          "date": "2026-03"
+          "label": "INSEE — Taux de chômage et marché du travail",
+          "url": "https://www.insee.fr/fr/outil-interactif/5367857/tableau/50_MTS/52_CHO",
+          "date": "2026-11"
+        },
+        {
+          "label": "INSEE — Immigrés et descendants d'immigrés",
+          "url": "https://www.insee.fr/fr/statistiques/8996938?sommaire=8996963",
+          "date": "2026-06"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "quotas migratoires",
+      "immigration de travail",
+      "immigration economique",
+      "immigration choisie",
+      "droit au travail",
+      "main d œuvre"
+    ]
   },
   {
     "id": "droit-vote-etrangers-locales",
@@ -2113,12 +2803,18 @@
       "con": "Les opposants affirment que le droit de vote est indissociable de la citoyenneté nationale acquise par la naturalisation et l'adhésion à la communauté politique.",
       "contextSources": [
         {
-          "label": "Ministère de l’Intérieur — Nationalité et citoyenneté",
-          "url": "https://www.immigration.interieur.gouv.fr/devenir-francais/conditions-pour-demander-nationalite-francaise",
+          "label": "Vie-publique.fr — Quels sont les droits politiques des étrangers en France ?",
+          "url": "https://www.vie-publique.fr/fiches/23934-quels-sont-les-droits-politiques-des-etrangers-en-france",
           "date": "2026-01"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "droit de vote",
+      "elections municipales",
+      "elections locales",
+      "municipales"
+    ]
   },
   {
     "id": "fermeture-cra-abrogation-loi-immigration",
@@ -2140,19 +2836,26 @@
       "con": "Les opposants estiment que le maintien et l'application de la loi sont indispensables pour améliorer l'exécution des obligations de quitter le territoire.",
       "contextSources": [
         {
-          "label": "Vie publique — Éloignements et titres de séjour",
-          "url": "https://www.vie-publique.fr/en-bref/303028-immigration-5-des-titres-de-sejour-pour-regroupement-familial",
-          "date": "2026-03"
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "loi immigration",
+      "retention",
+      "cra",
+      "centres de retour",
+      "egalite complete des droits politiques"
+    ]
   },
   {
     "id": "interdiction-voile-universite-laicite",
     "number": 80,
     "themeId": "immigration-nationalite-laicite",
     "inExpressMode": false,
-    "polarity": "transversal",
+    "polarity": "progressive_interventionist",
     "statement": "Préserver la loi de 1905 à l’université sans étendre l’interdiction du port de signes religieux aux étudiants majeurs.",
     "codingRubric": {
       "scaleMinus2": "Propose d’interdire le port du voile et des signes religieux ostensibles à l’université ainsi qu’en sorties scolaires.",
@@ -2163,16 +2866,28 @@
     },
     "help": {
       "context": "La loi du 15 mars 2004 interdit les signes religieux ostensibles aux élèves des écoles, collèges et lycées publics, mais ne s'applique pas aux étudiants majeurs de l'enseignement supérieur ni aux parents accompagnant des sorties scolaires (sauf règlement particulier).",
-      "pro": "Les opposants soulignent que les étudiants sont des adultes majeurs protégés par la liberté de conscience et de culte garantie par la loi du 9 décembre 1905.",
-      "con": "Les partisans estiment que cette extension protège la neutralité de l'espace éducatif et prévient les pressions communautaires dans les établissements.",
+      "pro": "Les partisans du maintien de la loi de 1905 à l'université soulignent que les étudiants sont des adultes majeurs protégés par la liberté de conscience et de culte.",
+      "con": "Les opposants à ce statu quo estiment que l'extension de l'interdiction protège la neutralité de l'espace éducatif et prévient les pressions communautaires dans les établissements.",
       "contextSources": [
         {
-          "label": "Vie publique — La loi du 9 décembre 1905 sur la laïcité",
-          "url": "https://www.vie-publique.fr/fiches/271400-la-loi-du-9-decembre-1905-de-separation-des-eglises-et-de-letat",
-          "date": "2025-12"
+          "label": "CNCDH — Évaluation du plan de lutte contre le racisme 2023–2026",
+          "url": "https://www.cncdh.fr/actualite/evaluation-du-plan-de-lutte-contre-le-racisme-et-lantisemitisme-2023-2026-un-bilan-tres",
+          "date": "2026-06"
+        },
+        {
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "voile",
+      "universite",
+      "laicite",
+      "signes religieux",
+      "separatisme"
+    ]
   },
   {
     "id": "peines-planchers-automatiques",
@@ -2199,34 +2914,53 @@
           "date": "2022-01"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "peines planchers",
+      "recidive",
+      "individualisation des peines",
+      "incarcerations",
+      "prison"
+    ]
   },
   {
-    "id": "autorite-independante-igpn",
+    "id": "regulation-carcerale-contraignante",
     "number": 82,
     "themeId": "justice-securite-institutions",
     "inExpressMode": false,
     "polarity": "progressive_interventionist",
-    "statement": "Remplacer l’IGPN et l’IGGN par une autorité de contrôle déontologique indépendante du ministère de l’Intérieur.",
+    "statement": "Instaurer un mécanisme contraignant de régulation carcérale face à la surpopulation des maisons d'arrêt.",
     "codingRubric": {
-      "scaleMinus2": "Refuse le démantèlement de l’IGPN/IGGN et défend le rattachement hiérarchique et la présomption de légitime défense des forces de l’ordre.",
-      "scaleMinus1": "Estime que les contrôles actuels (parquets, Défenseur des droits, IGPN) suffisent et privilégie le renforcement des moyens policiers.",
-      "scale0": "Propose un renforcement de la transparence ou des rapports publics sans supprimer l’IGPN ni l’IGGN.",
-      "scalePlus1": "Soutient une réforme renforçant l’indépendance des enquêtes administratives ou critique l’impunité sans croire à une réforme isolée.",
-      "scalePlus2": "S’engage à remplacer l’IGPN et l’IGGN par une autorité indépendante extérieure (rattachée au Défenseur des droits ou à la justice)."
+      "scaleMinus2": "S'oppose à toute régulation carcérale et privilégie la construction de nouvelles places et l'exécution ferme des peines.",
+      "scaleMinus1": "Écarte les plafonds contraignants d'écrou au profit d'aménagements ciblés décidés au cas par cas.",
+      "scale0": "Encourage les peines alternatives sans instaurer de plafond contraignant de densité carcérale.",
+      "scalePlus1": "Soutient l'instauration d'un mécanisme encadré de régulation des entrées et sorties en maison d'arrêt.",
+      "scalePlus2": "Propose un mécanisme contraignant de régulation carcérale interdisant le dépassement de la capacité opérationnelle des maisons d'arrêt."
     },
     "help": {
-      "context": "Les enquêtes administratives et judiciaires visant des policiers ou gendarmes sont menées par l'IGPN et l'IGGN (rattachées aux directions générales du ministère de l'Intérieur sous l'autorité des parquets pour le volet judiciaire), en parallèle du Défenseur des droits.",
-      "pro": "Les partisans jugent qu'une autorité totalement extérieure au ministère de l'Intérieur garantit l'impartialité perçue des enquêtes et renforce la confiance citoyenne.",
-      "con": "Les opposants font valoir que l'IGPN agit déjà sous contrôle judiciaire indépendant et que la technicité des enquêtes requiert une expertise policière interne.",
+      "context": "La densité carcérale moyenne dépasse 125 % en France, atteignant plus de 150 % dans de nombreuses maisons d'arrêt. La France a été condamnée à plusieurs reprises par la CEDH pour des conditions indignes de détention.",
+      "pro": "Les partisans estiment qu'un numerus clausus contraignant met fin aux matelas au sol, garantit la dignité humaine et favorise les peines alternatives limitant la récidive.",
+      "con": "Les opposants soutiennent qu'un plafond d'écrou contraint de libérer ou de ne pas incarcérer des condamnés, affaiblissant l'exécution des décisions de justice.",
       "contextSources": [
         {
-          "label": "Vie publique — L’IGPN et son devenir",
-          "url": "https://www.vie-publique.fr/parole-dexpert/285317-police-l-igpn-et-son-devenir",
-          "date": "2022-06"
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
+        },
+        {
+          "label": "Cour des comptes — Note d'exécution budgétaire Justice",
+          "url": "https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Justice.pdf",
+          "date": "2025-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "regulation carcerale",
+      "mecanisme de regulation",
+      "taux d incarceration",
+      "maisons d arret",
+      "surpopulation"
+    ]
   },
   {
     "id": "interdiction-lbd-maintien-ordre",
@@ -2248,20 +2982,28 @@
       "con": "Les opposants soulignent que priver les forces de l'ordre d'armes intermédiaires entre le contact direct et l'arme à feu les expose davantage aux violences urbaines.",
       "contextSources": [
         {
-          "label": "Vie publique — Police et maintien de l’ordre",
-          "url": "https://www.vie-publique.fr/parole-dexpert/285317-police-l-igpn-et-son-devenir",
-          "date": "2022-06"
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "lbd",
+      "grenades",
+      "maintien de l ordre",
+      "intervention policiers",
+      "policiers",
+      "forces de l ordre"
+    ]
   },
   {
     "id": "construction-places-prison",
     "number": 84,
     "themeId": "justice-securite-institutions",
-    "inExpressMode": true,
+    "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Construire au moins 15 000 nouvelles places de prison (jusqu’à 85 000–100 000 places) et systématiser l’exécution des courtes peines.",
+    "statement": "Construire au moins 15 000 nouvelles places de prison supplémentaires d'ici la fin du quinquennat.",
     "codingRubric": {
       "scaleMinus2": "S’oppose à la construction massive de nouvelles prisons et propose de réduire la population carcérale par les peines alternatives.",
       "scaleMinus1": "Privilégie la rénovation des prisons vétustes et le développement des aménagements de peine plutôt que l’extension carcérale.",
@@ -2275,12 +3017,19 @@
       "con": "Les opposants rappellent que l'extension du parc carcéral génère des coûts de construction et de fonctionnement majeurs et tend mécaniquement à augmenter le recours à la prison.",
       "contextSources": [
         {
-          "label": "Vie publique — Politique pénale et exécution des peines",
-          "url": "https://www.vie-publique.fr/loi/20699-justice-prevention-de-la-recidive-individualisation-des-peines",
-          "date": "2022-01"
+          "label": "Cour des comptes — Note d'exécution budgétaire Justice",
+          "url": "https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Justice.pdf",
+          "date": "2025-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "places de prison",
+      "parc penitentiaire",
+      "surpopulation carcerale",
+      "construire prisons",
+      "courtes peines de prison"
+    ]
   },
   {
     "id": "majorite-penale-16ans-mineurs",
@@ -2302,39 +3051,56 @@
       "con": "Les opposants soulignent que l'incarcération précoce comme des adultes favorise la récidive et contrevient aux conventions internationales sur les droits de l'enfant.",
       "contextSources": [
         {
-          "label": "Vie publique — Justice pénale et récidive",
-          "url": "https://www.vie-publique.fr/loi/20699-justice-prevention-de-la-recidive-individualisation-des-peines",
-          "date": "2022-01"
+          "label": "Cour des comptes — Note d'exécution budgétaire Justice",
+          "url": "https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Justice.pdf",
+          "date": "2025-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "majorite penale",
+      "excuse de minorite",
+      "16 ans",
+      "mineurs"
+    ]
   },
   {
-    "id": "presomption-legitime-defense-forces-ordre",
+    "id": "recrutement-magistrats-greffiers-delais",
     "number": 86,
     "themeId": "justice-securite-institutions",
     "inExpressMode": false,
-    "polarity": "conservative_liberal",
-    "statement": "Instaurer une présomption légale de légitime défense en faveur des policiers et gendarmes dans l’exercice de leurs fonctions.",
+    "polarity": "transversal",
+    "statement": "Recruter plusieurs milliers de magistrats et de greffiers en vue de réduire les délais de jugement.",
     "codingRubric": {
-      "scaleMinus2": "S’oppose fermement à toute présomption de légitime défense et propose d’abroger l’article L.435-1 du Code de la sécurité intérieure.",
-      "scaleMinus1": "Défend l’encadrement strict de l’usage des armes sous le contrôle ordinaire du juge sans présomption de légitimité.",
-      "scale0": "Maintient le cadre actuel de l’article L.435-1 sans créer de présomption légale automatique.",
-      "scalePlus1": "Soutient un renforcement de la protection fonctionnelle et procédurale des policiers mis en cause.",
-      "scalePlus2": "Propose d’inscrire dans la loi une présomption de légitime défense (et/ou l’anonymat procédural) pour les forces de l’ordre."
+      "scaleMinus2": "S'oppose à une hausse massive des effectifs de la magistrature et privilégie la simplification procédurale ou la réduction de la dépense.",
+      "scaleMinus1": "Privilégie la réorganisation interne et la numérisation avant de nouveaux recrutements importants.",
+      "scale0": "Soutient la poursuite des recrutements déjà programmés par la loi d'orientation sans plan supplémentaire.",
+      "scalePlus1": "Propose un renforcement significatif des postes de magistrats, greffiers et assistants de justice.",
+      "scalePlus2": "Fait du recrutement massif de magistrats et greffiers une priorité absolue pour diviser par deux les délais judiciaires."
     },
     "help": {
-      "context": "L'usage des armes par les policiers et gendarmes est régi par le droit commun de la légitime défense et par l'article L.435-1 du Code de la sécurité intérieure de 2017, exigeant une nécessité absolue et une stricte proportionnalité appréciées par le juge.",
-      "pro": "Les partisans estiment qu'une présomption légale protège les forces de l'ordre contre les mises en examen systématiques lorsqu'elles ripostent en situation de danger.",
-      "con": "Les opposants et juristes rappellent qu'une présomption automatique inverse la charge de la preuve et risque de contrevenir à l'article 2 de la CEDH sur le droit à la vie.",
+      "context": "Malgré les hausses budgétaires récentes, la France reste sous la moyenne européenne du Conseil de l'Europe en nombre de juges professionnels par habitant, entraînant des délais de jugement civils et pénaux élevés.",
+      "pro": "Les partisans estiment que renforcer les effectifs humains des tribunaux permet des réponses pénales rapides, améliore l'accès au droit et réduit l'engorgement judiciaire.",
+      "con": "Les opposants objectent que la justice souffre surtout de lourdeurs procédurales et qu'augmenter les effectifs sans réformer l'organisation reste coûteux et insuffisant.",
       "contextSources": [
         {
-          "label": "Vie publique — Déontologie et contrôle des forces de sécurité",
-          "url": "https://www.vie-publique.fr/parole-dexpert/285317-police-l-igpn-et-son-devenir",
-          "date": "2022-06"
+          "label": "Cour des comptes — Note d'exécution budgétaire Justice",
+          "url": "https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Justice.pdf",
+          "date": "2025-04"
+        },
+        {
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "magistrats",
+      "greffiers",
+      "delais de jugement",
+      "juges d application des peines"
+    ]
   },
   {
     "id": "ric-toutes-matieres",
@@ -2361,13 +3127,19 @@
           "date": "2024-01"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "ric",
+      "referendum",
+      "referendaire",
+      "initiative citoyenne"
+    ]
   },
   {
     "id": "scrutin-proportionnel-legislatives",
     "number": 88,
     "themeId": "justice-securite-institutions",
-    "inExpressMode": false,
+    "inExpressMode": true,
     "polarity": "progressive_interventionist",
     "statement": "Instaurer un mode de scrutin proportionnel lors des élections législatives.",
     "codingRubric": {
@@ -2383,12 +3155,17 @@
       "con": "Les opposants avertissent qu'elle affaiblit le lien direct entre un député et sa circonscription et complique la formation de majorités stables de gouvernement.",
       "contextSources": [
         {
-          "label": "Vie publique — La représentation proportionnelle en débat",
-          "url": "https://www.vie-publique.fr/questions-reponses/298440-representation-proportionnelle-un-mode-de-scrutin-en-debat",
-          "date": "2025-05"
+          "label": "Cour des comptes — Rapport public annuel 2026 (1re partie)",
+          "url": "https://www.ccomptes.fr/sites/default/files/2026-03/20260325-RPA-2026-1re-partie.pdf",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "proportionnelle",
+      "scrutin",
+      "legislatives"
+    ]
   },
   {
     "id": "assemblee-constituante-vie-republique",
@@ -2415,7 +3192,15 @@
           "date": "2025-05"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "6e republique",
+      "ve republique",
+      "constituante",
+      "constitution",
+      "referendum",
+      "septennat"
+    ]
   },
   {
     "id": "autorisation-reconnaissance-faciale-securite",
@@ -2437,12 +3222,24 @@
       "con": "Les opposants et la CNIL mettent en garde contre le risque de surveillance généralisée des citoyens, les biais d'identification et l'atteinte à l'anonymat dans l'espace public.",
       "contextSources": [
         {
-          "label": "Vie publique — Six questions sur la reconnaissance faciale",
-          "url": "https://www.vie-publique.fr/questions-reponses/271221-six-questions-sur-la-reconnaissance-faciale",
-          "date": "2024-06"
+          "label": "CNCDH — Évaluation du plan de lutte contre le racisme 2023–2026",
+          "url": "https://www.cncdh.fr/actualite/evaluation-du-plan-de-lutte-contre-le-racisme-et-lantisemitisme-2023-2026-un-bilan-tres",
+          "date": "2026-06"
+        },
+        {
+          "label": "Défenseur des droits — Rapport annuel d’activité 2025",
+          "url": "https://www.defenseurdesdroits.fr/rapport-annuel-dactivite-2025-1107",
+          "date": "2026-04"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "reconnaissance faciale",
+      "videosurveillance",
+      "videoprotection",
+      "algorithme",
+      "surveillance"
+    ]
   },
   {
     "id": "federalisme-europeen-fin-veto",
@@ -2469,7 +3266,15 @@
           "date": "2026-10"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "etats unis",
+      "souverainete",
+      "federal",
+      "commission europeenne",
+      "europe technocratique",
+      "europe des nations"
+    ]
   },
   {
     "id": "emprunt-commun-europeen",
@@ -2491,12 +3296,20 @@
       "con": "Les opposants soulignent que l'endettement commun engage la solidarité financière de la France sur les dettes d'autres États et accroît le budget supranational.",
       "contextSources": [
         {
-          "label": "Vie publique — Perspectives de l’Union européenne",
-          "url": "https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026",
+          "label": "Eurostat — Dette et déficit publics dans l'UE",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261029-3",
           "date": "2026-10"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "emprunt commun",
+      "fonds public d investissement",
+      "consortiums communs",
+      "investissements europeens",
+      "verrous budgetaires europeens",
+      "investissement"
+    ]
   },
   {
     "id": "defense-europeenne-integree-dissuasion",
@@ -2523,7 +3336,14 @@
           "date": "2026-07"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "dissuasion",
+      "parapluie nucleaire",
+      "armee europeenne",
+      "desarmement nucleaire",
+      "systeme de combat aerien"
+    ]
   },
   {
     "id": "maintien-commandement-otan",
@@ -2550,7 +3370,12 @@
           "date": "2022-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "otan",
+      "commandement",
+      "atlantique"
+    ]
   },
   {
     "id": "soutien-militaire-ukraine",
@@ -2577,7 +3402,13 @@
           "date": "2026-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "ukraine",
+      "ukrainienne",
+      "armes",
+      "engrenage"
+    ]
   },
   {
     "id": "repartition-europeenne-demandeurs-asile",
@@ -2599,12 +3430,20 @@
       "con": "Les opposants soutiennent que les mécanismes européens limitent la souveraineté nationale sur les flux d'accueil et n'assurent pas les éloignements.",
       "contextSources": [
         {
-          "label": "Vie publique — Perspectives et politiques de l’UE après 2026",
-          "url": "https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026",
-          "date": "2026-10"
+          "label": "Eurostat — Statistiques européennes de l'asile",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260325-2",
+          "date": "2026-03"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "demandeurs d asile",
+      "asile",
+      "politique migratoire",
+      "schengen",
+      "immigration economique",
+      "souverainete migratoire"
+    ]
   },
   {
     "id": "primaute-droit-national-sur-ue",
@@ -2612,7 +3451,7 @@
     "themeId": "europe-defense-diplomatie",
     "inExpressMode": false,
     "polarity": "conservative_liberal",
-    "statement": "Inscrire dans la Constitution la primauté du droit national sur les normes européennes et sur la jurisprudence de la CEDH (en matière migratoire ou constitutionnelle).",
+    "statement": "Inscrire dans la Constitution la primauté du droit national sur les normes européennes.",
     "codingRubric": {
       "scaleMinus2": "Défend la primauté des traités européens et de la Convention européenne des droits de l’homme (article 55 de la Constitution).",
       "scaleMinus1": "Rejette toute dérogation unilatérale à la CEDH ou remise en cause de la hiérarchie constitutionnelle des normes.",
@@ -2631,7 +3470,15 @@
           "date": "2026-10"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "primaute",
+      "droit europeen",
+      "lois nationales",
+      "regles europeennes",
+      "convention europeenne",
+      "cedh"
+    ]
   },
   {
     "id": "budget-defense-3pourcent",
@@ -2639,7 +3486,7 @@
     "themeId": "europe-defense-diplomatie",
     "inExpressMode": true,
     "polarity": "conservative_liberal",
-    "statement": "Porter le budget national de la défense à au moins 3 % du PIB (ou 70 milliards d’euros par an) d’ici 2030–2032.",
+    "statement": "Porter le budget national de la défense à au moins 3 % du PIB d'ici 2030.",
     "codingRubric": {
       "scaleMinus2": "S’oppose à la hausse des budgets militaires, propose leur gel ou réduction et défend le désarmement nucléaire (TIAN).",
       "scaleMinus1": "Critique la course à l’armement à 3 %–5 % du PIB au profit des budgets sociaux et écologiques.",
@@ -2653,12 +3500,20 @@
       "con": "Les opposants soulignent qu'un point de PIB supplémentaire représente près de 30 milliards d'euros par an, réduisant d'autant les marges pour l'éducation, la santé et la dette.",
       "contextSources": [
         {
-          "label": "Vie publique — Budget de la défense et trajectoire PIB",
-          "url": "https://www.vie-publique.fr/eclairage/284741-budget-de-la-defense-quelles-etapes-pour-le-porter-5-du-pib",
-          "date": "2026-07"
+          "label": "Eurostat — Dette et déficit publics dans l'UE",
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261029-3",
+          "date": "2026-10"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "budget de la defense",
+      "budget des armees",
+      "budget militaire",
+      "budgets militaires",
+      "rearmement",
+      "credits de la defense"
+    ]
   },
   {
     "id": "reconnaissance-palestine-ue-israel",
@@ -2685,7 +3540,15 @@
           "date": "2025-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "palestine",
+      "palestiniens",
+      "etat palestinien",
+      "netanyahou",
+      "hamas",
+      "ue israel"
+    ]
   },
   {
     "id": "protectionnisme-clauses-miroirs-buy-european",
@@ -2693,25 +3556,33 @@
     "themeId": "europe-defense-diplomatie",
     "inExpressMode": false,
     "polarity": "transversal",
-    "statement": "Instaurer des clauses miroirs obligatoires, des droits de douane ciblés ou une préférence « Buy European / Fabriqué en France » dans la commande publique.",
+    "statement": "Instaurer des clauses miroirs obligatoires conditionnant les importations au respect des normes environnementales et sanitaires européennes.",
     "codingRubric": {
-      "scaleMinus2": "Défend le libre-échange ouvert et s’oppose aux droits de douane et aux quotas protectionnistes dans la commande publique.",
+      "scaleMinus2": "Refuser le protectionnisme national ou les barrières commerciales aux frontières.",
       "scaleMinus1": "Privilégie les règles concurrentielles du marché intérieur et les accords commerciaux multilatéraux.",
-      "scale0": "Soutient des clauses environnementales ciblées tout en maintenant les grands accords de libre-échange existants.",
+      "scale0": "Négocier des clauses de réciprocité sectorielles au cas par cas dans les accords commerciaux sans bloquer les échanges multilatéraux.",
       "scalePlus1": "Défend un Buy European Act et le recours ciblé aux clauses miroirs agricoles et industrielles.",
-      "scalePlus2": "Propose un moratoire sur le libre-échange, des clauses miroirs strictes, des tarifs douaniers ciblés et la préférence nationale ou européenne."
+      "scalePlus2": "Imposer des clauses miroirs contraignantes aux frontières ou interdire l'importation de produits ne respectant pas les normes européennes de production."
     },
     "help": {
-      "context": "Face aux subventions américaines et chinoises et aux accords commerciaux tels que le Mercosur, les propositions 2027 convergent largement sur les clauses miroirs et la préférence industrielle tout en divergeant entre échelon européen et échelon national.",
-      "pro": "Les partisans estiment que ces protections empêchent la concurrence déloyale de produits ne respectant pas les normes sociales et environnementales françaises et européennes.",
-      "con": "Les opposants mettent en garde contre les mesures de rétorsion commerciale sur les exportations françaises (aéronautique, agroalimentaire, luxe) et la hausse des prix.",
+      "context": "Défendues lors des crises agricoles de 2024 à 2026, les clauses miroirs visent à aligner les règles sanitaires et environnementales imposées aux produits importés sur celles applicables aux producteurs européens.",
+      "pro": "Ses partisans estiment que les clauses miroirs mettent fin à une concurrence déloyale qui pénalise les agriculteurs et industriels européens soumis à des normes exigeantes tout en évitant d'importer des externalités polluantes.",
+      "con": "Ses opposants craignent des mesures de rétorsion commerciale, une hausse des prix à la consommation pour les ménages ou une logique protectionniste contraire au multilatéralisme et à la solidarité internationale.",
       "contextSources": [
         {
-          "label": "Vie publique — Élargissement et politique commerciale de l’UE",
-          "url": "https://www.vie-publique.fr/en-bref/305245-elargissement-de-lue-quelles-perspectives-apres-2026",
-          "date": "2026-10"
+          "label": "OFCE — Perspectives et finances publiques France",
+          "url": "https://www.ofce.sciences-po.fr/prev/prev2509/france/fipu.html",
+          "date": "2025-09"
         }
       ]
-    }
+    },
+    "topicKeywords": [
+      "clauses miroir",
+      "mesures miroirs",
+      "clauses de reciprocite",
+      "importer",
+      "protectionnisme",
+      "droits de douane"
+    ]
   }
 ]
