@@ -98,8 +98,8 @@
   {
     "candidateId": "nathalie-arthaud",
     "questionId": "impot-hauts-patrimoines",
-    "score": 0,
-    "summary": "Rejette la logique réformiste de l'ISF ou de la taxe Zucman sur les patrimoines supérieurs à 100 M€ — jugée illusoire et bien en deçà des plus de 200 milliards de subventions versées au grand capital —, préconisant non de taxer la grande bourgeoisie mais de l'exproprier sans indemnité ni rachat.",
+    "score": 2,
+    "summary": "Juge un simple ISF ou une taxe Zucman insuffisants face aux plus de 200 milliards de subventions au grand capital et préconise au-delà l'expropriation sans indemnité ni rachat des grandes fortunes et groupes capitalistes.",
     "sourceLabel": "Revue Lutte de classe / Portail Lutte ouvrière",
     "sourceUrl": "https://www.lutte-ouvriere.org/mensuel/article/isf-taxe-zucman-lutte-contre-grand-capital-faux-semblants-188025.html"
   },
@@ -1075,7 +1075,7 @@
     "candidateId": "fabien-roussel",
     "questionId": "nouveaux-reacteurs-nucleaires",
     "score": 2,
-    "summary": "Fait du nucléaire public un pilier du doublement de l'électricité décarbonée en programmant la construction de 20 réacteurs EPR et de 12 petits réacteurs modulaires (SMR) d'ici 2050 au sein d'un pôle public de l'énergie.",
+    "summary": "Fait du nucléaire public un pilier du doublement de l'électricité décarbonée en programmant la construction de 20 réacteurs EPR2 et de 12 petits réacteurs modulaires (SMR) d'ici 2050 au sein d'un pôle public de l'énergie.",
     "sourceLabel": "Site officiel Fabien Roussel 2027",
     "sourceUrl": "https://www.fabienroussel2027.fr/pages/3TcFZTwh09md7Y2CNQEMj2/doublement-de-la-production-d-electricite-decarbonee-d-ici-2050"
   },
@@ -1091,7 +1091,7 @@
     "candidateId": "dominique-de-villepin",
     "questionId": "nouveaux-reacteurs-nucleaires",
     "score": 2,
-    "summary": "Inscrit la relance du « nouveau nucléaire » et la construction de « 6 EPR » dans la Proposition 16 de son projet économique « écogaulliste » placé sous l'autorité d'un Plan présidentiel.",
+    "summary": "Inscrit la relance du « nouveau nucléaire » et la construction de « 6 EPR2 » dans la Proposition 16 de son projet économique « écogaulliste » placé sous l'autorité d'un Plan présidentiel.",
     "sourceLabel": "Projet économique La France humaniste",
     "sourceUrl": "https://lafrancehumaniste.fr/programme/economie.html"
   },
@@ -1099,7 +1099,7 @@
     "candidateId": "gabriel-attal",
     "questionId": "nouveaux-reacteurs-nucleaires",
     "score": 2,
-    "summary": "Présente un « plan Messmer II » prévoyant la construction de 14 nouveaux réacteurs EPR ainsi qu'un programme européen sur la fusion nucléaire afin de sortir totalement des énergies fossiles en 2050221.",
+    "summary": "Présente un « plan Messmer II » prévoyant la construction de 14 nouveaux réacteurs EPR ainsi qu'un programme européen sur la fusion nucléaire afin de sortir totalement des énergies fossiles en 2050.",
     "sourceLabel": "Site officiel Gabriel Attal 2027",
     "sourceUrl": "https://attalpresident.fr/actualites/gabriel-attal-manche-made-in-france-souverainete"
   },
@@ -1153,97 +1153,97 @@
   },
   {
     "candidateId": "nathalie-arthaud",
-    "questionId": "sortie-nucleaire-100-renouvelable",
+    "questionId": "soutien-energies-renouvelables",
     "score": 0,
-    "summary": "Refuse le mot d'ordre de sortie du nucléaire vers le 100 % renouvelable dans l'économie actuelle, estimant que les énergies renouvelables n'y sont qu'« une source inépuisable de profit » et de subventions aux groupes capitalistes.",
+    "summary": "Estime que les énergies renouvelables dans l'économie capitaliste actuelle ne servent qu'à dégager des profits et des subventions privées, subordonnant tout développement énergétique à l'expropriation des groupes privés.",
     "sourceLabel": "Réponse officielle de Nathalie Arthaud au Réseau Sortir du nucléaire",
     "sourceUrl": "https://www.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Reseau-sortir-du-nucleaire.pdf"
   },
   {
     "candidateId": "jean-luc-melenchon",
-    "questionId": "sortie-nucleaire-100-renouvelable",
+    "questionId": "soutien-energies-renouvelables",
     "score": 2,
-    "summary": "Assume la sortie planifiée du nucléaire comme « un choix politique et industriel » afin d'atteindre un mix composé à 100 % d'énergies renouvelables à l'horizon 2050 couplé à la sobriété énergétique.",
+    "summary": "Fait du déploiement massif de l'éolien (notamment en mer) et du solaire un pilier de sa planification écologique visant un mix 100 % renouvelable à l'horizon 2050-2060.",
     "sourceLabel": "Programme officiel Mélenchon 2027",
     "sourceUrl": "https://melenchon2027.fr/actualites/reponse-aux-mensonges-de-terra-nova-sur-notre-programme-energie/"
   },
   {
     "candidateId": "fabien-roussel",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -2,
-    "summary": "Rejette catégoriquement la sortie du nucléaire (qualifiant les antinucléaires d'« écologistes du passé ») et défend un mix électrique associant renouvelables et construction de 20 EPR et 12 SMR.",
+    "questionId": "soutien-energies-renouvelables",
+    "score": 1,
+    "summary": "Défend un mix électrique public associant le développement des énergies renouvelables (solaire, éolien, hydraulique) au déploiement de 20 EPR2 et 12 SMR.",
     "sourceLabel": "Public Sénat",
     "sourceUrl": "https://www.publicsenat.fr/actualites/politique/direct-elections-europeennes-2024-suivez-le-grand-debat-entre-les-tetes-de-liste"
   },
   {
     "candidateId": "raphael-glucksmann",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -1,
-    "summary": "Écarte l'objectif d'une sortie du nucléaire vers un mix 100 % renouvelable en affirmant dans son livret écologique que le mix français « s'appuiera sur un déploiement massif des énergies renouvelables et la pérennisation de l'énergie nucléaire ».",
+    "questionId": "soutien-energies-renouvelables",
+    "score": 2,
+    "summary": "Affirme dans son livret écologique que le mix électrique français s'appuiera sur « un déploiement massif des énergies renouvelables » aux côtés du parc nucléaire existant.",
     "sourceLabel": "Livret Révolution écologique 2027 (novembre 2026)",
     "sourceUrl": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
   },
   {
     "candidateId": "dominique-de-villepin",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -2,
-    "summary": "Écarte tout scénario 100 % renouvelable au profit d'un mix « écogaulliste » articulant construction de 6 EPR, électricité tarifée au prix du nucléaire français et éolien en mer industrialisé.",
+    "questionId": "soutien-energies-renouvelables",
+    "score": 2,
+    "summary": "Défend un mix « écogaulliste » associant à 6 nouveaux EPR2 un développement industrialisé de l'éolien en mer et des énergies renouvelables.",
     "sourceLabel": "Projet économique La France humaniste",
     "sourceUrl": "https://lafrancehumaniste.fr/programme/economie.html"
   },
   {
     "candidateId": "gabriel-attal",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -2,
-    "summary": "Rejette toute sortie du nucléaire et fonde la décarbonation française sur un « plan Messmer II » combinant énergies renouvelables et construction de 14 réacteurs EPR.",
+    "questionId": "soutien-energies-renouvelables",
+    "score": 1,
+    "summary": "Fonde la décarbonation sur un mix combinant la relance nucléaire (14 réacteurs EPR) et le développement des énergies renouvelables, sans sortie de l'atome.",
     "sourceLabel": "Programme officiel Gabriel Attal 2027",
     "sourceUrl": "https://attalpresident.fr/programme/urgences/et-la-dette-climatique"
   },
   {
     "candidateId": "edouard-philippe",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -2,
-    "summary": "Refuse toute sortie de l'atome et défend une stratégie énergétique pragmatique associant relance du parc nucléaire et développement ciblé des énergies renouvelables efficaces.",
+    "questionId": "soutien-energies-renouvelables",
+    "score": 1,
+    "summary": "Défend une stratégie pragmatique associant la relance du nucléaire au développement ciblé des énergies renouvelables jugées efficaces.",
     "sourceLabel": "Programme officiel Édouard Philippe 2027",
     "sourceUrl": "https://www.edouardphilippe.fr/programme/energie"
   },
   {
     "candidateId": "david-lisnard",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -2,
-    "summary": "Rejette la sortie du nucléaire et fonde la réindustrialisation française sur une énergie nucléaire abondante et bon marché (prolongation du parc à 60 ans, construction de nouveaux EPR et déploiement de SMR).",
-    "sourceLabel": "Site officiel Nouvelle Énergie",
-    "sourceUrl": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reindustrialiser-la-france/"
+    "questionId": "soutien-energies-renouvelables",
+    "score": null,
+    "summary": "Non documenté — Dans le corpus primaire retenu au 13 décembre 2026, son programme énergétique met l'accent sur le nucléaire (prolongation à 60 ans, EPR, SMR) sans détailler de position sur le soutien public à l'éolien et au solaire.",
+    "sourceLabel": null,
+    "sourceUrl": null
   },
   {
     "candidateId": "bruno-retailleau",
-    "questionId": "sortie-nucleaire-100-renouvelable",
+    "questionId": "soutien-energies-renouvelables",
     "score": -2,
-    "summary": "Défend une orientation diamétralement opposée visant à « rebâtir un parc nucléaire et stopper le financement des renouvelables » (suppression immédiate des aides publiques et tarifs garantis à l'éolien et au solaire).",
+    "summary": "Propose explicitement de « stopper le financement des renouvelables » en supprimant immédiatement les aides publiques et tarifs garantis à l'éolien et au solaire.",
     "sourceLabel": "Site officiel Les Républicains",
     "sourceUrl": "https://republicains.fr/actualites/2025/07/02/rebatir-un-parc-nucleaire-et-stopper-le-financement-des-renouvelables-notre-plan-pour-lenergie/"
   },
   {
     "candidateId": "nicolas-dupont-aignan",
-    "questionId": "sortie-nucleaire-100-renouvelable",
+    "questionId": "soutien-energies-renouvelables",
     "score": -2,
-    "summary": "Combat l'éolien terrestre — qualifié de « supercherie écologique et escroquerie financière » — ainsi que les fermes photovoltaïques, jugeant que la production nucléaire et hydraulique suffit pleinement aux besoins français.",
+    "summary": "Combat l'éolien terrestre — qualifié de « supercherie écologique et escroquerie financière » — ainsi que les fermes photovoltaïques, jugeant le nucléaire et l'hydraulique suffisants.",
     "sourceLabel": "Site officiel Debout la France",
     "sourceUrl": "https://www.debout-la-france.fr/actualite/maires-ruraux-attention-au-piege-de-la-repartition-de-la-fiscalite-en-matiere-deoliennes-terrestres/"
   },
   {
     "candidateId": "marine-le-pen",
-    "questionId": "sortie-nucleaire-100-renouvelable",
+    "questionId": "soutien-energies-renouvelables",
     "score": -2,
-    "summary": "S'oppose à toute réduction de la part du nucléaire dans le mix électrique national et propose un moratoire sur l'éolien assorti du démantèlement des parcs causant un trouble anormal de voisinage.",
+    "summary": "Propose un moratoire immédiat sur l'éolien assorti du démantèlement des parcs causant un trouble anormal de voisinage et du recentrage sur le nucléaire.",
     "sourceLabel": "Rassemblement National",
     "sourceUrl": "https://rassemblementnational.fr/tribunes-libres/la-consolidation-de-lindustrie-nucleaire-francaise-est-une-priorite-nationale-absolue"
   },
   {
     "candidateId": "eric-zemmour",
-    "questionId": "sortie-nucleaire-100-renouvelable",
-    "score": -2,
-    "summary": "Rejette toute sortie du nucléaire en proposant la construction de 14 nouveaux EPR et la « rationalisation » des énergies renouvelables.",
+    "questionId": "soutien-energies-renouvelables",
+    "score": -1,
+    "summary": "Prône la « rationalisation » et l'arrêt du subventionnement massif de l'éolien au profit de la construction de 14 nouveaux réacteurs nucléaires EPR.",
     "sourceLabel": "Public Sénat",
     "sourceUrl": "https://www.publicsenat.fr/actualites/politique/ecologie-que-proposent-les-12-candidats-a-la-presidentielle-197686"
   },
@@ -2099,7 +2099,7 @@
     "candidateId": "marine-le-pen",
     "questionId": "instauration-ric",
     "score": 1,
-    "summary": "Propose un Référendum d'Initiative Citoyenne législatif à partir de 500 000 signatures assorti de garde-fous parlementaires et matériels, tout en réservant la révision constitutionnelle à l'initiative présidentielle via l'article 11393.",
+    "summary": "Propose un Référendum d'Initiative Citoyenne législatif à partir de 500 000 signatures assorti de garde-fous parlementaires et matériels, tout en réservant la révision constitutionnelle à l'initiative présidentielle via l'article 11.",
     "sourceLabel": "Public Sénat",
     "sourceUrl": "https://www.publicsenat.fr/actualites/politique/marine-le-pen-detaille-sa-revolution-referendaire-202358"
   },

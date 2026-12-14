@@ -24,7 +24,7 @@ import { PrioritiesView } from './components/PrioritiesView';
 import { ResultsView } from './components/ResultsView';
 import { MethodologyView } from './components/MethodologyView';
 
-const STORAGE_KEY = 'boussole-2027-state-v2';
+const STORAGE_KEY = 'boussole-2027-state-v2.1';
 
 const themes = themesData as Theme[];
 const questions = questionsData as Question[];

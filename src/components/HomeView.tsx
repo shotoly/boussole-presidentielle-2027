@@ -33,8 +33,8 @@ export function HomeView({
             <strong>{themes.length} grands axes</strong>, consultez des fiches pédagogiques neutres
             (arguments des partisans et des opposants), définissez vos{' '}
             <strong>priorités (×2)</strong> et vos <strong>lignes rouges</strong>, puis mesurez
-            votre accord directionnel avec <strong>{candidates.length} candidatures</strong> sur la
-            base de <strong>254 positions primaires sourcées</strong>.
+            votre compatibilité avec <strong>{candidates.length} candidatures</strong> sur la
+            base de <strong>253 positions primaires sourcées</strong>.
           </p>
 
           <div className="hero__actions">
@@ -71,8 +71,8 @@ export function HomeView({
               <span className="stat-card__label">Propositions atomiques sur {themes.length} axes</span>
             </div>
             <div className="stat-card">
-              <span className="stat-card__value">254</span>
-              <span className="stat-card__label">Positions primaires sourcées (88,2 % de la matrice)</span>
+              <span className="stat-card__value">253</span>
+              <span className="stat-card__label">Positions primaires sourcées (87,8 % de la matrice)</span>
             </div>
             <div className="stat-card">
               <span className="stat-card__value">{candidates.length}</span>

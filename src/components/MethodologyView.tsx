@@ -1,16 +1,25 @@
-import type { Candidate } from '../types/election';
+import { AGREEMENT_MATRIX } from '../engine/scoring';
+import type { Candidate, ScoreValue } from '../types/election';
 
 interface MethodologyViewProps {
   candidates: Candidate[];
   onStartQuiz: () => void;
 }
 
+const MATRIX_LEVELS: Array<{ value: ScoreValue; label: string }> = [
+  { value: -2, label: '-2 (Tout à fait opposé)' },
+  { value: -1, label: '-1 (Plutôt opposé)' },
+  { value: 0, label: '0 (Intermédiaire / Nuancé)' },
+  { value: 1, label: '+1 (Plutôt favorable)' },
+  { value: 2, label: '+2 (Tout à fait favorable)' },
+];
+
 export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProps) {
   return (
     <section className="section">
       <div className="container">
         <span className="hero__eyebrow">Transparence, Psychométrie &amp; Sources Primaires</span>
-        <h1>Méthodologie, formule directionnelle et limites</h1>
+        <h1>Méthodologie, matrice d&apos;accord 5×5 et limites</h1>
 
         <div className="callout callout--alert">
           <p className="callout__title">Avertissement légal et calendrier électoral</p>
@@ -24,52 +33,53 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
           </p>
         </div>
 
-        <h2>1. Formule d&apos;accord directionnel (sans biais neutre ni d&apos;amplitude)</h2>
+        <h2>1. Matrice d&apos;accord 5×5 explicite</h2>
         <p>
-          Chaque proposition est codée sur une échelle ordinale à 5 modalités : <code>-2</code>{' '}
-          (Tout à fait opposé), <code>-1</code> (Plutôt opposé), <code>0</code> (Neutre / Position
-          conditionnelle ou intermédiaire explicite), <code>+1</code> (Plutôt favorable) et{' '}
-          <code>+2</code> (Tout à fait favorable).
+          Chaque proposition est codée sur une échelle ordinale à 5 modalités : <code>-2</code>,{' '}
+          <code>-1</code>, <code>0</code> (<strong>Position intermédiaire / Nuancée</strong>),{' '}
+          <code>+1</code> et <code>+2</code>. L&apos;option <strong>« Passer / Sans avis »</strong>{' '}
+          (<code>null</code>) est strictement distincte de <code>0</code> : elle est exclue du calcul,
+          tandis que la position intermédiaire <code>0</code> est <strong>incluse</strong> et
+          comparée via la matrice symétrique ci-dessous.
         </p>
-        <ul>
-          <li>
-            <strong>Exclusion des positions neutres utilisateur (<code>u = 0</code>)</strong> : si
-            vous choisissez <code>0</code> (« Neutre / Sans position tranchée ») ou passez la
-            question, celle-ci est exclue du calcul directionnel. Un répondant neutre partout
-            n&apos;obtient aucun plancher artificiel ≥ 50 % : son score reste indéterminé tant
-            qu&apos;aucune orientation n&apos;est exprimée.
-          </li>
-          <li>
-            <strong>Normalisation sur l&apos;amplitude réelle de l&apos;utilisateur</strong> : pour
-            une réponse tranchée (<code>|u| ∈ {'{1, 2}'}</code>), la distance maximale est{' '}
-            <code>d_max = |u| + 4</code> (soit <code>5</code> pour <code>±1</code> et{' '}
-            <code>6</code> pour <code>±2</code>), supprimant le plancher de 25 % pour les réponses
-            modérées.
-          </li>
-          <li>
-            <strong>Malus de franchissement de clivage (<code>u × s &lt; 0</code>)</strong> :
-            lorsque votre position et celle du candidat sont de signes strictement opposés, un malus
-            de <code>+2</code> points de distance s&apos;applique. Une opposition frontale (
-            <code>+1</code> vs <code>-1</code> → <strong>20 %</strong>) est ainsi nettement plus
-            pénalisée qu&apos;une nuance dans le même camp (<code>+1</code> vs <code>+2</code> →{' '}
-            <strong>80 %</strong>).
-          </li>
-          <li>
-            <strong>Position conditionnelle du candidat (<code>s = 0</code>)</strong> : face à un
-            utilisateur tranché, une position explicitement nuancée ou intermédiaire du candidat
-            vaut exactement <strong>50 %</strong> (<code>0,5</code>).
-          </li>
-        </ul>
-        <div className="formula-box">
-          a(u, s) = 0,5 si s = 0 ; sinon max(0, 1 − [ |u − s| + (2 si u·s &lt; 0 sinon 0) ] / (|u| + 4))
-          <br />
-          Score(c) = 100 × [ Σ w(q) · a(u(q), s(c,q)) ] / [ Σ w(q) ] pour q ∈ Q_directionnel(c)
+
+        <div className="matrix-table-wrap">
+          <table className="matrix-table">
+            <caption>
+              Table de correspondance symétrique d&apos;accord par question (en pourcentage)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Votre réponse \ Candidat</th>
+                {MATRIX_LEVELS.map((col) => (
+                  <th key={col.value} scope="col">
+                    {col.value > 0 ? `+${col.value}` : col.value}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {MATRIX_LEVELS.map((row) => (
+                <tr key={row.value}>
+                  <th scope="row">{row.label}</th>
+                  {MATRIX_LEVELS.map((col) => {
+                    const pct = Math.round(AGREEMENT_MATRIX[row.value][col.value] * 100);
+                    return <td key={col.value}>{pct} %</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
-        <h2>2. Pondération individuelle (×2) et Lignes rouges</h2>
+        <div className="formula-box">
+          Score(c) = 100 × [ Σ w(q) · AGREEMENT_MATRIX[u(q)][s(c,q)] ] / [ Σ w(q) ] pour u(q) ≠
+          null et s(c,q) ≠ null
+        </div>
+
+        <h2>2. Pondération individuelle (×2) et Veto Ligne rouge</h2>
         <p>
-          Vous pouvez pondérer les propositions <strong>question par question</strong> (et non par
-          macro-thème) :
+          Vous pouvez pondérer les propositions <strong>question par question</strong> :
         </p>
         <ul>
           <li>
@@ -81,23 +91,37 @@ export function MethodologyView({ candidates, onStartQuiz }: MethodologyViewProp
           </li>
           <li>
             <strong>Ligne rouge</strong> : double le poids (<code>×2</code>) et déclenche une{' '}
-            <strong>alerte visuelle explicite</strong> sur la fiche de tout candidat en opposition de
-            signe (<code>u × s &lt; 0</code>) sur cette mesure.
+            <strong>alerte explicite</strong> dès que le candidat est de signe opposé (
+            <code>u × s &lt; 0</code>) <strong>ou</strong> adopte une position médiane (
+            <code>s = 0</code>) face à une conviction tranchée (<code>|u| = 2</code>). Si la
+            position du candidat n&apos;est pas documentée (<code>s = null</code>), un badge neutre{' '}
+            <em>« Position non documentée sur cette ligne rouge »</em> est affiché. Un interrupteur
+            activé par défaut relègue en bas du classement principal tout candidat enfreignant au
+            moins une ligne rouge.
           </li>
         </ul>
 
-        <h2>3. Neutralisation du null-shielding et couverture documentaire</h2>
+        <h2>3. Couverture dynamique &amp; protection contre le biais d&apos;omission</h2>
         <p>
           Sur les 288 observations de la matrice (12 candidats × 24 propositions),{' '}
-          <strong>254 positions (88,2 %)</strong> sont documentées par des sources primaires et{' '}
-          <strong>34 (11,8 %)</strong> sont marquées <code>null</code> (non documenté). Afin
-          d&apos;éviter qu&apos;un candidat peu documenté ne bénéficie mécaniquement d&apos;un
-          effet de refuge statistique (<em>null-shielding</em>), le taux de couverture exact{' '}
-          <code>X/Y mesures documentées</code> est affiché à côté de chaque score, accompagné d&apos;un
-          avertissement visuel explicite dès que la couverture est{' '}
-          <strong>inférieure à 75 %</strong> (par exemple 16/24 pour Raphaël Glucksmann ou Gabriel
-          Attal au 13 décembre 2026).
+          <strong>253 positions (87,8 %)</strong> sont documentées par des sources primaires et{' '}
+          <strong>35 (12,2 %)</strong> sont marquées <code>null</code> (non documenté). La
+          couverture est calculée dynamiquement sur les questions auxquelles vous avez effectivement
+          répondu (<code>u ≠ null</code>) :
         </p>
+        <ul>
+          <li>
+            Si un candidat dispose de <strong>moins de 50 %</strong> de couverture dynamique ou de{' '}
+            <strong>moins de 5 mesures communes</strong> avec vos réponses, il est placé dans une
+            section distincte <strong>« Données insuffisantes pour un classement fiable »</strong>{' '}
+            (exclu du podium).
+          </li>
+          <li>
+            Entre 50 % et 75 % (ou lorsque sa couverture sur les 24 mesures est &lt; 75 %, comme
+            pour Raphaël Glucksmann ou Gabriel Attal à 16/24 au 13 décembre 2026), un badge{' '}
+            <strong>« Couverture partielle (&lt; 75 %) »</strong> signale la complétude réduite.
+          </li>
+        </ul>
 
         <h2>4. Sources primaires &amp; limites d&apos;un codage indépendant</h2>
         <p>

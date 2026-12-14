@@ -3,7 +3,7 @@ import {
   buildPositionMap,
   getAgreementKind,
   getAgreementLabel,
-  isDirectionalScore,
+  isRedlineViolation as checkRedlineViolation,
   isValidScore,
 } from '../engine/scoring';
 import type {
@@ -138,9 +138,11 @@ export function ComparisonMatrix({
                           const agreementText = getAgreementLabel(agreement);
                           const isRedlineViolation =
                             imp === 'redline' &&
-                            isDirectionalScore(userScore) &&
-                            isDirectionalScore(score) &&
-                            userScore * score < 0;
+                            checkRedlineViolation(userScore, score);
+                          const isRedlineUndocumented =
+                            imp === 'redline' &&
+                            isValidScore(userScore) &&
+                            !isValidScore(score);
 
                           return (
                             <li
@@ -164,6 +166,12 @@ export function ComparisonMatrix({
                               {isRedlineViolation && (
                                 <p className="position-card__redline-flag">
                                   Opposition sur ligne rouge
+                                </p>
+                              )}
+
+                              {isRedlineUndocumented && (
+                                <p className="position-card__redline-undoc">
+                                  Position non documentée sur cette ligne rouge
                                 </p>
                               )}
 

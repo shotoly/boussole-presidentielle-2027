@@ -180,9 +180,10 @@ export function QuestionnaireView({
               })}
             </div>
             <p className="scale-note">
-              L&apos;option <strong>0 (Neutre / Sans position tranchée)</strong> n&apos;attribue aucun
-              plancher artificiel : les réponses neutres sont exclues du calcul d&apos;accord
-              directionnel.
+              <strong>0 (Position intermédiaire / Nuancée)</strong> est inclus dans le calcul via la
+              matrice 5×5 (100 % d&apos;accord avec une position intermédiaire, 65 % avec une
+              position modérée). Pour exclure cette question du calcul, cliquez sur{' '}
+              <strong>« Passer / Sans avis »</strong>.
             </p>
           </fieldset>
 
@@ -229,7 +230,7 @@ export function QuestionnaireView({
                 ← Précédente
               </button>
               <button type="button" className="btn btn--tertiary" onClick={handleSkip}>
-                Passer cette question
+                Passer / Sans avis
               </button>
             </div>
 

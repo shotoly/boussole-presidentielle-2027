@@ -21,13 +21,19 @@
     "id": "energie-agriculture-ecologie",
     "label": "Énergie, agriculture et transition écologique",
     "shortLabel": "Énergie & Écologie",
-    "description": "Construction de nouveaux réacteurs nucléaires, objectif 100 % renouvelable, pesticides et Zones à Faibles Émissions (ZFE)."
+    "description": "Construction de nouveaux réacteurs nucléaires, soutien aux énergies renouvelables, pesticides et Zones à Faibles Émissions (ZFE)."
   },
   {
-    "id": "logement-nationalite-immigration",
-    "label": "Logement, nationalité et politiques migratoires",
-    "shortLabel": "Logement & Immigration",
-    "description": "Quotas de logements sociaux (loi SRU) et encadrement des loyers, droit du sol, régularisations et accès aux aides sociales."
+    "id": "logement",
+    "label": "Logement",
+    "shortLabel": "Logement",
+    "description": "Quotas de logements sociaux (loi SRU) et encadrement des loyers dans les zones tendues."
+  },
+  {
+    "id": "immigration-nationalite",
+    "label": "Nationalité et politiques migratoires",
+    "shortLabel": "Immigration",
+    "description": "Droit du sol, régularisation des travailleurs dans les métiers en tension et accès aux aides sociales."
   },
   {
     "id": "justice-police-institutions",

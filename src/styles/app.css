@@ -1465,6 +1465,13 @@ a:hover {
   color: var(--color-disagree-strong);
 }
 
+.position-card__redline-undoc {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-neutral-badge);
+}
+
 .question-comparison__user {
   font-size: 0.875rem;
   color: var(--color-text-muted);
@@ -1576,6 +1583,95 @@ a:hover {
   background-color: var(--color-blue-france-soft);
   color: var(--color-blue-france);
   border-color: var(--color-blue-france);
+}
+
+.badge--relegated {
+  background-color: var(--color-bg-contrast);
+  color: var(--color-text-title);
+  border-color: var(--color-border-strong);
+}
+
+/* Interrupteur relégation lignes rouges */
+.redline-toggle-bar {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-red-marianne);
+}
+
+.redline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-title);
+  cursor: pointer;
+}
+
+.redline-toggle input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--color-red-marianne);
+}
+
+/* Section données insuffisantes (< 50 % ou < 5 mesures) */
+.insufficient-section {
+  margin-top: 2.25rem;
+  padding: 1.5rem;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-border-strong);
+}
+
+.insufficient-section > h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Tableau accessible matrice 5x5 */
+.matrix-table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem;
+  border: 1px solid var(--color-border);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background-color: var(--color-bg-page);
+}
+
+.matrix-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-title);
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.matrix-table thead th {
+  background-color: var(--color-blue-france-soft);
+  color: var(--color-blue-france);
+  font-weight: 700;
+}
+
+.matrix-table tbody th {
+  text-align: left;
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-title);
+  font-weight: 600;
 }
 
 /* Méthodologie */

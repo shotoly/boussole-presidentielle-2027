@@ -132,14 +132,14 @@
     }
   },
   {
-    "id": "sortie-nucleaire-100-renouvelable",
+    "id": "soutien-energies-renouvelables",
     "number": 13,
     "themeId": "energie-agriculture-ecologie",
-    "statement": "Fixer un objectif de sortie progressive du nucléaire au profit d'un mix 100 % renouvelable.",
+    "statement": "Poursuivre le développement et le soutien public aux énergies renouvelables (éolien et solaire).",
     "help": {
-      "context": "La France a renoncé depuis 2023 à l'ancien objectif législatif de ramener à 50 % la part du nucléaire dans sa production électrique, tout en développant le solaire, l'éolien terrestre et l'éolien en mer pour répondre à l'électrification des usages.",
-      "pro": "Ses partisans estiment qu'un mix 100 % renouvelable combiné à la sobriété élimine le risque nucléaire et s'appuie sur des filières aux coûts rapidement décroissants.",
-      "con": "Ses opposants soulignent que la sortie de l'atome complique l'équilibrage du réseau électrique lors des pointes hivernales et augmente la dépendance aux importations."
+      "context": "En France, le solaire photovoltaïque, l'éolien terrestre et l'éolien en mer bénéficient de mécanismes publics de soutien (tarifs d'achat garantis et appels d'offres) inscrits dans la programmation pluriannuelle de l'énergie aux côtés du nucléaire et de l'hydraulique.",
+      "pro": "Ses partisans estiment que les énergies renouvelables se déploient rapidement, complètent le parc nucléaire existant et renforcent la souveraineté énergétique.",
+      "con": "Ses opposants soulignent le coût des subventions publiques, l'intermittence de ces filières et l'impact paysager ou foncier des installations éoliennes et solaires."
     }
   },
   {
@@ -167,7 +167,7 @@
   {
     "id": "loi-sru-encadrement-loyers",
     "number": 16,
-    "themeId": "logement-nationalite-immigration",
+    "themeId": "logement",
     "statement": "Imposer un quota de logements sociaux (loi SRU) et encadrer les loyers dans les zones tendues.",
     "help": {
       "context": "La loi Solidarité et Renouvellement Urbains (SRU) impose à certaines communes urbaines 20 % à 25 % de logements sociaux sous peine de pénalités financières, tandis que l'encadrement des loyers s'applique à titre expérimental dans plusieurs grandes agglomérations.",
@@ -178,7 +178,7 @@
   {
     "id": "suppression-droit-du-sol",
     "number": 17,
-    "themeId": "logement-nationalite-immigration",
+    "themeId": "immigration-nationalite",
     "statement": "Supprimer le droit du sol automatique pour l'acquisition de la nationalité française.",
     "help": {
       "context": "En droit français, un enfant né en France de parents étrangers acquiert automatiquement la nationalité française à sa majorité s'il réside en France à 18 ans et y a vécu au moins cinq ans depuis l'âge de 11 ans (avec régime spécifique durci à Mayotte).",
@@ -189,7 +189,7 @@
   {
     "id": "regularisation-metiers-tension",
     "number": 18,
-    "themeId": "logement-nationalite-immigration",
+    "themeId": "immigration-nationalite",
     "statement": "Régulariser les travailleurs sans papiers exerçant dans les métiers en tension.",
     "help": {
       "context": "La loi immigration de janvier 2024 a créé un dispositif exceptionnel et discrétionnaire permettant aux préfets de délivrer une carte de séjour d'un an aux travailleurs sans titre exerçant dans des métiers en tension (bâtiment, restauration, aide à la personne).",
@@ -200,7 +200,7 @@
   {
     "id": "carence-aides-sociales-etrangers",
     "number": 19,
-    "themeId": "logement-nationalite-immigration",
+    "themeId": "immigration-nationalite",
     "statement": "Réserver les aides sociales non contributives aux Français ou imposer un délai de carence de 5 ans aux étrangers.",
     "help": {
       "context": "Les prestations non contributives (APL, allocations familiales, minimum vieillesse) sont aujourd'hui ouvertes aux étrangers en situation régulière sous conditions variables de durée de résidence ; le Conseil constitutionnel censure à ce jour la préférence nationale en matière sociale.",
