@@ -3840,14 +3840,32 @@ details:not([open])::details-content {
   border: none;
   color: var(--color-blue-france);
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
 }
 
-/* Accordéon unifié Sources, arguments & repères */
+.context-box__extra {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.context-box__extra .help-disclosure__arg {
+  background-color: var(--color-bg-page);
+}
+
+.context-box__extra .rubric-list {
+  padding: 0;
+  border-top: none;
+}
+
+/* Accordéon sources factuelles */
 .help-disclosure {
   margin-bottom: var(--space-4);
 }

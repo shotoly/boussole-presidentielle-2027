@@ -67,10 +67,8 @@ export function QuestionnaireView({
   const [dismissedMilestones, setDismissedMilestones] = useState<Record<number, boolean>>({});
   const [jumpOpen, setJumpOpen] = useState<boolean>(false);
   const [contextExpanded, setContextExpanded] = useState<boolean>(false);
-  const [contextOverflowing, setContextOverflowing] = useState<boolean>(false);
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
   const questionCardRef = useRef<HTMLElement>(null);
-  const contextTextRef = useRef<HTMLParagraphElement>(null);
   const previousIndexRef = useRef<number>(currentIndex);
 
   useEffect(() => {
@@ -92,28 +90,6 @@ export function QuestionnaireView({
   useEffect(() => {
     setContextExpanded(false);
   }, [currentQuestionId]);
-
-  // Détecte si le contexte dépasse 3 lignes pour n'afficher le bouton "Voir la suite" que si nécessaire
-  useEffect(() => {
-    const el = contextTextRef.current;
-    if (!el || contextExpanded) return;
-
-    const checkOverflow = () => {
-      if (!contextTextRef.current) return;
-      setContextOverflowing(
-        contextTextRef.current.scrollHeight > contextTextRef.current.clientHeight + 2,
-      );
-    };
-
-    checkOverflow();
-    if (typeof ResizeObserver !== 'undefined') {
-      const observer = new ResizeObserver(checkOverflow);
-      observer.observe(el);
-      return () => observer.disconnect();
-    }
-    window.addEventListener('resize', checkOverflow);
-    return () => window.removeEventListener('resize', checkOverflow);
-  }, [currentQuestionId, contextExpanded]);
 
   // Recentre la carte de question lorsqu'on change d'étape après avoir fait défiler les arguments
   useEffect(() => {
@@ -387,102 +363,103 @@ export function QuestionnaireView({
             {currentQuestion.statement}
           </h2>
 
-          <div className="context-box context-box--compact" aria-label="Contexte factuel">
+          <div className="context-box context-box--compact" aria-label="Contexte, arguments et explications">
             <p
-              ref={contextTextRef}
               className={`context-box__text ${
-                !contextExpanded ? 'context-box__text--clamped' : ''
-              } ${contextOverflowing && !contextExpanded ? 'context-box__text--clickable' : ''}`}
+                !contextExpanded ? 'context-box__text--clamped context-box__text--clickable' : ''
+              }`}
               onClick={() => {
-                if (contextOverflowing && !contextExpanded) {
+                if (!contextExpanded) {
                   setContextExpanded(true);
                 }
               }}
             >
               {currentQuestion.help.context}
             </p>
-            {(contextOverflowing || contextExpanded) && (
-              <button
-                type="button"
-                className="context-box__toggle"
-                aria-expanded={contextExpanded}
-                onClick={() => setContextExpanded((prev) => !prev)}
-              >
-                {contextExpanded ? 'Réduire le contexte' : 'Lire la suite'}
-              </button>
+            <button
+              type="button"
+              className="context-box__toggle"
+              aria-expanded={contextExpanded}
+              aria-controls={`context-extra-${currentQuestion.id}`}
+              onClick={() => setContextExpanded((prev) => !prev)}
+            >
+              {contextExpanded
+                ? 'Réduire ▴'
+                : 'Voir plus · Arguments & explications ▾'}
+            </button>
+
+            {contextExpanded && (
+              <div id={`context-extra-${currentQuestion.id}`} className="context-box__extra">
+                <div className="help-disclosure__args">
+                  {swapProCon ? (
+                    <>
+                      {conBlock}
+                      {proBlock}
+                    </>
+                  ) : (
+                    <>
+                      {proBlock}
+                      {conBlock}
+                    </>
+                  )}
+                </div>
+
+                {codingRubric && (
+                  <div className="help-disclosure__section">
+                    <h3 className="help-disclosure__subheading">
+                      Repères de codage de l&apos;échelle (-2 à +2)
+                    </h3>
+                    <dl className="rubric-list">
+                      <div className="rubric-list__row">
+                        <dt>-2</dt>
+                        <dd>{codingRubric.scaleMinus2}</dd>
+                      </div>
+                      <div className="rubric-list__row">
+                        <dt>-1</dt>
+                        <dd>{codingRubric.scaleMinus1}</dd>
+                      </div>
+                      <div className="rubric-list__row">
+                        <dt>0</dt>
+                        <dd>{codingRubric.scale0}</dd>
+                      </div>
+                      <div className="rubric-list__row">
+                        <dt>+1</dt>
+                        <dd>{codingRubric.scalePlus1}</dd>
+                      </div>
+                      <div className="rubric-list__row">
+                        <dt>+2</dt>
+                        <dd>{codingRubric.scalePlus2}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
-          <details key={`${currentQuestion.id}-help`} className="help-disclosure">
-            <summary className="help-disclosure__summary">
-              Sources, arguments &amp; repères
-            </summary>
-            <div className="help-disclosure__body">
-              {contextSources.length > 0 && (
-                <div className="help-disclosure__section">
-                  <h3 className="help-disclosure__subheading">Sources factuelles</h3>
-                  <ul className="context-box__sources-list">
-                    {contextSources.map((src, idx) => (
-                      <li key={`${src.url}-${idx}`}>
-                        <a
-                          href={src.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          referrerPolicy="no-referrer"
-                        >
-                          {src.label} ({src.date}) ↗
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="help-disclosure__args">
-                {swapProCon ? (
-                  <>
-                    {conBlock}
-                    {proBlock}
-                  </>
-                ) : (
-                  <>
-                    {proBlock}
-                    {conBlock}
-                  </>
-                )}
+          {contextSources.length > 0 && (
+            <details key={`${currentQuestion.id}-sources`} className="help-disclosure sources-disclosure">
+              <summary className="help-disclosure__summary">
+                Sources factuelles ({contextSources.length})
+              </summary>
+              <div className="help-disclosure__body">
+                <ul className="context-box__sources-list">
+                  {contextSources.map((src, idx) => (
+                    <li key={`${src.url}-${idx}`}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        referrerPolicy="no-referrer"
+                      >
+                        {src.label} ({src.date}) ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              {codingRubric && (
-                <div className="help-disclosure__section">
-                  <h3 className="help-disclosure__subheading">
-                    Repères de codage de l&apos;échelle (-2 à +2)
-                  </h3>
-                  <dl className="rubric-list">
-                    <div className="rubric-list__row">
-                      <dt>-2</dt>
-                      <dd>{codingRubric.scaleMinus2}</dd>
-                    </div>
-                    <div className="rubric-list__row">
-                      <dt>-1</dt>
-                      <dd>{codingRubric.scaleMinus1}</dd>
-                    </div>
-                    <div className="rubric-list__row">
-                      <dt>0</dt>
-                      <dd>{codingRubric.scale0}</dd>
-                    </div>
-                    <div className="rubric-list__row">
-                      <dt>+1</dt>
-                      <dd>{codingRubric.scalePlus1}</dd>
-                    </div>
-                    <div className="rubric-list__row">
-                      <dt>+2</dt>
-                      <dd>{codingRubric.scalePlus2}</dd>
-                    </div>
-                  </dl>
-                </div>
-              )}
-            </div>
-          </details>
+            </details>
+          )}
 
           <fieldset className="scale-fieldset">
             <legend className="visually-hidden">Votre position de -2 à +2</legend>
