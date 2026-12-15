@@ -38,9 +38,9 @@ const IMPORTANCE_OPTIONS: Array<{
   shortLabel: string;
   hint: string;
 }> = [
-  { value: 'normal', shortLabel: 'Standard', hint: 'Poids ×1' },
+  { value: 'normal', shortLabel: 'Standard', hint: 'Normal' },
   { value: 'priority', shortLabel: 'Priorité ×2', hint: 'Compte double' },
-  { value: 'redline', shortLabel: 'Ligne rouge', hint: '×2 + veto' },
+  { value: 'redline', shortLabel: 'Ligne rouge', hint: 'Éliminatoire' },
 ];
 
 function formatScoreCode(value: ScoreValue): string {
@@ -67,6 +67,7 @@ export function QuestionnaireView({
   const [dismissedMilestones, setDismissedMilestones] = useState<Record<number, boolean>>({});
   const [jumpOpen, setJumpOpen] = useState<boolean>(false);
   const [contextExpanded, setContextExpanded] = useState<boolean>(false);
+  const [importanceHelpOpen, setImportanceHelpOpen] = useState<boolean>(false);
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
   const questionCardRef = useRef<HTMLElement>(null);
   const previousIndexRef = useRef<number>(currentIndex);
@@ -511,7 +512,35 @@ export function QuestionnaireView({
           </fieldset>
 
           <fieldset className="importance-fieldset">
-            <legend className="visually-hidden">Importance de la proposition (facultatif)</legend>
+            <legend className="visually-hidden">Importance de cette question (facultatif)</legend>
+            <div className="importance-header">
+              <span className="importance-header__label">Importance pour vous</span>
+              <button
+                type="button"
+                className="importance-help-btn"
+                aria-expanded={importanceHelpOpen}
+                aria-controls="importance-help-panel"
+                onClick={() => setImportanceHelpOpen((prev) => !prev)}
+              >
+                {importanceHelpOpen ? 'Masquer l’aide' : '? À quoi ça sert'}
+              </button>
+            </div>
+
+            {importanceHelpOpen && (
+              <div id="importance-help-panel" className="importance-help-box">
+                <p>
+                  <strong>Priorité ×2 :</strong> cette question compte{' '}
+                  <strong>deux fois plus</strong> dans votre score final.
+                </p>
+                <p>
+                  <strong>Ligne rouge :</strong> sujet <strong>éliminatoire</strong> (compte aussi
+                  ×2). Un candidat qui défend l&apos;avis opposé — ou qui reste silencieux sur ce
+                  sujet — est écarté de vos candidats qualifiés.{' '}
+                  <em>Actif uniquement avec un avis tranché (-2, -1, +1 ou +2).</em>
+                </p>
+              </div>
+            )}
+
             <div className="importance-options">
               {IMPORTANCE_OPTIONS.map((opt) => {
                 const impId = `imp-${currentQuestion.id}-${opt.value}`;
@@ -538,6 +567,27 @@ export function QuestionnaireView({
                 );
               })}
             </div>
+
+            {currentImportance === 'priority' && (
+              <p className="importance-feedback importance-feedback--priority" aria-live="polite">
+                Compte double dans votre pourcentage final.
+              </p>
+            )}
+
+            {currentImportance === 'redline' && (
+              <p
+                className={`importance-feedback ${
+                  currentAnswer === null || currentAnswer === 0
+                    ? 'importance-feedback--warn'
+                    : 'importance-feedback--redline'
+                }`}
+                aria-live="polite"
+              >
+                {currentAnswer === null || currentAnswer === 0
+                  ? 'Choisissez un avis tranché (-2, -1, +1 ou +2) pour activer l’effet éliminatoire.'
+                  : 'Éliminatoire : écarte les candidats en désaccord (ou silencieux) et compte ×2.'}
+              </p>
+            )}
           </fieldset>
 
           {quizMode === 'express' && isLast && complementaryCount > 0 && (

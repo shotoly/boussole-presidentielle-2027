@@ -30,12 +30,16 @@ type StatusFilter = 'all' | 'answered' | 'skipped' | 'weighted';
 const SCORE_CHOICES: ScoreValue[] = [-2, -1, 0, 1, 2];
 
 const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string; title: string }> = [
-  { value: 'normal', label: 'Standard', title: 'Poids normal ×1' },
-  { value: 'priority', label: 'Priorité ×2', title: 'Poids double ×2 dans le score' },
+  { value: 'normal', label: 'Standard', title: 'Poids normal (×1)' },
+  {
+    value: 'priority',
+    label: 'Priorité ×2',
+    title: 'Compte deux fois plus dans votre score final',
+  },
   {
     value: 'redline',
     label: 'Ligne rouge',
-    title: 'Poids double ×2 + veto monotone en 4 strates (accord > nuance > silence > opposition)',
+    title: 'Sujet éliminatoire : écarte les candidats opposés ou silencieux (compte aussi ×2)',
   },
 ];
 
@@ -109,9 +113,22 @@ export function PrioritiesView({
         </span>
         <h1>Priorités &amp; Lignes rouges</h1>
         <p className="hero__lead">
-          Ajustez vos réponses, doublez vos sujets clés (<strong>×2</strong>) ou posez une{' '}
-          <strong>ligne rouge</strong> (veto).
+          Ajustez vos réponses et indiquez les sujets qui comptent le plus pour vous :
         </p>
+
+        <ul className="priorities-legend" aria-label="Explication des pondérations">
+          <li>
+            <span className="badge badge--info">Priorité ×2</span>{' '}
+            <span>Compte deux fois plus dans votre pourcentage final.</span>
+          </li>
+          <li>
+            <span className="badge badge--desaccord-fort">Ligne rouge</span>{' '}
+            <span>
+              Sujet éliminatoire (et ×2) : écarte les candidats en désaccord ou silencieux (avis
+              tranché requis, ≠ 0).
+            </span>
+          </li>
+        </ul>
 
         <div className="priorities-summary" role="status">
           <span className="badge badge--info">
