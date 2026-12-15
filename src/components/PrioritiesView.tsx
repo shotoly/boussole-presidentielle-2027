@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { isValidScore } from '../engine/scoring';
+import { useIsDesktop } from '../hooks/useIsDesktop';
 import type {
   NullableScore,
   Question,
@@ -9,7 +10,7 @@ import type {
   Theme,
   UserAnswers,
 } from '../types/election';
-import { SCORE_LABELS, SHORT_SCORE_LABELS } from '../types/election';
+import { SCORE_LABELS } from '../types/election';
 
 interface PrioritiesViewProps {
   themes: Theme[];
@@ -29,11 +30,11 @@ type StatusFilter = 'all' | 'answered' | 'skipped' | 'weighted';
 const SCORE_CHOICES: ScoreValue[] = [-2, -1, 0, 1, 2];
 
 const IMPORTANCE_CHOICES: Array<{ value: QuestionImportance; label: string; title: string }> = [
-  { value: 'normal', label: 'Standard ×1', title: 'Poids normal ×1' },
-  { value: 'priority', label: 'Prioritaire ×2', title: 'Poids double ×2 dans le score' },
+  { value: 'normal', label: 'Standard', title: 'Poids normal ×1' },
+  { value: 'priority', label: 'Priorité ×2', title: 'Poids double ×2 dans le score' },
   {
     value: 'redline',
-    label: 'Ligne rouge (×2 + veto)',
+    label: 'Ligne rouge',
     title: 'Poids double ×2 + veto monotone en 4 strates (accord > nuance > silence > opposition)',
   },
 ];
@@ -50,6 +51,7 @@ export function PrioritiesView({
   onBackToQuiz,
   onShowResults,
 }: PrioritiesViewProps) {
+  const isDesktop = useIsDesktop();
   const [selectedThemeId, setSelectedThemeId] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -92,95 +94,115 @@ export function PrioritiesView({
     return base.filter((t) => filteredQuestions.some((q) => q.themeId === t.id));
   }, [themes, selectedThemeId, filteredQuestions]);
 
-  const hasActiveFilters =
-    selectedThemeId !== 'all' || statusFilter !== 'all' || searchQuery.trim() !== '';
+  const activeFiltersCount =
+    (selectedThemeId !== 'all' ? 1 : 0) +
+    (statusFilter !== 'all' ? 1 : 0) +
+    (searchQuery.trim() !== '' ? 1 : 0);
+
+  const hasActiveFilters = activeFiltersCount > 0;
 
   return (
-    <section className="section">
+    <section className="section section--compact-mobile">
       <div className="container">
         <span className="hero__eyebrow">
           Révision &amp; Pondération · {answeredCount}/{totalQuestions} réponses
         </span>
         <h1>Priorités &amp; Lignes rouges</h1>
         <p className="hero__lead">
-          Modifiez directement n&apos;importe quelle réponse (-2 à +2 ou <em>Passer</em>), doublez le
-          poids de vos mesures clés (<strong>×2</strong>) ou posez une <strong>ligne rouge</strong>{' '}
-          (<strong>×2 + veto</strong>).
+          Ajustez vos réponses, doublez vos sujets clés (<strong>×2</strong>) ou posez une{' '}
+          <strong>ligne rouge</strong> (veto).
         </p>
 
         <div className="priorities-summary" role="status">
           <span className="badge badge--info">
-            {priorityCount} prioritaire{priorityCount > 1 ? 's' : ''} (×2)
+            {priorityCount} priorité{priorityCount > 1 ? 's' : ''} (×2)
           </span>
           <span className="badge badge--desaccord-fort">
             {redlineCount} ligne{redlineCount > 1 ? 's' : ''} rouge{redlineCount > 1 ? 's' : ''}
           </span>
           <span className="badge badge--non-documente">
-            {filteredQuestions.length} / {questions.length} affichée
-            {filteredQuestions.length > 1 ? 's' : ''}
+            {filteredQuestions.length}/{questions.length} affichées
           </span>
         </div>
 
-        <div className="filters-bar priorities-filters" role="region" aria-label="Filtrer les propositions">
-          <div className="filter-field">
-            <label htmlFor="priorities-theme-filter">Axe thématique</label>
-            <select
-              id="priorities-theme-filter"
-              value={selectedThemeId}
-              onChange={(e) => setSelectedThemeId(e.target.value)}
-            >
-              <option value="all">Tous les axes ({themes.length})</option>
-              {themes.map((theme, idx) => (
-                <option key={theme.id} value={theme.id}>
-                  Axe {idx + 1} · {theme.shortLabel}
+        <details
+          className="priorities-filters-drawer"
+          open={isDesktop || hasActiveFilters}
+        >
+          <summary className="priorities-filters-drawer__summary">
+            <span>Filtrer / Rechercher</span>
+            {hasActiveFilters && (
+              <span className="badge badge--info">
+                {activeFiltersCount} actif{activeFiltersCount > 1 ? 's' : ''}
+              </span>
+            )}
+          </summary>
+
+          <div
+            className="filters-bar priorities-filters"
+            role="region"
+            aria-label="Filtrer les propositions"
+          >
+            <div className="filter-field">
+              <label htmlFor="priorities-theme-filter">Axe thématique</label>
+              <select
+                id="priorities-theme-filter"
+                value={selectedThemeId}
+                onChange={(e) => setSelectedThemeId(e.target.value)}
+              >
+                <option value="all">Tous les axes ({themes.length})</option>
+                {themes.map((theme, idx) => (
+                  <option key={theme.id} value={theme.id}>
+                    Axe {idx + 1} · {theme.shortLabel}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="filter-field">
+              <label htmlFor="priorities-status-filter">Statut</label>
+              <select
+                id="priorities-status-filter"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+              >
+                <option value="all">Toutes ({questions.length})</option>
+                <option value="answered">Répondues ({answeredCount})</option>
+                <option value="skipped">
+                  Passées ({questions.length - answeredCount})
                 </option>
-              ))}
-            </select>
-          </div>
+                <option value="weighted">
+                  Priorités &amp; Lignes rouges ({priorityCount + redlineCount})
+                </option>
+              </select>
+            </div>
 
-          <div className="filter-field">
-            <label htmlFor="priorities-status-filter">Statut</label>
-            <select
-              id="priorities-status-filter"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-            >
-              <option value="all">Toutes ({questions.length})</option>
-              <option value="answered">Répondues ({answeredCount})</option>
-              <option value="skipped">
-                Passées / Sans avis ({questions.length - answeredCount})
-              </option>
-              <option value="weighted">
-                Prioritaires &amp; Lignes rouges ({priorityCount + redlineCount})
-              </option>
-            </select>
-          </div>
+            <div className="filter-field filter-field--search">
+              <label htmlFor="priorities-search">Recherche rapide</label>
+              <input
+                id="priorities-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Mot-clé ou n° (ex. SMIC, 12)..."
+              />
+            </div>
 
-          <div className="filter-field filter-field--search">
-            <label htmlFor="priorities-search">Recherche rapide</label>
-            <input
-              id="priorities-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Mot-clé ou n° (ex. SMIC, 12)..."
-            />
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="btn btn--tertiary btn--small"
+                onClick={() => {
+                  setSelectedThemeId('all');
+                  setStatusFilter('all');
+                  setSearchQuery('');
+                }}
+              >
+                Réinitialiser
+              </button>
+            )}
           </div>
-
-          {hasActiveFilters && (
-            <button
-              type="button"
-              className="btn btn--tertiary btn--small"
-              onClick={() => {
-                setSelectedThemeId('all');
-                setStatusFilter('all');
-                setSearchQuery('');
-              }}
-            >
-              Réinitialiser filtres
-            </button>
-          )}
-        </div>
+        </details>
 
         {filteredQuestions.length === 0 ? (
           <div className="callout">
@@ -189,27 +211,37 @@ export function PrioritiesView({
           </div>
         ) : (
           <div className="priorities-axes">
-            {visibleThemes.map((theme) => {
+            {visibleThemes.map((theme, visibleIdx) => {
               const axisIndex = themes.findIndex((t) => t.id === theme.id);
               const themeQuestions = filteredQuestions.filter((q) => q.themeId === theme.id);
+              const themeAnsweredCount = themeQuestions.filter((q) =>
+                isValidScore(answers[q.id] ?? null),
+              ).length;
+              const themeWeightedCount = themeQuestions.filter(
+                (q) => questionWeights[q.id] && questionWeights[q.id] !== 'normal',
+              ).length;
+
               return (
-                <section
+                <details
                   key={theme.id}
                   className="priority-axis-block"
-                  aria-labelledby={`axis-heading-${theme.id}`}
+                  open={isDesktop || hasActiveFilters || visibleIdx === 0}
                 >
-                  <h2 id={`axis-heading-${theme.id}`} className="priority-axis-block__title">
-                    Axe {axisIndex + 1} · {theme.shortLabel} ({themeQuestions.length})
-                  </h2>
+                  <summary className="priority-axis-block__summary">
+                    <span className="priority-axis-block__label">
+                      Axe {axisIndex + 1} · {theme.shortLabel}
+                    </span>
+                    <span className="priority-axis-block__meta">
+                      {themeAnsweredCount}/{themeQuestions.length} rép.
+                      {themeWeightedCount > 0 ? ` · ${themeWeightedCount} pond.` : ''}
+                    </span>
+                  </summary>
 
                   <ul className="priority-question-list">
                     {themeQuestions.map((q) => {
                       const userScore = answers[q.id] ?? null;
                       const isAnswered = isValidScore(userScore);
                       const importance: QuestionImportance = questionWeights[q.id] ?? 'normal';
-                      const answerLabel = isAnswered
-                        ? `${SHORT_SCORE_LABELS[userScore]} (${userScore > 0 ? `+${userScore}` : userScore})`
-                        : 'Passée / Sans avis';
 
                       return (
                         <li
@@ -219,9 +251,6 @@ export function PrioritiesView({
                           <div className="priority-question-row__info">
                             <span className="priority-question-row__statement">
                               <strong>P{q.number}.</strong> {q.statement}
-                            </span>
-                            <span className="priority-question-row__answer">
-                              Position actuelle : <strong>{answerLabel}</strong>
                             </span>
                           </div>
 
@@ -270,19 +299,19 @@ export function PrioritiesView({
                               {IMPORTANCE_CHOICES.map((choice) => {
                                 const active = importance === choice.value;
                                 return (
-                                    <button
-                                      key={choice.value}
-                                      type="button"
-                                      role="radio"
-                                      aria-checked={active}
-                                      title={choice.title}
-                                      className={`priority-seg-btn priority-seg-btn--${choice.value} ${
-                                        active ? 'priority-seg-btn--active' : ''
-                                      }`}
-                                      onClick={() => onSetImportance(q.id, choice.value)}
-                                    >
-                                      {choice.label}
-                                    </button>
+                                  <button
+                                    key={choice.value}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={active}
+                                    title={choice.title}
+                                    className={`priority-seg-btn priority-seg-btn--${choice.value} ${
+                                      active ? 'priority-seg-btn--active' : ''
+                                    }`}
+                                    onClick={() => onSetImportance(q.id, choice.value)}
+                                  >
+                                    {choice.label}
+                                  </button>
                                 );
                               })}
                             </div>
@@ -291,7 +320,7 @@ export function PrioritiesView({
                       );
                     })}
                   </ul>
-                </section>
+                </details>
               );
             })}
           </div>
@@ -299,7 +328,7 @@ export function PrioritiesView({
 
         <div className="quiz-controls__nav priorities-footer-nav">
           <button type="button" className="btn btn--secondary" onClick={onBackToQuiz}>
-            ← Retour au questionnaire
+            ← Questionnaire
           </button>
           <button
             type="button"

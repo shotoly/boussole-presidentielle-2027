@@ -4,9 +4,10 @@ import { legalConfig } from '../config/legal';
 
 interface FooterProps {
   onOpenMethodology: () => void;
+  compact?: boolean;
 }
 
-export function Footer({ onOpenMethodology }: FooterProps) {
+export function Footer({ onOpenMethodology, compact = false }: FooterProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pressedOutsideRef = useRef<boolean>(false);
 
@@ -69,62 +70,72 @@ export function Footer({ onOpenMethodology }: FooterProps) {
       : 'Personne physique non professionnelle (art. 6-III-2 LCEN)';
 
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__grid">
-          <div className="site-footer__col">
-            <h3>Boussole 2027</h3>
-            <p>
-              <strong>Initiative citoyenne indépendante</strong> — Site non affilié au Gouvernement
-              français ni au Ministère de l&apos;Intérieur. Vos réponses restent privées sur votre
-              appareil, aucune donnée n&apos;est collectée.
-            </p>
-          </div>
-          <div className="site-footer__col">
-            <h3>Calendrier &amp; données</h3>
-            <p>
-              Corpus arrêté au <strong>13 décembre 2026</strong>. Liste officielle arrêtée par le
-              Conseil constitutionnel en <strong>mars 2027</strong>.
-            </p>
-          </div>
-          <div className="site-footer__col">
-            <h3>Sources, rectification &amp; mentions</h3>
-            <p>
-              Sources officielles et parlementaires vérifiables, classées par niveau de preuve.
-              Signalement :{' '}
-              <a href={`mailto:${legalConfig.editorialEmail}`}>{legalConfig.editorialEmail}</a>.
-            </p>
-            <div className="site-footer__actions">
-              <button
-                type="button"
-                className="btn btn--secondary btn--small"
-                onClick={onOpenMethodology}
-              >
-                Méthodologie
-              </button>
-              <button
-                type="button"
-                className="btn btn--tertiary btn--small"
-                onClick={openLegalModal}
-              >
-                Mentions légales &amp; Confidentialité
-              </button>
-              <a
-                href="https://github.com/shotoly/boussole-presidentielle-2027"
-                target="_blank"
-                rel="noopener noreferrer"
-                referrerPolicy="no-referrer"
-              >
-                Code source (GitHub, site tiers) ↗
-              </a>
+    <footer className={`site-footer ${compact ? 'site-footer--compact' : ''}`}>
+      {compact ? (
+        <div className="container site-footer__compact-bar">
+          <span>
+            Boussole 2027 · 100 % privé
+            <span className="site-footer__compact-extra"> sur votre appareil</span>
+          </span>
+          <button
+            type="button"
+            className="btn-link site-footer__compact-link"
+            onClick={openLegalModal}
+          >
+            Mentions légales
+          </button>
+        </div>
+      ) : (
+        <div className="container">
+          <div className="site-footer__grid">
+            <div className="site-footer__col">
+              <h3>Boussole 2027</h3>
+              <p>
+                <strong>Initiative citoyenne indépendante</strong> (non affiliée à l&apos;État).
+                Vos réponses restent privées sur votre appareil, aucune donnée n&apos;est collectée.
+              </p>
+            </div>
+            <div className="site-footer__col">
+              <h3>Corpus &amp; signalement</h3>
+              <p>
+                Données arrêtées au <strong>13 décembre 2026</strong> (liste officielle en{' '}
+                <strong>mars 2027</strong>). Rectification :{' '}
+                <a href={`mailto:${legalConfig.editorialEmail}`}>{legalConfig.editorialEmail}</a>.
+              </p>
+            </div>
+            <div className="site-footer__col site-footer__col--actions">
+              <div className="site-footer__actions">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--small"
+                  onClick={onOpenMethodology}
+                >
+                  Méthodologie
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--tertiary btn--small"
+                  onClick={openLegalModal}
+                >
+                  Mentions légales &amp; Confidentialité
+                </button>
+                <a
+                  href="https://github.com/shotoly/boussole-presidentielle-2027"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                >
+                  Code source (GitHub) ↗
+                </a>
+              </div>
             </div>
           </div>
+          <div className="site-footer__bottom">
+            <span>1er tour : 18 avril 2027 · 2nd tour : 2 mai 2027</span>
+            <span>Outil comparatif indicatif et open source</span>
+          </div>
         </div>
-        <div className="site-footer__bottom">
-          <span>Boussole 2027 · Données au 13/12/2026 · Initiative citoyenne indépendante</span>
-          <span>1er tour : 18 avril 2027 · 2nd tour : 2 mai 2027</span>
-        </div>
-      </div>
+      )}
 
       <dialog
         ref={dialogRef}

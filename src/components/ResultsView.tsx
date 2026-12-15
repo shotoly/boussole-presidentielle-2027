@@ -5,6 +5,7 @@ import {
   getRedlineStratum,
   sortCandidateResults,
 } from '../engine/scoring';
+import { useIsDesktop } from '../hooks/useIsDesktop';
 import type {
   Candidate,
   CandidatePosition,
@@ -78,6 +79,7 @@ export function ResultsView({
   onEditAnswers,
   onReset,
 }: ResultsViewProps) {
+  const isDesktop = useIsDesktop();
   const [activeTab, setActiveTab] = useState<ResultsTab>('ranking');
   const [selectedCandidateId, setSelectedCandidateId] = useState<string>('all');
   const [selectedThemeId, setSelectedThemeId] = useState<string>('all');
@@ -148,6 +150,12 @@ export function ResultsView({
 
   const priorityCount = questions.filter((q) => questionWeights[q.id] === 'priority').length;
   const redlineCount = questions.filter((q) => questionWeights[q.id] === 'redline').length;
+
+  const customSettingsCount =
+    (redlineStrictMode !== 'strict' ? 1 : 0) +
+    (weightingMode !== 'theme-equal' ? 1 : 0) +
+    (excludeHistoricalPre2025 ? 1 : 0) +
+    (hiddenCandidateIds.length > 0 ? 1 : 0);
 
   const activeThemesForProfile = useMemo(() => {
     if (!sample) return themes;
@@ -256,9 +264,6 @@ export function ResultsView({
               <h3 className="result-card__name">{item.candidate.name}</h3>
               <p className="result-card__party">
                 {item.candidate.party} · {item.candidate.family}
-                {item.candidate.parliamentaryGroup
-                  ? ` · ${item.candidate.parliamentaryGroup}`
-                  : ''}
               </p>
             </div>
           </div>
@@ -272,9 +277,7 @@ export function ResultsView({
               <>
                 <div className="result-card__primary-metrics result-card__primary-metrics--band-first">
                   <div className="result-card__metric">
-                    <span className="result-card__score-label">
-                      Fourchette d&apos;incertitude [min – max]
-                    </span>
+                    <span className="result-card__score-label">Fourchette [min – max]</span>
                     <span className="result-card__band-value result-card__band-value--primary">
                       {bandText}
                     </span>
@@ -291,12 +294,12 @@ export function ResultsView({
                   <span className="result-card__percent">{scoreText}</span>
                 </div>
                 <div className="result-card__metric">
-                  <span className="result-card__score-label">Fourchette [min – max]</span>
+                  <span className="result-card__score-label">Fourchette</span>
                   <span className="result-card__band-value">{bandText}</span>
                 </div>
               </div>
             )}
-            <span className="result-card__coverage">
+            <span className="result-card__coverage result-card__coverage--desktop">
               Brut doc. {rawText} · Couv. pondérée {weightedCovPct} %
             </span>
           </div>
@@ -324,12 +327,8 @@ export function ResultsView({
           />
         </div>
 
-        <div className="result-card__meta-row">
-          <span className="result-card__corpus-meta">
-            Corpus documenté : {item.documentedCount}/{item.totalQuestions} ({corpusPct} %) ·
-            Comparées : {item.comparedCount}/{answeredCount}
-          </span>
-          {hasBadges && (
+        {hasBadges && (
+          <div className="result-card__meta-row">
             <div className="result-card__badges">
               {item.insufficientData && (
                 <span className="badge badge--warning">
@@ -341,17 +340,16 @@ export function ResultsView({
                   className="badge badge--warning"
                   title="Moins de 75 % des mesures documentées dans le corpus actif"
                 >
-                  Couverture &lt; 75 %
+                  Couv. &lt; 75 %
                 </span>
               )}
               {isDisqualified && (
-                <span className="badge badge--relegated">Candidat écarté (ligne rouge)</span>
+                <span className="badge badge--relegated">Écarté (ligne rouge)</span>
               )}
               {hasViolation && (
                 <span className="badge badge--desaccord-fort">
                   {item.redlineViolations.length} ligne
                   {item.redlineViolations.length > 1 ? 's' : ''} rouge
-                  {item.redlineViolations.length > 1 ? 's' : ''} enfreinte
                   {item.redlineViolations.length > 1 ? 's' : ''}
                 </span>
               )}
@@ -362,7 +360,7 @@ export function ResultsView({
                     .map((u) => `P${u.questionNumber}. ${u.statement}`)
                     .join(' · ')}
                 >
-                  Ligne rouge non garantie — silence ({item.redlineUndocumented.length})
+                  Silence ligne rouge ({item.redlineUndocumented.length})
                 </span>
               )}
               {hasNuancedRedline && (
@@ -372,13 +370,13 @@ export function ResultsView({
                     .map((n) => `P${n.questionNumber}. ${n.statement}`)
                     .join(' · ')}
                 >
-                  Position nuancée sur ligne rouge
+                  Nuancé ligne rouge
                   {item.redlineNuanced.length > 1 ? ` (${item.redlineNuanced.length})` : ''}
                 </span>
               )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {item.redlineViolations.length > 0 && (
           <div className="redline-alert" role="alert">
@@ -402,35 +400,42 @@ export function ResultsView({
 
         <details className="axes-disclosure">
           <summary className="axes-disclosure__summary">
-            Détail par axe ({item.byTheme.length})
+            Détail par axe ({item.byTheme.length}) &amp; couverture ({corpusPct} %)
           </summary>
-          <div className="theme-breakdown">
-            {item.byTheme.map((themeItem) => {
-              const themeMeta = themes.find((t) => t.id === themeItem.themeId);
-              const pct =
-                themeItem.adjustedProximity !== null
-                  ? `${Math.round(themeItem.adjustedProximity)} %`
-                  : '—';
-              const themeBand = formatBand(themeItem.proximityBand);
-              const hasPriorityOrRedline = questions.some(
-                (q) => q.themeId === themeItem.themeId && questionWeights[q.id],
-              );
-              return (
-                <div
-                  key={themeItem.themeId}
-                  className={`theme-pill ${hasPriorityOrRedline ? 'theme-pill--priority' : ''}`}
-                >
-                  <div className="theme-pill__top">
-                    <span>{themeMeta?.shortLabel}</span>
-                    <span>{pct}</span>
+          <div className="axes-disclosure__body">
+            <p className="result-card__tech-meta">
+              {item.candidate.parliamentaryGroup ? `${item.candidate.parliamentaryGroup} · ` : ''}
+              Brut doc. {rawText} · Couv. pondérée {weightedCovPct} % · Corpus{' '}
+              {item.documentedCount}/{item.totalQuestions} ({corpusPct} %) · Comparées{' '}
+              {item.comparedCount}/{answeredCount}
+            </p>
+            <div className="theme-breakdown">
+              {item.byTheme.map((themeItem) => {
+                const themeMeta = themes.find((t) => t.id === themeItem.themeId);
+                const pct =
+                  themeItem.adjustedProximity !== null
+                    ? `${Math.round(themeItem.adjustedProximity)} %`
+                    : '—';
+                const themeBand = formatBand(themeItem.proximityBand);
+                const hasPriorityOrRedline = questions.some(
+                  (q) => q.themeId === themeItem.themeId && questionWeights[q.id],
+                );
+                return (
+                  <div
+                    key={themeItem.themeId}
+                    className={`theme-pill ${hasPriorityOrRedline ? 'theme-pill--priority' : ''}`}
+                  >
+                    <div className="theme-pill__top">
+                      <span>{themeMeta?.shortLabel}</span>
+                      <span>{pct}</span>
+                    </div>
+                    <div className="theme-pill__meta">
+                      {themeItem.comparedCount}/{themeItem.answeredInTheme} comp. · {themeBand}
+                    </div>
                   </div>
-                  <div className="theme-pill__meta">
-                    {themeItem.comparedCount}/{themeItem.answeredInTheme} comp. ·{' '}
-                    {themeItem.documentedInTheme}/{themeItem.totalInTheme} doc. · {themeBand}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </details>
 
@@ -441,7 +446,7 @@ export function ResultsView({
             rel="noopener noreferrer"
             referrerPolicy="no-referrer"
           >
-            Source documentée ↗
+            Source ↗
           </a>
           <button
             type="button"
@@ -455,42 +460,48 @@ export function ResultsView({
     );
   };
 
+  const excludedTotalCount = excludedBandGroups.reduce((acc, b) => acc + b.items.length, 0);
+
   return (
     <>
       <section className="results-header">
         <div className="container">
           <span className="hero__eyebrow">
-            Indice de concordance déclarative · {answeredCount}/{questions.length} réponses · 13
-            déc. 2026
+            Résultats · {answeredCount}/{questions.length} réponses · 13 déc. 2026
           </span>
           <h1>Vos résultats 2027</h1>
           <p className="hero__lead">
-            Comparaison indicative fondée sur l&apos;<strong>indice de concordance prudent</strong>{' '}
-            et sa <strong>fourchette d&apos;incertitude [min – max]</strong>. Les candidats dans une
-            même plage dynamique d&apos;indistinguabilité (<strong>±4 à ±12 points</strong> selon
-            les mesures comparées et la largeur d&apos;intervalle) sont regroupés par palier
-            d&apos;ex-æquo.
+            Classement indicatif par paliers de concordance, avec marge d&apos;incertitude liée aux
+            sujets non documentés.
           </p>
+          <details className="inline-disclosure results-help-disclosure">
+            <summary className="inline-disclosure__summary">Comment lire les paliers ?</summary>
+            <p className="inline-disclosure__body">
+              L&apos;<strong>indice prudent</strong> et sa{' '}
+              <strong>fourchette [min – max]</strong> intègrent les sujets non documentés sans
+              avantage au silence. Les candidats dans une même plage dynamique d&apos;indistinguabilité
+              (<strong>±4 à ±12 points</strong>) sont regroupés en palier d&apos;ex-æquo.
+            </p>
+          </details>
 
           <div className="results-actions">
             <button type="button" className="btn btn--secondary btn--small" onClick={onEditAnswers}>
-              Modifier mes réponses ({answeredCount}/{questions.length})
+              Réponses ({answeredCount}/{questions.length})
             </button>
             <button
               type="button"
               className="btn btn--secondary btn--small"
               onClick={onEditPriorities}
             >
-              Priorités &amp; lignes rouges ({priorityCount + redlineCount})
+              Priorités ({priorityCount + redlineCount})
             </button>
             {quizMode === 'express' && complementaryCount > 0 && (
               <button
                 type="button"
-                className="btn btn--primary btn--small"
+                className="btn btn--primary btn--small results-actions__extend"
                 onClick={onExtendToFull}
               >
-                Affiner avec les {complementaryCount} questions complémentaires (Mode{' '}
-                {questions.length + complementaryCount} questions)
+                Mode {questions.length + complementaryCount} questions (+{complementaryCount})
               </button>
             )}
             <button type="button" className="btn-link" onClick={onReset}>
@@ -499,143 +510,146 @@ export function ResultsView({
           </div>
 
           {answeredCount < 15 && (
-            <div className="callout callout--alert sample-warning" role="alert">
+            <div className="callout callout--alert callout--compact sample-warning" role="alert">
               <p className="callout__title">
-                Échantillon réduit ({answeredCount} question{answeredCount > 1 ? 's' : ''}{' '}
-                répondue{answeredCount > 1 ? 's' : ''} sur {questions.length})
+                Échantillon réduit ({answeredCount}/{questions.length} réponses)
               </p>
               <p>
-                Avec moins de <strong>15 réponses</strong>, la précision statistique de l&apos;indice
-                de concordance déclarative reste limitée et l&apos;ordre des paliers est très
-                sensible à chaque question supplémentaire. Répondez à davantage de propositions pour
-                stabiliser votre profil.
+                Sous <strong>15 réponses</strong>, l&apos;ordre des paliers reste sensible à chaque
+                question. Complétez davantage de propositions pour stabiliser le profil.
               </p>
             </div>
           )}
 
           {hasRankSensitivityWarning && (
-            <div className="callout callout--alert sensitivity-warning" role="status">
-              <p className="callout__title">
-                Sensibilité méthodologique détectée dans le groupe de tête
-              </p>
+            <div
+              className="callout callout--alert callout--compact sensitivity-warning"
+              role="status"
+            >
+              <p className="callout__title">Écart serré en tête</p>
               <p>
-                Les résultats en tête sont très proches et peuvent légèrement varier selon la
-                méthode de calcul. Consultez les fourchettes [min – max] et le détail par axe avant
-                d&apos;interpréter un écart serré.
+                Les profils de tête sont très proches : consultez les fourchettes [min – max] et le
+                détail par axe.
               </p>
             </div>
           )}
 
-          <div className="results-controls-grid" role="region" aria-label="Paramètres de calcul">
-            <div className="results-control-card">
-              <label htmlFor="redline-mode-select" className="results-control-card__label">
-                Rigueur des Lignes rouges
-              </label>
-              <select
-                id="redline-mode-select"
-                value={redlineStrictMode}
-                onChange={(e) => onChangeRedlineStrictMode(e.target.value as RedlineStrictMode)}
-              >
-                <option value="strict">Strict — silence non garanti (défaut)</option>
-                <option value="documented-only">Positions documentées uniquement</option>
-                <option value="off">Désactivé (poids ×2 conservé)</option>
-              </select>
-            </div>
-
-            <div className="results-control-card">
-              <span className="results-control-card__label">Agrégation thématique</span>
-              <div className="weighting-toggle" role="radiogroup" aria-label="Mode d'agrégation">
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={weightingMode === 'theme-equal'}
-                  className={`priority-seg-btn ${
-                    weightingMode === 'theme-equal'
-                      ? 'priority-seg-btn--priority priority-seg-btn--active'
-                      : ''
-                  }`}
-                  onClick={() => onChangeWeightingMode('theme-equal')}
-                >
-                  Équipondération 10 axes
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={weightingMode === 'question-weighted'}
-                  className={`priority-seg-btn ${
-                    weightingMode === 'question-weighted'
-                      ? 'priority-seg-btn--priority priority-seg-btn--active'
-                      : ''
-                  }`}
-                  onClick={() => onChangeWeightingMode('question-weighted')}
-                >
-                  Moyenne par question
-                </button>
-              </div>
-            </div>
-
-            <div className="results-control-card results-control-card--checks">
-              <label className="redline-toggle" htmlFor="exclude-pre2025-toggle">
-                <input
-                  id="exclude-pre2025-toggle"
-                  type="checkbox"
-                  checked={excludeHistoricalPre2025}
-                  onChange={(e) => onToggleExcludeHistoricalPre2025(e.target.checked)}
-                />
-                <span>Exclure du calcul les positions antérieures à 2025 non réactualisées</span>
-              </label>
-
-              <label className="redline-toggle" htmlFor="results-optin-storage">
-                <input
-                  id="results-optin-storage"
-                  type="checkbox"
-                  checked={persistOptIn}
-                  onChange={(e) => onTogglePersistOptIn(e.target.checked)}
-                />
-                <span>
-                  Sauvegarder temporairement ma session sur cet appareil (24 h max — déconseillé sur
-                  poste partagé)
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <details className="candidate-filter-drawer">
-            <summary className="candidate-filter-drawer__summary">
-              Filtrer les candidats affichés ({visibleCandidates.length}/{candidates.length}{' '}
-              visibles — sans modifier les calculs du panel)
+          <details className="results-settings-drawer">
+            <summary className="results-settings-drawer__summary">
+              <span>Paramètres de calcul &amp; filtres</span>
+              <span className="results-settings-drawer__meta">
+                {visibleCandidates.length}/{candidates.length} candidats
+                {customSettingsCount > 0 ? ` · ${customSettingsCount} actif${customSettingsCount > 1 ? 's' : ''}` : ''}
+              </span>
             </summary>
-            <div className="candidate-filter-drawer__body">
-              <div className="candidate-filter-chips">
-                {candidates.map((c) => {
-                  const checked = !hiddenSet.has(c.id);
-                  return (
-                    <label key={c.id} className="candidate-filter-chip">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => handleToggleCandidateVisibility(c.id)}
-                      />
-                      <span>{c.name}</span>
-                    </label>
-                  );
-                })}
+
+            <div className="results-settings-drawer__body">
+              <div className="results-controls-grid" role="region" aria-label="Paramètres de calcul">
+                <div className="results-control-card">
+                  <label htmlFor="redline-mode-select" className="results-control-card__label">
+                    Rigueur des Lignes rouges
+                  </label>
+                  <select
+                    id="redline-mode-select"
+                    value={redlineStrictMode}
+                    onChange={(e) => onChangeRedlineStrictMode(e.target.value as RedlineStrictMode)}
+                  >
+                    <option value="strict">Strict — silence non garanti (défaut)</option>
+                    <option value="documented-only">Positions documentées uniquement</option>
+                    <option value="off">Désactivé (poids ×2 conservé)</option>
+                  </select>
+                </div>
+
+                <div className="results-control-card">
+                  <span className="results-control-card__label">Agrégation thématique</span>
+                  <div className="weighting-toggle" role="radiogroup" aria-label="Mode d'agrégation">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={weightingMode === 'theme-equal'}
+                      className={`priority-seg-btn ${
+                        weightingMode === 'theme-equal'
+                          ? 'priority-seg-btn--priority priority-seg-btn--active'
+                          : ''
+                      }`}
+                      onClick={() => onChangeWeightingMode('theme-equal')}
+                    >
+                      Équipondération 10 axes
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={weightingMode === 'question-weighted'}
+                      className={`priority-seg-btn ${
+                        weightingMode === 'question-weighted'
+                          ? 'priority-seg-btn--priority priority-seg-btn--active'
+                          : ''
+                      }`}
+                      onClick={() => onChangeWeightingMode('question-weighted')}
+                    >
+                      Moyenne par question
+                    </button>
+                  </div>
+                </div>
+
+                <div className="results-control-card results-control-card--checks">
+                  <label className="redline-toggle" htmlFor="exclude-pre2025-toggle">
+                    <input
+                      id="exclude-pre2025-toggle"
+                      type="checkbox"
+                      checked={excludeHistoricalPre2025}
+                      onChange={(e) => onToggleExcludeHistoricalPre2025(e.target.checked)}
+                    />
+                    <span>Exclure les positions antérieures à 2025</span>
+                  </label>
+
+                  <label className="redline-toggle" htmlFor="results-optin-storage">
+                    <input
+                      id="results-optin-storage"
+                      type="checkbox"
+                      checked={persistOptIn}
+                      onChange={(e) => onTogglePersistOptIn(e.target.checked)}
+                    />
+                    <span>Sauvegarder 24 h sur cet appareil</span>
+                  </label>
+                </div>
               </div>
-              {hiddenCandidateIds.length > 0 && (
-                <button
-                  type="button"
-                  className="btn btn--tertiary btn--small"
-                  onClick={() => setHiddenCandidateIds([])}
-                >
-                  Tout réafficher ({candidates.length})
-                </button>
-              )}
+
+              <div className="results-settings-drawer__candidates">
+                <span className="results-control-card__label">
+                  Candidats affichés ({visibleCandidates.length}/{candidates.length})
+                </span>
+                <div className="candidate-filter-chips">
+                  {candidates.map((c) => {
+                    const checked = !hiddenSet.has(c.id);
+                    return (
+                      <label key={c.id} className="candidate-filter-chip">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => handleToggleCandidateVisibility(c.id)}
+                        />
+                        <span>{c.name}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+                {hiddenCandidateIds.length > 0 && (
+                  <button
+                    type="button"
+                    className="btn btn--tertiary btn--small"
+                    onClick={() => setHiddenCandidateIds([])}
+                  >
+                    Tout réafficher ({candidates.length})
+                  </button>
+                )}
+              </div>
             </div>
           </details>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--compact-mobile">
         <div className="container">
           <div
             className="tabs-bar"
@@ -653,7 +667,7 @@ export function ResultsView({
               tabIndex={activeTab === 'ranking' ? 0 : -1}
               onClick={() => setActiveTab('ranking')}
             >
-              Paliers de concordance ({visibleSortedResults.length})
+              Paliers ({visibleSortedResults.length})
             </button>
             <button
               ref={comparisonTabRef}
@@ -670,15 +684,10 @@ export function ResultsView({
           </div>
 
           <div role="tabpanel" aria-labelledby="tab-ranking" hidden={activeTab !== 'ranking'}>
-            <p className="external-link-notice">
-              Les liens « Source documentée ↗ » affichent une confirmation de sortie avant
-              d&apos;ouvrir des sites externes soumis à leur propre politique de confidentialité.
-            </p>
-
             {visibleRankedResults.length === 0 && visibleInsufficientResults.length === 0 && (
               <div className="callout">
                 <p className="callout__title">Aucun candidat affiché</p>
-                <p>Réactivez au moins un candidat dans le filtre ci-dessus.</p>
+                <p>Réactivez au moins un candidat dans les paramètres ci-dessus.</p>
               </div>
             )}
 
@@ -705,9 +714,9 @@ export function ResultsView({
                       {qualifiedBandGroups.map((band) => {
                         const qualifiedNote =
                           band.stratum === 1
-                            ? ' · Position nuancée (0) sur ligne rouge'
+                            ? ' · Nuancé sur ligne rouge'
                             : band.stratum === 2
-                              ? ' · Ligne rouge non garantie (silence)'
+                              ? ' · Silence ligne rouge'
                               : '';
                         return (
                           <section
@@ -723,7 +732,7 @@ export function ResultsView({
                               <h3 className="tie-band-group__title">
                                 Palier {band.bandIndex}
                                 {band.items.length > 1
-                                  ? ` — ex-æquo statistique (${band.items.length})`
+                                  ? ` — ex-æquo (${band.items.length})`
                                   : ''}
                                 {qualifiedNote}
                               </h3>
@@ -739,125 +748,138 @@ export function ResultsView({
                     <div className="callout">
                       <p className="callout__title">Aucun candidat qualifié</p>
                       <p>
-                        Tous les candidats classables affichent soit une opposition sur ligne rouge,
-                        soit un silence non garanti sur une ligne rouge.
+                        Tous les candidats classables affichent une opposition ou un silence sur une
+                        ligne rouge.
                       </p>
                     </div>
                   )}
                 </section>
 
                 {excludedBandGroups.length > 0 && (
-                  <section
-                    className="redline-section redline-section--excluded"
-                    aria-labelledby="excluded-section-heading"
+                  <details
+                    className="accordion-item section-accordion section-accordion--excluded"
+                    open={isDesktop}
                   >
-                    <h2 id="excluded-section-heading" className="redline-section__heading">
-                      Candidats écartés (ligne rouge franchie ou non garantie par silence) (
-                      {excludedBandGroups.reduce((acc, b) => acc + b.items.length, 0)})
-                    </h2>
-                    <div className="tie-bands-stack">
-                      {excludedBandGroups.map((band) => {
-                        const bandNote =
-                          band.stratum === 3
-                            ? ' · Ligne rouge enfreinte'
-                            : band.stratum === 2
-                              ? ' · Ligne rouge non garantie (silence)'
-                              : '';
-                        return (
-                          <section
-                            key={`${band.bandIndex}-${band.stratum}`}
-                            className="tie-band-group tie-band-group--excluded"
-                            aria-label={`Palier ${band.bandIndex}`}
-                          >
-                            <div className="tie-band-group__header">
-                              <h3 className="tie-band-group__title">
-                                Palier {band.bandIndex}
-                                {band.items.length > 1
-                                  ? ` — ex-æquo statistique (${band.items.length})`
-                                  : ''}
-                                {bandNote}
-                              </h3>
-                            </div>
-                            <ol className="results-list">
-                              {band.items.map((item) => renderCandidateCard(item, band.bandIndex))}
-                            </ol>
-                          </section>
-                        );
-                      })}
+                    <summary className="accordion-summary">
+                      <span className="accordion-summary__label">
+                        Candidats écartés — ligne rouge ({excludedTotalCount})
+                      </span>
+                      <span className="accordion-summary__meta">Voir</span>
+                    </summary>
+                    <div className="accordion-body">
+                      <div className="tie-bands-stack">
+                        {excludedBandGroups.map((band) => {
+                          const bandNote =
+                            band.stratum === 3
+                              ? ' · Ligne rouge enfreinte'
+                              : band.stratum === 2
+                                ? ' · Silence ligne rouge'
+                                : '';
+                          return (
+                            <section
+                              key={`${band.bandIndex}-${band.stratum}`}
+                              className="tie-band-group tie-band-group--excluded"
+                              aria-label={`Palier ${band.bandIndex}`}
+                            >
+                              <div className="tie-band-group__header">
+                                <h3 className="tie-band-group__title">
+                                  Palier {band.bandIndex}
+                                  {band.items.length > 1
+                                    ? ` — ex-æquo (${band.items.length})`
+                                    : ''}
+                                  {bandNote}
+                                </h3>
+                              </div>
+                              <ol className="results-list">
+                                {band.items.map((item) =>
+                                  renderCandidateCard(item, band.bandIndex),
+                                )}
+                              </ol>
+                            </section>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </section>
+                  </details>
                 )}
               </div>
             )}
 
             {visibleRankedResults.length > 0 && (
-              <section
-                className="profile-axes-section"
-                aria-labelledby="profile-axes-heading"
+              <details
+                className="accordion-item section-accordion profile-axes-section"
+                open={isDesktop}
               >
-                <h2 id="profile-axes-heading">Profil comparatif sur {activeThemesForProfile.length} axes</h2>
-                <p className="section-head__sub">
-                  Indice de concordance déclarative prudent par axe actif (pour les candidats
-                  classables affichés).
-                </p>
-                <div
-                  className="matrix-table-wrap"
-                  tabIndex={0}
-                  role="region"
-                  aria-labelledby="profile-axes-caption"
-                >
-                  <table className="matrix-table profile-axes-table">
-                    <caption id="profile-axes-caption">
-                      Comparaison par axe thématique (indice prudent en %)
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Axe thématique</th>
-                        {visibleRankedResults.map((r) => (
-                          <th key={r.candidate.id} scope="col">
-                            {r.candidate.name}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {activeThemesForProfile.map((theme) => (
-                        <tr key={theme.id}>
-                          <th scope="row">{theme.shortLabel}</th>
-                          {visibleRankedResults.map((r) => {
-                            const themeStat = r.byTheme.find((b) => b.themeId === theme.id);
-                            const val = themeStat?.adjustedProximity ?? null;
-                            return (
-                              <td key={`${r.candidate.id}-${theme.id}`}>
-                                {val !== null ? `${Math.round(val)} %` : '—'}
-                              </td>
-                            );
-                          })}
+                <summary className="accordion-summary">
+                  <span className="accordion-summary__label">
+                    Tableau comparatif sur {activeThemesForProfile.length} axes
+                  </span>
+                  <span className="accordion-summary__meta">Indice prudent</span>
+                </summary>
+                <div className="accordion-body">
+                  <div
+                    className="matrix-table-wrap"
+                    tabIndex={0}
+                    role="region"
+                    aria-labelledby="profile-axes-caption"
+                  >
+                    <table className="matrix-table profile-axes-table">
+                      <caption id="profile-axes-caption">
+                        Comparaison par axe thématique (indice prudent en %)
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Axe thématique</th>
+                          {visibleRankedResults.map((r) => (
+                            <th key={r.candidate.id} scope="col">
+                              {r.candidate.name}
+                            </th>
+                          ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {activeThemesForProfile.map((theme) => (
+                          <tr key={theme.id}>
+                            <th scope="row">{theme.shortLabel}</th>
+                            {visibleRankedResults.map((r) => {
+                              const themeStat = r.byTheme.find((b) => b.themeId === theme.id);
+                              const val = themeStat?.adjustedProximity ?? null;
+                              return (
+                                <td key={`${r.candidate.id}-${theme.id}`}>
+                                  {val !== null ? `${Math.round(val)} %` : '—'}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </section>
+              </details>
             )}
 
             {visibleInsufficientResults.length > 0 && (
-              <section
-                className="insufficient-section"
-                aria-labelledby="insufficient-heading"
+              <details
+                className="accordion-item section-accordion insufficient-disclosure"
+                open={isDesktop}
               >
-                <h2 id="insufficient-heading">
-                  Données insuffisantes ({visibleInsufficientResults.length})
-                </h2>
-                <p>
-                  Moins de <strong>50 %</strong> de couverture dynamique pondérée (ou moins de{' '}
-                  <strong>30 %</strong> au-delà de 25 mesures communes en parcours étendu) ou moins de{' '}
-                  <strong>5 mesures communes</strong> : séparés des paliers classables.
-                </p>
-                <ul className="results-list">
-                  {visibleInsufficientResults.map((item) => renderCandidateCard(item, null))}
-                </ul>
-              </section>
+                <summary className="accordion-summary">
+                  <span className="accordion-summary__label">
+                    Données insuffisantes ({visibleInsufficientResults.length})
+                  </span>
+                  <span className="accordion-summary__meta">Non classés</span>
+                </summary>
+                <div className="accordion-body">
+                  <p className="accordion-body__intro">
+                    Moins de <strong>50 %</strong> de couverture pondérée (ou &lt; 30 % au-delà de
+                    25 mesures communes) ou moins de <strong>5 mesures communes</strong>.
+                  </p>
+                  <ul className="results-list">
+                    {visibleInsufficientResults.map((item) => renderCandidateCard(item, null))}
+                  </ul>
+                </div>
+              </details>
             )}
           </div>
 

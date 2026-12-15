@@ -462,7 +462,10 @@ export function App() {
         )}
       </main>
 
-      <Footer onOpenMethodology={() => navigate('methodology')} />
+      <Footer
+        onOpenMethodology={() => navigate('methodology')}
+        compact={view === 'quiz'}
+      />
 
       <ExternalExitModal
         target={externalExitTarget}

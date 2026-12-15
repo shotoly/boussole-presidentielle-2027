@@ -36,15 +36,15 @@ interface ComparisonMatrixProps {
 }
 
 const SOURCE_TIER_LABELS: Record<SourceTier, string> = {
-  primary_campaign_2027: 'Programme campagne 2027',
-  primary_official_speech_or_bill: 'Discours officiel / texte parlementaire',
+  primary_campaign_2027: 'Programme 2027',
+  primary_official_speech_or_bill: 'Discours / texte parl.',
   party_platform_or_history: 'Plateforme du parti',
   historical_2022_2024: 'Archive 2022–2024',
-  secondary_parliamentary_media: 'Source parlementaire / média de référence',
+  secondary_parliamentary_media: 'Média / source parl.',
 };
 
 const POSITION_TYPE_LABELS: Record<Exclude<PositionType, 'standard'>, string> = {
-  conditional_or_local: 'Conditionnelle / locale (0 plafonné à 75 %)',
+  conditional_or_local: 'Conditionnelle / locale (plafonné 75 %)',
   radical_supersede: 'Dépassement radical',
 };
 
@@ -80,20 +80,15 @@ export function ComparisonMatrix({
 
   return (
     <div>
-      <p className="external-link-notice">
-        Les citations verbatim, justifications et dates sont affichées localement ci-dessous. Tout
-        clic vers une source externe affiche une confirmation de sortie préalable.
-      </p>
-
       <div className="filters-bar" role="region" aria-label="Filtres du comparatif détaillé">
         <div className="filter-field">
-          <label htmlFor="filter-candidate">Filtrer par candidat</label>
+          <label htmlFor="filter-candidate">Candidat</label>
           <select
             id="filter-candidate"
             value={selectedCandidateId}
             onChange={(e) => onSelectCandidate(e.target.value)}
           >
-            <option value="all">Tous les candidats affichés ({candidates.length})</option>
+            <option value="all">Tous les candidats ({candidates.length})</option>
             {candidates.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} — {c.party}
@@ -103,7 +98,7 @@ export function ComparisonMatrix({
         </div>
 
         <div className="filter-field">
-          <label htmlFor="filter-theme">Filtrer par axe thématique</label>
+          <label htmlFor="filter-theme">Axe thématique</label>
           <select
             id="filter-theme"
             value={selectedThemeId}
@@ -112,7 +107,7 @@ export function ComparisonMatrix({
             <option value="all">Tous les axes ({themes.length})</option>
             {themes.map((t, idx) => (
               <option key={t.id} value={t.id}>
-                Axe {idx + 1} · {t.label}
+                Axe {idx + 1} · {t.shortLabel}
               </option>
             ))}
           </select>
@@ -123,14 +118,14 @@ export function ComparisonMatrix({
         {visibleThemes.map((theme, idx) => {
           const themeQuestions = questions.filter((q) => q.themeId === theme.id);
           if (themeQuestions.length === 0) return null;
-          const defaultOpen = idx === 0 || selectedThemeId !== 'all' || selectedCandidateId !== 'all';
+          const defaultOpen = idx === 0 || selectedThemeId !== 'all';
 
           return (
             <details key={theme.id} className="accordion-item" open={defaultOpen}>
               <summary className="accordion-summary">
                 <span className="accordion-summary__label">{theme.label}</span>
                 <span className="accordion-summary__meta">
-                  {themeQuestions.length} proposition{themeQuestions.length > 1 ? 's' : ''}
+                  {themeQuestions.length} prop.
                 </span>
               </summary>
 
@@ -146,7 +141,7 @@ export function ComparisonMatrix({
                           P{question.number}. {question.statement}
                         </h3>
                         {imp === 'priority' && (
-                          <span className="badge badge--info">Prioritaire ×2</span>
+                          <span className="badge badge--info">Priorité ×2</span>
                         )}
                         {imp === 'redline' && (
                           <span className="badge badge--desaccord-fort">Ligne rouge</span>
@@ -158,7 +153,7 @@ export function ComparisonMatrix({
                         <strong>
                           {isValidScore(userScore)
                             ? `${SCORE_LABELS[userScore]} (${userScore > 0 ? `+${userScore}` : userScore})`
-                            : 'Question passée (exclue du calcul)'}
+                            : 'Passée'}
                         </strong>
                       </p>
 
@@ -182,7 +177,7 @@ export function ComparisonMatrix({
                           const rawAgreement = getAgreementKind(userScore, effectiveScore);
                           const agreement = isCappedZeroMatch ? 'nuance' : rawAgreement;
                           const agreementText = isCappedZeroMatch
-                            ? 'Accord plafonné (75 %)'
+                            ? 'Plafonné 75 %'
                             : getAgreementLabel(rawAgreement);
 
                           const isRedlineViolation =
@@ -196,6 +191,17 @@ export function ComparisonMatrix({
                             imp === 'redline' &&
                             isDirectionalScore(userScore) &&
                             effectiveScore === 0;
+
+                          const hasDetails = Boolean(
+                            pos?.verbatimQuote ||
+                              pos?.codingRationale ||
+                              pos?.sourceUrl ||
+                              pos?.sourceLabel ||
+                              sourceTier ||
+                              pos?.sourceDate ||
+                              isPre2025 ||
+                              showNonStandardType,
+                          );
 
                           return (
                             <li
@@ -211,45 +217,10 @@ export function ComparisonMatrix({
                                 </span>
                                 <span className={`badge badge--${agreement}`}>
                                   {isValidScore(rawScore)
-                                    ? `${SHORT_SCORE_LABELS[rawScore]} (${rawScore > 0 ? `+${rawScore}` : rawScore}) · ${isExcludedPre2025 ? 'Exclue du calcul' : agreementText}`
+                                    ? `${SHORT_SCORE_LABELS[rawScore]} (${rawScore > 0 ? `+${rawScore}` : rawScore}) · ${isExcludedPre2025 ? 'Exclue' : agreementText}`
                                     : 'Non documenté'}
                                 </span>
                               </div>
-
-                              {(sourceTier ||
-                                pos?.sourceDate ||
-                                isPre2025 ||
-                                isExcludedPre2025 ||
-                                showNonStandardType) && (
-                                <div className="position-card__meta-badges">
-                                  {sourceTier && (
-                                    <span className="badge badge--tier">
-                                      {SOURCE_TIER_LABELS[sourceTier]}
-                                    </span>
-                                  )}
-                                  {pos?.sourceDate && (
-                                    <span className="badge badge--date">
-                                      Date : {pos.sourceDate}
-                                    </span>
-                                  )}
-                                  {pos?.sourceTier === 'historical_2022_2024' && (
-                                    <span className="badge badge--warning">
-                                      Position antérieure ({formatHistoricalYear(pos.sourceDate)})
-                                      non réactualisée
-                                    </span>
-                                  )}
-                                  {isExcludedPre2025 && (
-                                    <span className="badge badge--relegated">
-                                      Exclue du calcul (&lt; 2025)
-                                    </span>
-                                  )}
-                                  {showNonStandardType && (
-                                    <span className="badge badge--nuance">
-                                      {POSITION_TYPE_LABELS[positionType]}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
 
                               {isRedlineViolation && (
                                 <p className="position-card__redline-flag">
@@ -259,57 +230,99 @@ export function ComparisonMatrix({
 
                               {isRedlineUndocumented && (
                                 <p className="position-card__redline-undoc">
-                                  Ligne rouge non garantie — silence ou position exclue
+                                  Silence sur ligne rouge
                                 </p>
                               )}
 
                               {isRedlineNuanced && (
                                 <p className="position-card__redline-nuanced">
                                   <span className="badge badge--nuance">
-                                    Position nuancée sur ligne rouge
+                                    Nuancé sur ligne rouge
                                   </span>
                                 </p>
                               )}
 
                               <p className="position-card__summary">
                                 {pos?.summary ??
-                                  'Non documenté dans les sources vérifiées au 13 décembre 2026.'}
+                                  'Non documenté dans les sources vérifiées au 13 déc. 2026.'}
                               </p>
 
-                              {pos?.verbatimQuote && (
-                                <blockquote className="position-card__quote">
-                                  « {pos.verbatimQuote} »
-                                </blockquote>
-                              )}
+                              {hasDetails ? (
+                                <details className="inline-disclosure position-card__details">
+                                  <summary className="inline-disclosure__summary">
+                                    Source, citation &amp; justification
+                                  </summary>
+                                  <div className="position-card__details-body">
+                                    {(sourceTier ||
+                                      pos?.sourceDate ||
+                                      isPre2025 ||
+                                      isExcludedPre2025 ||
+                                      showNonStandardType) && (
+                                      <div className="position-card__meta-badges">
+                                        {sourceTier && (
+                                          <span className="badge badge--tier">
+                                            {SOURCE_TIER_LABELS[sourceTier]}
+                                          </span>
+                                        )}
+                                        {pos?.sourceDate && (
+                                          <span className="badge badge--date">
+                                            {pos.sourceDate}
+                                          </span>
+                                        )}
+                                        {pos?.sourceTier === 'historical_2022_2024' && (
+                                          <span className="badge badge--warning">
+                                            Antérieure ({formatHistoricalYear(pos.sourceDate)})
+                                          </span>
+                                        )}
+                                        {isExcludedPre2025 && (
+                                          <span className="badge badge--relegated">
+                                            Exclue (&lt; 2025)
+                                          </span>
+                                        )}
+                                        {showNonStandardType && (
+                                          <span className="badge badge--nuance">
+                                            {POSITION_TYPE_LABELS[positionType]}
+                                          </span>
+                                        )}
+                                      </div>
+                                    )}
 
-                              {pos?.codingRationale && (
-                                <p className="position-card__rationale">
-                                  <strong>Justification du codage :</strong> {pos.codingRationale}
-                                </p>
-                              )}
+                                    {pos?.verbatimQuote && (
+                                      <blockquote className="position-card__quote">
+                                        « {pos.verbatimQuote} »
+                                      </blockquote>
+                                    )}
 
-                              <div className="position-card__source">
-                                {pos?.sourceUrl && pos?.sourceLabel ? (
-                                  <a
-                                    href={pos.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    referrerPolicy="no-referrer"
-                                    className="position-card__source-link"
-                                  >
-                                    Source documentée : {pos.sourceLabel} ↗
-                                  </a>
-                                ) : pos?.sourceLabel ? (
-                                  <span className="position-card__empty-source">
-                                    Source documentée : {pos.sourceLabel}
-                                  </span>
-                                ) : (
-                                  <span className="position-card__empty-source">
-                                    Aucune source vérifiée au 13/12/2026 — pris en compte avec
-                                    prudence dans la fourchette d&apos;incertitude.
-                                  </span>
-                                )}
-                              </div>
+                                    {pos?.codingRationale && (
+                                      <p className="position-card__rationale">
+                                        <strong>Codage :</strong> {pos.codingRationale}
+                                      </p>
+                                    )}
+
+                                    <div className="position-card__source">
+                                      {pos?.sourceUrl && pos?.sourceLabel ? (
+                                        <a
+                                          href={pos.sourceUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          referrerPolicy="no-referrer"
+                                          className="position-card__source-link"
+                                        >
+                                          {pos.sourceLabel} ↗
+                                        </a>
+                                      ) : pos?.sourceLabel ? (
+                                        <span className="position-card__empty-source">
+                                          {pos.sourceLabel}
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                  </div>
+                                </details>
+                              ) : (
+                                <span className="position-card__empty-source">
+                                  Pris en compte dans la fourchette d&apos;incertitude.
+                                </span>
+                              )}
                             </li>
                           );
                         })}

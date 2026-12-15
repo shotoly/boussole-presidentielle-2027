@@ -4,8 +4,12 @@ export function DisclaimerBanner() {
       <div className="container disclaimer-banner__inner">
         <span className="disclaimer-banner__badge">Non officiel</span>
         <p className="disclaimer-banner__text">
-          <strong>Initiative citoyenne indépendante</strong> — Site non affilié au Gouvernement
-          français, au Ministère de l&apos;Intérieur ni au Conseil constitutionnel.
+          <strong>Initiative citoyenne indépendante</strong>
+          <span className="disclaimer-banner__detail">
+            {' '}
+            — Site non affilié au Gouvernement français, au Ministère de l&apos;Intérieur ni au
+            Conseil constitutionnel.
+          </span>
         </p>
       </div>
     </div>
