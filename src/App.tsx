@@ -55,11 +55,19 @@ function getSafeLocalStorage(): Storage | null {
 }
 
 const VIEW_TITLES: Record<AppView, string> = {
-  home: 'Boussole 2027 — Comparateur citoyen des programmes présidentiels',
-  quiz: 'Questionnaire | Boussole 2027',
+  home: 'Boussole 2027 — Test politique & Comparateur des programmes présidentielle 2027',
+  quiz: 'Questionnaire présidentielle 2027 | Boussole 2027',
   priorities: 'Priorités (×2) & Lignes rouges | Boussole 2027',
-  results: 'Vos résultats et comparatif sourcé | Boussole 2027',
-  methodology: 'Méthodologie et sources | Boussole 2027',
+  results: 'Vos résultats et comparatif sourcé 2027 | Boussole 2027',
+  methodology: 'Méthodologie, barème et sources | Boussole 2027',
+};
+
+const VIEW_DESCRIPTIONS: Record<AppView, string> = {
+  home: "Pour qui voter en 2027 ? Faites le test politique Boussole 2027 : comparateur citoyen indépendant et sourcé des programmes des 12 candidats à l'élection présidentielle française 2027 (30 ou 100 propositions, 10 axes, priorités ×2, lignes rouges). Gratuit, sans pub et 100 % privé.",
+  quiz: "Répondez aux propositions clés sur l'économie, les retraites, la santé, l'école, l'écologie, l'immigration et l'Europe pour situer vos convictions face aux programmes 2027.",
+  priorities: 'Ajustez vos réponses, doublez le poids de vos sujets prioritaires (×2) et définissez vos lignes rouges éliminatoires pour affiner votre profil présidentielle 2027.',
+  results: 'Consultez votre indice de concordance déclarative, les paliers ex-æquo, la fourchette d’incertitude et le comparatif sourcé candidat par candidat pour 2027.',
+  methodology: 'Transparence mathématique, matrice 5×5, niveaux de preuve officiels, protocole de gel éditorial au 13 décembre 2026 et confidentialité sans cookie de Boussole 2027.',
 };
 
 export function App() {
@@ -99,6 +107,10 @@ export function App() {
 
   useEffect(() => {
     document.title = VIEW_TITLES[view];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', VIEW_DESCRIPTIONS[view]);
+    }
   }, [view]);
 
   useEffect(() => {

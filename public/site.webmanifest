@@ -1,0 +1,17 @@
+{
+  "name": "Boussole 2027 — Comparateur des programmes présidentielle 2027",
+  "short_name": "Boussole 2027",
+  "description": "Comparateur citoyen indépendant et test politique sourcé pour l'élection présidentielle française de 2027 : 30 ou 100 propositions, 10 axes, 12 candidatures, 100 % privé.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000091",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
